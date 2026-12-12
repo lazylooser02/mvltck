@@ -76,11 +76,11 @@ select,input[type=search],input[type=date],input[type=url],input[type=password]{
 .empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:28px;border:1px dashed var(--ln);border-radius:12px}
 dialog{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:16px;max-width:760px;width:calc(100% - 28px);padding:0}
 dialog::backdrop{background:rgba(0,0,0,.7)}
-.profile-dialog{width:min(1000px,calc(100% - 24px));max-width:1000px;max-height:94vh;overflow:auto;position:relative}
+.profile-dialog{position:fixed;inset:0;margin:auto;width:min(1000px,calc(100% - 24px));max-width:1000px;height:max-content;max-height:min(94vh,94dvh);overflow:auto;overscroll-behavior:contain}
 .detail-cover{height:clamp(180px,30vh,300px);position:relative;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h) 60% 28%),#101018)}
 .detail-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55);transform:scale(1.02)}
 .detail-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--sf),transparent 90%)}
-.x{position:absolute;top:14px;right:14px;z-index:5;margin:0;background:#111119d9}
+.x{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:calc(env(safe-area-inset-right) + 14px);z-index:5;margin:0;background:#111119d9}
 .md{max-width:920px;margin:-90px auto 34px;padding:0 24px;position:relative;z-index:2}
 .detail-head{display:flex;align-items:end;gap:22px}
 .detail-poster{width:160px;flex:none}
@@ -99,7 +99,7 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .detail-panel .watch-link{display:inline-flex;margin-top:8px;color:#b8d0ff;font-weight:600}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 12px}.dl dt{color:var(--mu)}.dl dd{margin:0;font-weight:600}
 .detail-status{color:var(--mu)!important;font-size:13px;margin-top:10px!important}
-@media(max-width:620px){.md{margin-top:-62px;padding:0 14px}.detail-head{gap:14px}.detail-poster{width:112px}.detail-columns{grid-template-columns:1fr;gap:0}.detail-panel{padding:15px}.detail-name h2{font-size:29px}}
+@media(max-width:620px){.profile-dialog{inset:0;width:100%;max-width:none;height:100%;max-height:100vh;max-height:100dvh;border:0;border-radius:0}.md{margin-top:-62px;padding:0 14px 24px}.detail-head{gap:14px;align-items:flex-end}.detail-poster{width:112px}.detail-columns{grid-template-columns:1fr;gap:0}.detail-panel{padding:15px}.detail-name{min-width:0}.detail-name h2{font-size:29px;overflow-wrap:anywhere}.detail-actions .btn{min-height:42px}}
 .btn{background:#1b2230;border:1px solid #ffffff1a;border-radius:10px;padding:9px 14px;transition:background .18s,border-color .18s,transform .18s;cursor:pointer}.btn:hover{background:#283246;border-color:#53617a;transform:translateY(-1px)}.btn:focus-visible{outline:2px solid #e62429;outline-offset:2px}.btn:disabled,.btn:disabled:hover{opacity:.55;cursor:not-allowed;transform:none}.btn.p{background:linear-gradient(135deg,#f02b32,#b51220);border-color:#f34b51;color:#fff;font-weight:600}.btn.p:hover{background:linear-gradient(135deg,#ff454c,#d51b29)}
 .pl{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;align-items:start}
 #backup-status{min-height:1.5em;margin:8px 0 0!important}
@@ -137,6 +137,27 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .pick-item .btn:disabled{cursor:default;transform:none;background:#16352f;border-color:#27634f;color:#a5e8ce}
 .plan-empty{padding:20px 14px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:12px;margin-top:10px}
 .plan-schedule{padding:22px;border:1px solid var(--ln);border-radius:18px;background:linear-gradient(150deg,#171e2d,#101520 82%);box-shadow:0 14px 38px #0004}
+.marathon-panel{grid-column:1/-1;padding:20px;border:1px solid var(--ln);border-radius:18px;background:linear-gradient(145deg,#291a25,#151a27)}
+.marathon-panel h2{font-size:25px;margin:0}.marathon-panel>p{color:var(--mu);margin:5px 0 14px}
+.marathon-controls{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,minmax(115px,145px));gap:12px;align-items:end}
+.marathon-universes{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:0;border:0}
+.marathon-universes legend{width:100%;margin-bottom:6px;color:var(--mu);font-size:12px;font-weight:600}
+.marathon-universes label{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #ffffff20;border-radius:9px;background:#0d121d;font-size:13px}
+.marathon-universes input{accent-color:#e62429}
+.marathon-controls .plan-field input,.marathon-controls .plan-field select{width:100%;min-height:40px}
+.marathon-controls .plan-field[hidden]{display:none}
+.marathon-exclusions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:13px 0;padding:9px 10px;border:1px solid #ffffff20;border-radius:10px}
+.marathon-exclusions legend{padding:0 5px;color:var(--mu);font-size:12px;font-weight:600}
+.marathon-exclusions label{display:flex;align-items:center;gap:5px;padding:5px 8px;border-radius:7px;background:#0d121d;color:#d5d9e1;font-size:12px}
+.marathon-exclusions input{accent-color:#e62429}.marathon-exclusions input:disabled{opacity:.55}
+.marathon-date-exclusions{display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap}
+.marathon-date-exclusions .plan-field{width:min(220px,100%)}
+#marathon-excluded-dates{display:flex;gap:6px;flex-wrap:wrap}
+.excluded-date{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #ffffff22;border-radius:7px;color:#e1e4eb;font-size:11px}
+.excluded-date button{border:0;background:none;color:#ff9b9f;cursor:pointer;font-size:16px;line-height:1}
+.marathon-summary{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0 10px;color:#dce1eb}
+.marathon-summary strong{color:#fff}.marathon-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.marathon-note{color:var(--mu);font-size:11px;margin:9px 0 0!important}
 .plan-schedule-head{margin-bottom:14px}
 .dy{border:1px solid var(--ln);border-radius:13px;margin-top:10px;overflow:hidden;background:#0d121d}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--sf2);font-weight:600}
@@ -146,15 +167,20 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 .day-totals{display:flex;gap:10px;align-items:center;color:var(--mu);font-size:12px;font-weight:400;white-space:nowrap}
 .day-add{background:none;border:1px solid #ffffff20;border-radius:8px;color:var(--tx);padding:5px 8px;cursor:pointer;font-size:11px}
 .day-add:hover{border-color:#e62429;color:#fff}
+.day-move-controls{display:flex;gap:5px}.day-move{width:30px;height:30px;border:1px solid #ffffff24;border-radius:7px;background:#111722;color:#fff;font-size:17px;line-height:1;cursor:pointer}.day-move:hover{border-color:#e62429;background:#3a2330}
+.it .move-day{display:grid;place-items:center;min-width:34px;min-height:34px;border:1px solid #ffffff24;border-radius:8px;color:#fff;font-size:12px;font-weight:700;background:#171e2d}.it .move-day:hover{background:#3a2330;border-color:#e62429}
 .day-progress{height:3px;background:#252d3b}
 .day-progress span{display:block;height:100%;background:linear-gradient(90deg,#e62429,#ff777c)}
 .it{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--ln)}
-.it label{flex:1;cursor:pointer}
+.it label{flex:1;min-width:0;cursor:pointer}
 .it.d label{text-decoration:line-through;color:var(--mu)}
 .it button{background:none;border:0;color:var(--mu);font-size:20px;cursor:pointer;padding:2px 6px}
 .it button:hover{color:#ff858a}
+.track-overview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:14px;margin:14px 0}.track-plan-panel{min-width:0;margin:0}.track-plan-panel h2{font-size:27px;margin:0 0 5px}.track-plan-date,.track-plan-panel>p{color:var(--mu);margin:0 0 12px}.track-today-list{display:grid;gap:7px}.track-today-item,.track-estimate-item{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;border:1px solid #ffffff16;border-radius:9px;background:#090e19a8}.track-today-item small,.track-estimate-item small{color:var(--mu)}.track-plan-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}.track-estimate{display:grid;gap:8px}.today-progress-summary{display:flex;align-items:center;gap:16px;margin:10px 0 16px}.today-ring{--v:0;width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--rd) calc(var(--v)*1%),#293247 0);display:grid;place-items:center;flex:none}.today-ring>div{width:86px;height:86px;border-radius:50%;background:#10141e;display:grid;place-content:center;text-align:center}.today-ring strong{font:400 28px/1 "Bebas Neue",sans-serif}.today-ring span{font-size:10px;color:var(--mu)}.today-progress-copy{color:var(--mu);font-size:12px}.track-dates{display:grid;gap:8px}.track-date-item{padding:10px 12px;border:1px solid #ffffff16;border-radius:9px;background:#090e19a8}.track-date-item span{display:block;color:var(--mu);font-size:11px}.track-date-item strong{display:block;margin-top:3px}
+@media(max-width:800px){.track-overview{grid-template-columns:1fr}}
 @media(max-width:800px){.pl{grid-template-columns:1fr}}
-@media(max-width:520px){.panel.plan-picker,.plan-schedule{padding:16px}.plan-head{display:block}.plan-quick{margin-top:12px}.plan-summary{gap:6px}.plan-stat{padding:9px}.plan-stat strong{font-size:22px}.day-totals{gap:6px}.day-add{font-size:10px;padding:5px}.pick-item{padding:10px;gap:8px}.pick-item .btn{min-width:72px}}
+@media(max-width:800px){.marathon-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.marathon-universes{grid-column:1/-1}}
+@media(max-width:520px){.panel.plan-picker,.plan-schedule,.marathon-panel{padding:16px}.plan-head{display:block}.plan-quick{margin-top:12px}.plan-summary{gap:6px}.plan-stat{padding:9px}.plan-stat strong{font-size:22px}.day-totals{gap:6px}.day-add{font-size:10px;padding:5px}.pick-item{padding:10px;gap:8px}.pick-item .btn{min-width:72px}.marathon-controls{grid-template-columns:1fr 1fr;gap:10px}.marathon-universes label{flex:1 1 30%;justify-content:center}.marathon-actions .btn{width:100%;min-height:44px}.plan-schedule-head{align-items:flex-start}.plan-schedule-head .btn{flex:none}}
 textarea{width:100%;height:70px;background:var(--sf);border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:8px;font-size:12px}
 footer{color:var(--mu);font-size:12px;text-align:center;padding:30px 20px}
 .home-hero{position:relative;isolation:isolate;overflow:hidden;padding:34px;border:1px solid #49303b;border-radius:28px;background:linear-gradient(115deg,#80121ded,#181e33f0 58%,#0c111df5);box-shadow:0 24px 70px #0008;margin:24px 0}
@@ -211,6 +237,8 @@ footer{color:var(--mu);font-size:12px;text-align:center;padding:30px 20px}
 <div class="panel progress-panel" id="progress-panel" data-watermark="MCU"><div class="pg"><div class="ring" id="ring"><div id="rp">0%</div></div>
 <div><h2 id="progress-title" style="font-size:30px">MCU progress</h2><div class="ps"><div><b id="s1">0 / 0</b><br><span>Watched</span></div><div id="s2w" hidden><b id="s2">0</b><br><span>Essentials left</span></div><div><b id="s3">0h</b><br><span>Hours left</span></div></div><div class="cd" id="cd"></div></div></div>
 <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--mu)">Progress backup</summary><p style="color:var(--mu);font-size:13px">Export to keep a backup. Importing replaces your current progress and syncs it to the Sheet.</p><textarea id="bk" aria-label="Backup data"></textarea><button class="btn" id="ex" type="button">Export backup</button> <button class="btn" id="im" type="button">Import backup</button><p class="detail-status" id="backup-status" role="status" aria-live="polite"></p></details></div>
+<div class="track-overview"><section class="panel track-plan-panel"><h2>Today’s watch plan</h2><p class="track-plan-date" id="track-today-date"></p><div id="track-today-list" class="track-today-list"></div><div class="track-plan-actions"><button class="btn p" type="button" id="carry-today" disabled>Move unwatched titles forward</button><span id="carry-status" role="status" class="muted"></span></div></section>
+<section class="panel track-plan-panel"><h2>Plan estimate</h2><div class="today-progress-summary"><div class="today-ring" id="today-progress-ring" role="img" aria-label="Today's title completion"><div><strong id="today-progress-count">0 / 0</strong><span>completed</span></div></div><div id="today-progress-copy" class="today-progress-copy">0 of 0 titles completed today.</div></div><div class="track-dates"><div class="track-date-item"><span>Current end date</span><strong id="track-current-end-date">—</strong></div><div class="track-date-item"><span>Planned end date</span><strong id="track-planned-end-date">—</strong></div></div><div id="track-plan-details" class="today-progress-copy" style="margin-top:12px">Build a schedule in Daily plan to see your estimate.</div></section></div>
 <div class="fl"><h3>UNIVERSE</h3><div class="chips" id="fu"></div></div>
 <div class="fl"><h3>TYPE</h3><div class="chips" id="ft"></div></div>
 <div class="fl"><h3>WATCH STATUS</h3><div class="chips" id="fs"></div></div>
@@ -222,11 +250,27 @@ footer{color:var(--mu);font-size:12px;text-align:center;padding:30px 20px}
 <section id="pl" hidden>
 <div class="hero"><h1>Daily plan</h1><p>Choose a day, then add the titles you’ll watch on it.</p></div>
 <div class="pl">
+<div class="marathon-panel">
+ <h2>Movie marathon estimate</h2>
+ <p>Choose universes, series, and weekday/weekend pacing to estimate the remaining watch list and finish date.</p>
+ <fieldset class="marathon-exclusions"><legend>Build schedule by</legend><label><input type="radio" name="marathon-mode" value="titles" checked> Titles per day</label><label><input type="radio" name="marathon-mode" value="hours"> Watch hours per day</label></fieldset>
+ <div class="marathon-controls">
+  <fieldset class="marathon-universes"><legend>Include universes and series</legend><label><input type="checkbox" data-marathon-universe="0" checked> MCU</label><label><input type="checkbox" data-marathon-universe="2" checked> X-Men</label><label><input type="checkbox" data-marathon-universe="1" checked> Spider-Man</label><label><input type="checkbox" id="marathon-include-series" checked> Series</label></fieldset>
+  <label class="plan-field" data-mode-only="titles">Weekday titles/day<input type="number" id="marathon-weekday-pace" min="0" max="20" step="1" value="1"></label>
+  <label class="plan-field" data-mode-only="titles">Weekend titles/day<input type="number" id="marathon-weekend-pace" min="0" max="20" step="1" value="3"></label>
+  <label class="plan-field" data-mode-only="hours">Watch hours/day<input type="number" id="marathon-hours" min="0.5" max="24" step="0.5" value="3"></label>
+  <label class="plan-field">Start date<input type="date" id="marathon-start"></label>
+ </div>
+ <div class="marathon-summary" id="marathon-summary" aria-live="polite"></div>
+ <div class="marathon-actions"><button class="btn p" type="button" id="marathon-build">Build this schedule</button><span id="marathon-status" class="muted" role="status"></span></div>
+ <p class="marathon-note">Use the arrows beside a date to move that day and the following schedule earlier or later without changing title order. Individual title arrows move one title and rebalance later dates.</p>
+</div>
 <div class="panel plan-picker">
  <div class="plan-head"><div><h2>Build your watch day</h2><p>Choose from released titles you haven’t watched yet.</p></div><div class="plan-quick"><button class="btn" type="button" data-date="today">Today</button><button class="btn" type="button" data-date="tomorrow">Tomorrow</button></div></div>
  <div class="plan-controls">
   <label class="plan-field">Watch date<input type="date" id="dt" aria-label="Date"></label>
   <label class="plan-field">Doomsday category<select id="pc" aria-label="Filter by Doomsday importance"><option value="">All categories</option><option value="E">Essential</option><option value="R">Recommended</option><option value="O">Optional</option></select></label>
+  <label class="plan-field">Universe category<select id="plan-universe" aria-label="Filter by universe"><option value="">All universes</option></select></label>
   <label class="plan-field search-field">Find a title<input type="search" id="pq" placeholder="Search movies and series" aria-label="Search titles to plan"></label>
  </div>
  <div class="plan-summary" id="plan-summary" aria-live="polite"></div>
@@ -234,7 +278,7 @@ footer{color:var(--mu);font-size:12px;text-align:center;padding:30px 20px}
  <div class="pk" id="pk"></div>
 </div>
 <div class="plan-schedule">
- <div class="plan-schedule-head"><div><h2>Your schedule</h2><p>Planned days and their watch progress.</p></div></div>
+ <div class="plan-schedule-head"><div><h2>Your schedule</h2><p>Planned days and their watch progress.</p><small class="muted" id="schedule-status" role="status"></small></div><button class="btn" id="clear-schedule" type="button" disabled>Clear all</button></div>
  <div id="days"></div>
 </div>
 </div>
@@ -251,9 +295,12 @@ const STORY_PHASE_YEARS={1:'1943–2012',2:'2012–2015',3:'2016–2024',4:'2016
 let D=[];const BY=new Map(),T=id=>BY.get(id);
 const $=s=>document.querySelector(s),CN={E:'Essential',R:'Recommended',O:'Optional'},hm=m=>!m?'TBA':m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m';
 const F={u:new Set([0]),t:'',s:'',c:'',d:false,open:{1:true,2:true,3:true,4:true,5:true,6:true}};
+const MARATHON_MODE_KEY='mtracker-schedule-mode';
+try{localStorage.removeItem('mtracker-skipped-days');localStorage.removeItem('mtracker-skipped-moves')}catch{}
 let S={w:{},plan:{},recent:[],wiki:{},wikiImg:{}};
 const hue=t=>[...t].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360;
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let lastScheduleDay=iso(new Date());
 const isUp=x=>!!x.rd&&x.rd>iso(new Date());
 const posterSrc=x=>x.poster||S.wikiImg[x.id]||'';
 const isRecord=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
@@ -290,7 +337,7 @@ function setCatalog(rows){
 async function loadCatalog(){
  const rows=window.MARVEL_DATA;
  if(!Array.isArray(rows)||!rows.length)throw new Error('Could not load data.js. Keep it beside the tracker page.');
- setCatalog(rows)
+ setCatalog(rows);$('#plan-universe').innerHTML='<option value="">All universes</option>'+U.map((name,index)=>`<option value="${index}">${name}</option>`).join('')
 }
 
 /* ---------- Auto sync ---------- */
@@ -331,7 +378,7 @@ function adoptCloud(cloud){
  const base={w:{},plan:{},recent:[]},rows=(cloud.progress||[]).filter(r=>T(r.id));
  rows.filter(r=>r.w).sort((a,b)=>String(b.at).localeCompare(String(a.at))).forEach(r=>{base.w[r.id]=true;base.recent.push(r.id)});
  rows.filter(r=>r.d&&/^\d{4}-\d{2}-\d{2}$/.test(r.d)).forEach(r=>(base.plan[r.d]=base.plan[r.d]||[]).push(r.id));
- applyOps(base,queue);S.w=base.w;S.plan=base.plan;S.recent=base.recent;stateGeneration++;build();startPosterLookup()
+ applyOps(base,queue);S.w=base.w;S.plan=base.plan;S.recent=base.recent;stateGeneration++;rollMissedScheduleForward();build();startPosterLookup()
 }
 const clock=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 async function pull(){
@@ -368,7 +415,7 @@ setInterval(()=>{if(!document.hidden&&cfg&&!queue.length&&!syncing)pull()},60000
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg&&!queue.length&&!syncing)pull()});
 
 /* ---------- UI ---------- */
-$('#dt').value=iso(new Date());
+$('#dt').value=iso(new Date());$('#marathon-start').value=iso(new Date());applyMarathonScheduleLock();
 function chips(el,opts,get,set){el.innerHTML=opts.map(o=>`<button type="button" class="chip${get(o[0])?' on':''}" aria-pressed="${get(o[0])}" data-k="${o[0]}">${o[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(b){set(b.dataset.k);build()}}}
 function poster(x,full,cardView=false){const im=posterSrc(x);return`<div class="po" data-id="${x.id}" data-watermark="${UMARK[x.u]}" style="--h:${hue(x.t)}">${im?`<img src="${im}" alt="${x.t} poster" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}${im?'':`<div class="t">${x.t}</div><div class="y">${x.y}</div>`}${full?'':`${cardView?`<span class="ut">${U[x.u]} · ${x.k=='M'?'Movie':'Series'}</span>`:''}${F.d?`<span class="ct ${x.c}" title="${CN[x.c]}">${x.c}</span>`:''}`}</div>`}
 const card=x=>`<article class="c${S.w[x.id]?' on':''}"><div class="poster-area"><button type="button" class="poster-open" data-o="${x.id}" aria-label="View details for ${x.t}">${poster(x,false,true)}</button>${isUp(x)?`<span class="st up">COMING ${x.rd}</span>`:`<button type="button" class="st${S.w[x.id]?' watched':''}" data-watched="${x.id}" aria-label="Mark ${x.t} as ${S.w[x.id]?'not watched':'watched'}" aria-pressed="${!!S.w[x.id]}">${S.w[x.id]?'WATCHED':'NOT WATCHED'}</button>`}</div><div class="card-info"><div class="card-heading"><h3>${x.t}</h3></div><div class="card-tags"><span class="tag" title="Release year">${x.y}</span><span class="tag" title="Runtime">${hm(x.m)}</span>${x.sy?`<span class="tag story-year" title="Approximate in-universe year: ${x.sy}">Story ${x.sy}</span>`:''}</div></div></article>`;
@@ -405,7 +452,7 @@ function stats(){const rel=D.filter(x=>!isUp(x)),scope=rel.filter(x=>F.u.has(x.u
  $('#progress-title').textContent=universeName+typeName+' progress';$('#ring').style.setProperty('--v',pc);$('#rp').textContent=pc+'%';$('#s1').textContent=watched+' / '+total;
  const hw=rel.filter(x=>S.w[x.id]).length,hp=rel.length?Math.round(hw/rel.length*100):0;
  $('#hring').style.setProperty('--v',hp);$('#hrp').textContent=hp+'%';$('#hs1').textContent=hw+' / '+rel.length+' watched';
- $('#s2w').hidden=!F.d;$('#s2').textContent=scope.filter(x=>x.c=='E'&&!S.w[x.id]).length;$('#s3').textContent=Math.round(scope.filter(x=>!S.w[x.id]).reduce((a,x)=>a+x.m,0)/60)+'h'}
+ $('#s2w').hidden=!F.d;$('#s2').textContent=scope.filter(x=>x.c=='E'&&!S.w[x.id]).length;$('#s3').textContent=Math.round(scope.filter(x=>!S.w[x.id]).reduce((a,x)=>a+x.m,0)/60)+'h';renderTrackToday();renderTrackEstimate()}
 function cd(){const t=new Date('2026-12-18T00:00:00')-new Date(),d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=t<=0?'<b>Avengers: Doomsday is out</b>':'Avengers: Doomsday in <b>'+d+'</b>days <b>'+h+'</b>hrs <b>'+m+'</b>min',hs=t<=0?'<b>Avengers: Doomsday is out</b>':'Doomsday in <b>'+d+'d</b> <b>'+h+'h</b> <b>'+m+'m</b>';$('#cd').innerHTML=s;$('#hcd').innerHTML=hs}
 function home(){const x=D.find(x=>x.u===0&&!S.w[x.id]&&!isUp(x));
  $('#next').innerHTML=!D.length?'<div><p class="eyebrow">TITLE DATA UNAVAILABLE</p><h2>Could not load data.js</h2><p class="next-copy">Make sure data.js is published beside the tracker page.</p></div>':x?`<div>${poster(x,true)}</div><div><p class="eyebrow">WATCH NEXT</p><h2>${x.t}</h2><p class="next-meta">${x.k=='M'?'Movie':'Series'} · ${x.y}${x.p?' · Phase '+x.p:''} · ${hm(x.m)}</p><p class="next-copy">Continue your MCU journey with the next unwatched entry.</p><div class="next-actions"><button class="btn p" data-o="${x.id}">View details</button><button class="btn" data-mark="${x.id}">Mark watched</button></div></div>`:'<div><p class="eyebrow">WATCH NEXT</p><h2>You’ve watched every released MCU title</h2><p class="next-copy">Browse another universe or check upcoming releases.</p><button class="btn p" data-v="tr">Browse all titles</button></div>';
@@ -413,14 +460,59 @@ function home(){const x=D.find(x=>x.u===0&&!S.w[x.id]&&!isUp(x));
  $('#recent').innerHTML=recent.length?`<div class="grid">${recent.map(id=>card(T(id))).join('')}</div>`:'<p style="color:var(--mu)">Your watched titles will appear here.</p>';
  $('#hs2').textContent=Math.round(D.filter(x=>!S.w[x.id]&&!isUp(x)).reduce((a,x)=>a+x.m,0)/60)+' hours left'}
 const dayOf=id=>Object.keys(S.plan).find(d=>S.plan[d].includes(id));
-function plan(){const q=$('#pq').value.toLowerCase().trim(),d=$('#dt').value,c=$('#pc').value,selected=(S.plan[d]||[]).filter(T),total=selected.reduce((a,i)=>a+T(i).m,0),done=selected.filter(i=>S.w[i]).length;
+function renderTrackToday(){const today=iso(new Date()),ids=(S.plan[today]||[]).filter(T),watched=ids.filter(id=>S.w[id]).length,movies=ids.filter(id=>T(id).k==='M'),series=ids.filter(id=>T(id).k==='S'),watchedMovies=movies.filter(id=>S.w[id]).length,watchedSeries=series.filter(id=>S.w[id]).length,percent=ids.length?Math.round(watched/ids.length*100):0;$('#track-today-date').textContent=new Date(today+'T00:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#track-today-list').innerHTML=ids.length?ids.map(id=>`<div class="track-today-item"><span>${T(id).t} <small>${T(id).k==='S'?'Series':'Movie'} · ${hm(T(id).m)}</small></span><small>${S.w[id]?'Watched':'Not watched'}</small></div>`).join(''):'<p class="muted">No titles planned for today. Add titles from Daily plan.</p>';$('#today-progress-ring').style.setProperty('--v',percent);$('#today-progress-ring').setAttribute('aria-label',`${watched} of ${ids.length} titles completed today`);$('#today-progress-count').textContent=`${watched} / ${ids.length}`;$('#today-progress-copy').textContent=`${watched} of ${ids.length} titles complete · ${watchedMovies}/${movies.length} movies · ${watchedSeries}/${series.length} series`;$('#carry-today').disabled=!ids.some(id=>!S.w[id]);}
+function renderTrackEstimate(){const today=iso(new Date()),scheduled=Object.keys(S.plan).filter(day=>day>=today).sort().flatMap(day=>(S.plan[day]||[]).filter(id=>T(id)&&!S.w[id]).map(id=>({id,day}))),currentFinish=scheduled.length?new Date(scheduled[scheduled.length-1].day+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'—',titles=marathonTitles().sort((a,b)=>a.y-b.y||a.t.localeCompare(b.t)),start=$('#marathon-start').value,mode=marathonMode(),assignments=start&&titles.length?marathonAssignments(titles,start,paceValue('#marathon-weekday-pace'),paceValue('#marathon-weekend-pace'),hoursPerDay(),mode):{items:[],complete:false},plannedFinish=assignments.complete&&assignments.items.length?new Date(assignments.items[assignments.items.length-1].date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'—',runtime=scheduled.reduce((sum,x)=>sum+(Number(T(x.id).m)||0),0);$('#track-current-end-date').textContent=currentFinish;$('#track-planned-end-date').textContent=plannedFinish;$('#track-plan-details').textContent=`Current schedule: ${scheduled.length} unwatched titles · ${hm(runtime)} remaining. Planned estimate: ${titles.length} selected titles at ${mode==='hours'?hoursPerDay()+' watch hours/day':paceValue('#marathon-weekday-pace')+' weekday and '+paceValue('#marathon-weekend-pace')+' weekend titles'}.`}
+function carryTodayForward(){const today=iso(new Date()),tomorrow=new Date(today+'T00:00:00');tomorrow.setDate(tomorrow.getDate()+1);const dates=Object.keys(S.plan).filter(day=>day>=today).sort(),ids=[...new Set(dates.flatMap(day=>(S.plan[day]||[]).filter(id=>T(id)&&!S.w[id])))];if(!ids.length)return;const items=ids.map(T),assignments=marathonAssignments(items,iso(tomorrow),paceValue('#marathon-weekday-pace'),paceValue('#marathon-weekend-pace'),hoursPerDay(),marathonMode());if(!assignments.complete){$('#carry-status').textContent='Could not move titles with the current daily pace. Increase the pace or watch hours.';return}const moving=new Set(ids);dates.forEach(day=>{S.plan[day]=S.plan[day].filter(id=>!moving.has(id));if(!S.plan[day].length)delete S.plan[day]});assignments.items.forEach(({item,date})=>{(S.plan[date]=S.plan[date]||[]).push(item.id);enqueue({id:item.id,d:date})});$('#carry-status').textContent=`Moved ${ids.length} unwatched titles forward. Estimated finish: ${assignments.items.at(-1).date}.`;build()}
+function rollMissedScheduleForward(){const today=iso(new Date()),past=Object.keys(S.plan).filter(day=>day<today&&(S.plan[day]||[]).some(id=>T(id)&&!S.w[id])).sort();if(!past.length)return false;const start=past[0],dates=Object.keys(S.plan).filter(day=>day>=start).sort(),ids=[...new Set(dates.flatMap(day=>(S.plan[day]||[]).filter(id=>T(id)&&!S.w[id])))];if(!ids.length)return false;const assignments=marathonAssignments(ids.map(T),today,paceValue('#marathon-weekday-pace'),paceValue('#marathon-weekend-pace'),hoursPerDay(),marathonMode());if(!assignments.complete)return false;const moving=new Set(ids);dates.forEach(day=>{S.plan[day]=S.plan[day].filter(id=>!moving.has(id));if(!S.plan[day].length)delete S.plan[day]});assignments.items.forEach(({item,date})=>{(S.plan[date]=S.plan[date]||[]).push(item.id);enqueue({id:item.id,d:date})});$('#carry-status').textContent=`Automatically carried ${ids.length} missed titles forward.`;return true}
+function marathonTitles(){
+ const universes=new Set([...document.querySelectorAll('[data-marathon-universe]:checked')].map(input=>Number(input.dataset.marathonUniverse)));
+ const includeSeries=$('#marathon-include-series').checked;
+ return D.filter(x=>universes.has(x.u)&&(x.k==='M'||(includeSeries&&x.k==='S'))&&!S.w[x.id]&&!isUp(x))
+}
+const paceValue=id=>Math.min(20,Math.max(0,Number.parseInt($(id).value,10)||0));
+const hoursPerDay=()=>Math.min(24,Math.max(.5,Number($('#marathon-hours').value)||3));
+function marathonMode(){return document.querySelector('[name="marathon-mode"]:checked')?.value||'titles'}
+function scheduleHasItems(){return Object.values(S.plan).some(ids=>ids.some(T))}
+function applyMarathonScheduleLock(){let saved=localStorage.getItem(MARATHON_MODE_KEY);if(!saved&&scheduleHasItems()){saved=marathonMode();try{localStorage.setItem(MARATHON_MODE_KEY,saved)}catch{}}if(saved==='titles'||saved==='hours'){const radio=document.querySelector(`[name="marathon-mode"][value="${saved}"]`);if(radio)radio.checked=true}document.querySelectorAll('[name="marathon-mode"]').forEach(radio=>radio.disabled=saved==='titles'||saved==='hours');updateMarathonMode()}
+function marathonAssignments(items,start,weekdayPace,weekendPace,hours,mode){
+ const assignments=[],date=new Date(start+'T00:00:00');let index=0,guard=0;
+ while(index<items.length&&guard<36600){const pace=date.getDay()===0||date.getDay()===6?weekendPace:weekdayPace;if(mode==='titles'&&!pace){date.setDate(date.getDate()+1);guard++;continue}
+  let placed=0,usedMinutes=0,occupiedDays=1;
+  while((mode==='titles'?placed<pace:true)&&index<items.length){const item=items[index],runtime=Math.max(0,Number(item.m)||0),duration=mode==='hours'?Math.max(1,Math.ceil(runtime/(hours*60))):1;if(mode==='hours'&&placed&&usedMinutes+runtime>hours*60)break;assignments.push({item,date:iso(date)});index++;placed++;usedMinutes+=runtime;occupiedDays=Math.max(occupiedDays,duration);if(duration>1)break}
+  if(index<items.length){for(let step=0;step<occupiedDays;step++)date.setDate(date.getDate()+1)}guard++
+ }
+ return{items:assignments,complete:index===items.length}
+}
+function rebalanceScheduleFrom(start){const dates=Object.keys(S.plan).filter(day=>day>=start).sort(),ids=[...new Set(dates.flatMap(day=>(S.plan[day]||[]).filter(id=>T(id))))];if(!ids.length)return true;const assignments=marathonAssignments(ids.map(T),start,paceValue('#marathon-weekday-pace'),paceValue('#marathon-weekend-pace'),hoursPerDay(),marathonMode());if(!assignments.complete)return false;const moving=new Set(ids);dates.forEach(day=>{S.plan[day]=S.plan[day].filter(id=>!moving.has(id));if(!S.plan[day].length)delete S.plan[day]});assignments.items.forEach(({item,date})=>{(S.plan[date]=S.plan[date]||[]).push(item.id);enqueue({id:item.id,d:date})});return true}
+function seriesWatchDays(id){const x=T(id);return Math.max(1,Math.ceil((Number(x?.m)||0)/(hoursPerDay()*60)))}
+function planMeta(id){const x=T(id),base=`${U[x.u]} · ${hm(x.m)}`;return x.k==='S'?`${base} · ~${seriesWatchDays(id)} watch days`:base}
+function moveScheduleDay(day,offset){const affected=Object.keys(S.plan).filter(date=>date>=day).sort(),shifted=affected.map(date=>{const next=new Date(date+'T00:00:00');next.setDate(next.getDate()+offset);return{to:iso(next),ids:[...S.plan[date]]}}),nextPlan=Object.fromEntries(Object.entries(S.plan).filter(([date])=>date<day).map(([date,ids])=>[date,[...ids]]));shifted.forEach(({to,ids})=>{if(ids.length)nextPlan[to]=[...(nextPlan[to]||[]),...ids]});S.plan=nextPlan;shifted.forEach(({to,ids})=>ids.forEach(id=>enqueue({id,d:to})));$('#schedule-status').textContent=offset>0?'Moved this day and all following days forward, preserving title order.':'Moved this day and all following days back, preserving title order.';build()}
+function updateMarathonMode(){const mode=marathonMode();document.querySelectorAll('[data-mode-only]').forEach(el=>el.hidden=el.dataset.modeOnly!==mode)}
+function renderMarathon(){
+ const mode=marathonMode(),titles=marathonTitles(),start=$('#marathon-start').value,weekdayPace=paceValue('#marathon-weekday-pace'),weekendPace=paceValue('#marathon-weekend-pace'),hours=hoursPerDay(),assignments=start&&titles.length&&(mode==='hours'||weekdayPace||weekendPace)?marathonAssignments(titles,start,weekdayPace,weekendPace,hours,mode):{items:[],complete:false},finish=assignments.items.length?new Date(assignments.items[assignments.items.length-1].date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):titles.length?'No available watch days':'—';
+ const movies=titles.filter(x=>x.k==='M').length,series=titles.length-movies,planned=titles.filter(x=>dayOf(x.id)).length,totalHours=titles.reduce((sum,x)=>sum+(Number(x.m)||0)/60,0),seriesDays=titles.filter(x=>x.k==='S').reduce((sum,x)=>sum+Math.max(1,Math.ceil((Number(x.m)||0)/(hours*60))),0),paceLabel=mode==='hours'?`${hours} watch hours/day`:`${weekdayPace} titles weekdays · ${weekendPace} titles weekends · ${hours}h/day for series`;
+ $('#marathon-summary').innerHTML=`<span><strong>${titles.length}</strong> titles remaining (${movies} movies, ${series} series)</span><span><strong>${totalHours.toFixed(1)}h</strong> total watch time</span><span><strong>${seriesDays}</strong> series watch-days at this pace</span><span><strong>${planned}</strong> already planned</span><span><strong>${paceLabel}</strong></span><span><strong>${assignments.complete?finish:'No available watch days'}</strong> estimated finish</span>`;
+ $('#marathon-build').disabled=!assignments.complete||!assignments.items.length;
+}
+function buildMarathonSchedule(){
+ const mode=marathonMode(),titles=marathonTitles().sort((a,b)=>a.y-b.y||a.t.localeCompare(b.t)),start=$('#marathon-start').value,weekdayPace=paceValue('#marathon-weekday-pace'),weekendPace=paceValue('#marathon-weekend-pace'),assignments=start&&titles.length?marathonAssignments(titles,start,weekdayPace,weekendPace,hoursPerDay(),mode):{items:[],complete:false};
+ if(!assignments.complete||!assignments.items.length)return;
+ const ids=new Set(titles.map(x=>x.id));
+ Object.keys(S.plan).forEach(date=>{S.plan[date]=S.plan[date].filter(id=>!ids.has(id));if(!S.plan[date].length)delete S.plan[date]});
+ assignments.items.forEach(({item,date})=>{(S.plan[date]=S.plan[date]||[]).push(item.id);enqueue({id:item.id,d:date})});
+ try{localStorage.setItem(MARATHON_MODE_KEY,mode)}catch{}applyMarathonScheduleLock();
+ $('#marathon-status').textContent=`Scheduled ${titles.length} titles by ${mode==='hours'?'watch hours':'titles per day'}.`;
+ build()
+}
+function plan(){const q=$('#pq').value.toLowerCase().trim(),d=$('#dt').value,c=$('#pc').value,u=$('#plan-universe').value,selected=(S.plan[d]||[]).filter(T),total=selected.reduce((a,i)=>a+T(i).m,0),done=selected.filter(i=>S.w[i]).length;
  const dateLabel=d?new Date(d+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Choose a date';
  $('#plan-summary').innerHTML=`<div class="plan-stat"><strong>${selected.length}</strong><span>Titles on ${dateLabel}</span></div><div class="plan-stat"><strong>${hm(total)}</strong><span>Planned watch time</span></div><div class="plan-stat"><strong>${done}/${selected.length}</strong><span>Completed</span></div>`;
- const matches=D.filter(x=>!S.w[x.id]&&!isUp(x)&&(!c||x.c==c)&&x.t.toLowerCase().includes(q));
+ const matches=D.filter(x=>!S.w[x.id]&&!isUp(x)&&(!c||x.c==c)&&(!u||x.u===Number(u))&&x.t.toLowerCase().includes(q));
  $('#pick-count').textContent=`${matches.length} unwatched ${matches.length===1?'title':'titles'}`;
  $('#pk').innerHTML=matches.map(x=>{const o=dayOf(x.id),added=!!d&&o===d;return`<div class="pick-item"><div><div class="pick-title">${x.t}</div><div class="pick-meta"><span>${U[x.u]}</span><span>·</span><span>${x.k=='M'?'Movie':'Series'}</span><span>·</span><span>${hm(x.m)}</span><span class="tag ${x.c}">${CN[x.c]}</span></div></div><button class="btn" type="button" data-a="${x.id}"${added||!d?' disabled':''}>${added?'Added':!d?'Choose date':o?'Move here':'Add'}</button></div>`}).join('')||'<div class="plan-empty">No unwatched titles match. Try another search or category.</div>';
  const ds=Object.keys(S.plan).filter(k=>S.plan[k].some(T)).sort();
- $('#days').innerHTML=ds.map(k=>{const ids=S.plan[k].filter(T),tot=ids.reduce((a,i)=>a+T(i).m,0),watched=ids.filter(i=>S.w[i]).length,pc=ids.length?Math.round(watched/ids.length*100):0,date=new Date(k+'T00:00');return`<div class="dy"><div class="dh"><div class="day-date"><strong>${date.toLocaleDateString(undefined,{weekday:'long'})}</strong><span>${date.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</span></div><div class="day-totals"><span>${watched}/${ids.length} done</span><span>${hm(tot)}</span><button class="day-add" type="button" data-select-day="${k}">Add titles</button></div></div><div class="day-progress"><span style="width:${pc}%"></span></div>${ids.map(i=>`<div class="it${S.w[i]?' d':''}"><input type="checkbox" id="k${i}" data-w="${i}" aria-label="Mark ${T(i).t} as watched"${S.w[i]?' checked':''}><label for="k${i}">${T(i).t} <small class="tag ${T(i).c}">${CN[T(i).c]}</small><small class="pick-meta">${U[T(i).u]} · ${hm(T(i).m)}</small></label><button type="button" data-r="${i}" aria-label="Remove ${T(i).t} from ${date.toLocaleDateString(undefined,{month:'long',day:'numeric'})} plan">×</button></div>`).join('')}</div>`}).join('')||'<div class="plan-empty">No days planned yet. Choose a date and add an unwatched title.</div>'}
+ $('#days').innerHTML=ds.map(k=>{const ids=S.plan[k].filter(T),tot=ids.reduce((a,i)=>a+T(i).m,0),watched=ids.filter(i=>S.w[i]).length,pc=ids.length?Math.round(watched/ids.length*100):0,date=new Date(k+'T00:00');return`<div class="dy"><div class="dh"><div class="day-date"><strong>${date.toLocaleDateString(undefined,{weekday:'long'})}</strong><span>${date.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</span><div class="day-move-controls"><button class="day-move" type="button" data-move-whole-day="${k}" data-offset="-1" title="Move this whole day to the previous day" aria-label="Move ${date.toLocaleDateString(undefined,{weekday:'long'})} and following days back one day">←</button><button class="day-move" type="button" data-move-whole-day="${k}" data-offset="1" title="Move this whole day to the next day" aria-label="Move ${date.toLocaleDateString(undefined,{weekday:'long'})} and later days forward one day">→</button></div></div><div class="day-totals"><span>${watched}/${ids.length} done</span><span>${hm(tot)}</span><button class="day-add" type="button" data-select-day="${k}">Add titles</button></div></div><div class="day-progress"><span style="width:${pc}%"></span></div>${ids.map(i=>`<div class="it${S.w[i]?' d':''}"><input type="checkbox" id="k${i}" data-w="${i}" aria-label="Mark ${T(i).t} as watched"${S.w[i]?' checked':''}><label for="k${i}">${T(i).t} <small class="tag ${T(i).c}">${CN[T(i).c]}</small><small class="pick-meta">${planMeta(i)}</small></label><button class="move-day" type="button" data-move-day="${i}" data-offset="-1" title="Move to previous day" aria-label="Move ${T(i).t} to previous day">↑ Prev day</button><button class="move-day" type="button" data-move-day="${i}" data-offset="1" title="Move to next day" aria-label="Move ${T(i).t} to next day">↓ Next day</button><button type="button" data-r="${i}" aria-label="Remove ${T(i).t} from ${date.toLocaleDateString(undefined,{month:'long',day:'numeric'})} plan">×</button></div>`).join('')}</div>`}).join('')||'<div class="plan-empty">No days planned yet. Choose a date and add an unwatched title.</div>';
+ applyMarathonScheduleLock();renderMarathon();$('#clear-schedule').disabled=!scheduleHasItems()&&!localStorage.getItem(MARATHON_MODE_KEY)}
 function setWatched(id,watched){if(watched){S.w[id]=true;S.recent=[id,...S.recent.filter(i=>i!==id)].slice(0,20)}else{delete S.w[id];S.recent=S.recent.filter(i=>i!==id)}enqueue({id,w:!!watched})}
 function build(){
  chips($('#fu'),[[-1,'All universes'],...U.map((u,i)=>[i,u])],k=>k==='-1'?F.u.size===U.length:F.u.has(+k)&&F.u.size<U.length,k=>{F.u=k==='-1'?new Set(U.map((_,i)=>i)):new Set([+k])});
@@ -432,8 +524,8 @@ function open(id){const x=T(id);if(!x)return;const d=dayOf(id),planDate=$('#dt')
  const coverSrc=()=>x.tile||posterSrc(x);
  $('#mb').dataset.id=id;
  cover.style.setProperty('--h',hue(x.t));cover.innerHTML=coverSrc()?`<img src="${coverSrc()}" alt="" referrerpolicy="no-referrer">`:'';
- $('#mb').innerHTML=`<div class="detail-head"><div class="detail-poster" id="detail-poster">${poster(x,true)}</div><div class="detail-name"><p class="eyebrow">${U[x.u]} · ${x.k=='M'?'MOVIE':'SERIES'}</p><h2 id="detail-title">${x.t}</h2><div class="detail-tags"><span class="tag">${x.y}</span><span class="tag">${x.p?'Phase '+x.p:'Standalone'}</span><span class="tag">${hm(x.m)}</span>${up?`<span class="tag">Upcoming ${x.rd}</span>`:''}</div><div class="detail-actions"><button class="btn p" type="button" data-detail-watch="${id}"${up?' disabled':''}>${up?'Not released yet':S.w[id]?'Mark not watched':'Mark watched'}</button><button class="btn" type="button" data-a="${id}"${up||S.w[id]||d===planDate||!planDate?' disabled':''}>${up?'Plan after release':S.w[id]?'Already watched':!planDate?'Choose a date':d===planDate?'Already planned':d?'Move to '+planDate:'Plan on '+planDate}</button></div></div></div><div class="detail-columns"><section class="detail-panel"><h3>Plot summary</h3><p id="detail-synopsis">Loading plot summary…</p><p id="detail-synopsis-note" class="detail-status" hidden></p></section><div><section class="detail-panel"><h3>Viewing details</h3><dl class="dl"><dt>Release</dt><dd>${x.rd||x.y}</dd><dt>Universe</dt><dd>${U[x.u]}</dd><dt>Type</dt><dd>${x.k=='M'?'Movie':'Series'}</dd><dt>Runtime</dt><dd>${hm(x.m)}</dd><dt>Phase</dt><dd>${x.p||'—'}</dd><dt>Planned</dt><dd>${d||'Not planned'}</dd>${F.d?`<dt>For Doomsday</dt><dd>${CN[x.c]}<br><small style="color:var(--mu);font-weight:400">${x.note||(x.c=='E'?'Essential in this tracker’s Doomsday guide.':x.c=='R'?'Recommended in this tracker’s Doomsday guide.':'Not required for this tracker’s Doomsday path.')}</small></dd>`:''}</dl><p id="detail-status" class="detail-status">${up?'Not released yet.':S.w[id]?'Completed — counted in your watched progress.':'Not watched yet.'}</p><a id="detail-source" class="watch-link" target="_blank" rel="noopener" hidden>Read more ↗</a></section><section class="detail-panel"><h3>About this title</h3><p id="detail-about">${x.t} is listed in the ${U[x.u]} collection. Runtime is an estimate for this tracker.</p><label class="poster-link-field" for="poster-url-${id}">Poster URL<input type="url" id="poster-url-${id}" value="${x.poster}" placeholder="https://…" autocomplete="url"></label><div class="poster-link-actions"><button class="btn" type="button" data-search-images="${id}">Search Google Images</button><button class="btn" type="button" data-copy-poster="${id}">Copy poster_url line</button></div><p class="detail-status" id="poster-link-status">Paste the copied line into this title’s record in data.js.</p></section></div></div>`;
- const dg=$('#dg');dg.open||dg.showModal();
+ $('#mb').innerHTML=`<div class="detail-head"><div class="detail-poster" id="detail-poster">${poster(x,true)}</div><div class="detail-name"><p class="eyebrow">${U[x.u]} · ${x.k=='M'?'MOVIE':'SERIES'}</p><h2 id="detail-title">${x.t}</h2><div class="detail-tags"><span class="tag">${x.y}</span><span class="tag">${x.p?'Phase '+x.p:'Standalone'}</span><span class="tag">${hm(x.m)}</span>${up?`<span class="tag">Upcoming ${x.rd}</span>`:''}</div><div class="detail-actions"><button class="btn p" type="button" data-detail-watch="${id}"${up?' disabled':''}>${up?'Not released yet':S.w[id]?'Mark not watched':'Mark watched'}</button><button class="btn" type="button" data-a="${id}"${up||S.w[id]||d===planDate||!planDate?' disabled':''}>${up?'Plan after release':S.w[id]?'Already watched':!planDate?'Choose a date':d===planDate?'Already planned':d?'Move to '+planDate:'Plan on '+planDate}</button></div></div></div><div class="detail-columns"><section class="detail-panel"><h3>Plot summary</h3><p id="detail-synopsis">Loading plot summary…</p><p id="detail-synopsis-note" class="detail-status" hidden></p></section><div><section class="detail-panel"><h3>Viewing details</h3><dl class="dl"><dt>Release</dt><dd>${x.rd||x.y}</dd><dt>Universe</dt><dd>${U[x.u]}</dd><dt>Type</dt><dd>${x.k=='M'?'Movie':'Series'}</dd><dt>Runtime</dt><dd>${hm(x.m)}</dd><dt>Phase</dt><dd>${x.p||'—'}</dd><dt>Planned</dt><dd>${d||'Not planned'}</dd>${F.d?`<dt>For Doomsday</dt><dd>${CN[x.c]}<br><small style="color:var(--mu);font-weight:400">${x.note||(x.c=='E'?'Essential in this tracker’s Doomsday guide.':x.c=='R'?'Recommended in this tracker’s Doomsday guide.':'Not required for this tracker’s Doomsday path.')}</small></dd>`:''}</dl><p id="detail-status" class="detail-status">${up?'Not released yet.':S.w[id]?'Completed — counted in your watched progress.':'Not watched yet.'}</p><a id="detail-source" class="watch-link" target="_blank" rel="noopener" hidden>Read more ↗</a></section><section class="detail-panel"><h3>About this title</h3><p id="detail-about">${x.t} is listed in the ${U[x.u]} collection. Runtime is an estimate for this tracker.</p></section></div></div>`;
+ const dg=$('#dg');dg.open||dg.showModal();dg.scrollTop=0;
  const stale=()=>generation!==stateGeneration||!dg.open||$('#mb').dataset.id!=id;
  wikiSummary(x).then(async data=>{if(stale())return;if(!data){$('#detail-synopsis').textContent='A plot summary is not available from the public reference source.';return}
   $('#detail-about').textContent=data.description||`${x.t} is listed in the ${U[x.u]} collection.`;
@@ -457,13 +549,24 @@ document.addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');
  else if(b=g('data-detail-watch')){const id=+b.dataset.detailWatch;setWatched(id,!S.w[id]);build();open(id)}
  else if(b=g('data-date')){const date=new Date();if(b.dataset.date==='tomorrow')date.setDate(date.getDate()+1);$('#dt').value=iso(date);plan()}
  else if(b=g('data-select-day')){$('#dt').value=b.dataset.selectDay;plan()}
+ else if(b=g('data-move-whole-day'))moveScheduleDay(b.dataset.moveWholeDay,Number(b.dataset.offset));
+ else if(b=g('data-move-day')){const id=Number(b.dataset.moveDay),old=dayOf(id);if(!old)return;const date=new Date(old+'T00:00:00');date.setDate(date.getDate()+Number(b.dataset.offset));const next=iso(date),previous=Object.fromEntries(Object.entries(S.plan).map(([day,ids])=>[day,[...ids]]));S.plan[old]=S.plan[old].filter(item=>item!==id);if(!S.plan[old].length)delete S.plan[old];(S.plan[next]=S.plan[next]||[]).push(id);if(!rebalanceScheduleFrom(next)){S.plan=previous;$('#schedule-status').textContent='Could not fit this move within the current daily limit.'}build()}
  else if(b=g('data-a')){const id=+b.dataset.a,d=$('#dt').value,o=dayOf(id);if(!d||S.w[id]||(T(id)&&isUp(T(id))))return;if(o)S.plan[o]=S.plan[o].filter(i=>i!=id);if(o!=d){(S.plan[d]=S.plan[d]||[]).push(id);enqueue({id,d})}else enqueue({id,d:''});build();if($('#dg').open)open(id)}
  else if(b=g('data-r')){const id=+b.dataset.r,o=dayOf(id);if(o)S.plan[o]=S.plan[o].filter(i=>i!=id);enqueue({id,d:''});build()}
  else if(b=g('data-v')){document.querySelectorAll('.tab').forEach(t=>{const active=t.dataset.v===b.dataset.v;t.classList.toggle('on',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});$('#home').hidden=b.dataset.v!='home';$('#tr').hidden=b.dataset.v!='tr';$('#pl').hidden=b.dataset.v!='pl';plan();window.scrollTo(0,0)}});
-document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.matches('.po img'))return;const p=img.parentElement,title=img.alt.replace(/ poster$/,'');img.remove();if(!p.querySelector('.t')){const t=document.createElement('div');t.className='t';t.textContent=title;p.appendChild(t);const x=D.find(item=>item.t===title);if(x){const y=document.createElement('div');y.className='y';y.textContent=x.y;p.appendChild(y)}}},true);
-document.addEventListener('change',e=>{const c=e.target;if(c.dataset.w){setWatched(+c.dataset.w,c.checked);build()}});
+function showWikiPoster(x,source){if(!source)return;S.wikiImg[x.id]=source;save();build();if($('#dg').open&&Number($('#mb').dataset.id)===x.id){$('#detail-poster').innerHTML=poster(x,true);const cover=$('#detail-cover'),coverSource=x.tile||posterSrc(x);cover.innerHTML=coverSource?`<img src="${coverSource}" alt="" referrerpolicy="no-referrer">`:''}}
+document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement))return;
+ if(img.matches('#detail-cover img')){const id=Number($('#mb').dataset.id),x=T(id);if(x?.tile){x.tile='';const fallback=posterSrc(x);if(fallback){img.src=fallback;return}}img.remove();return}
+ if(!img.matches('.po img'))return;
+ const p=img.parentElement,title=img.alt.replace(/ poster$/,''),x=D.find(item=>item.t===title);
+ if(x?.poster&&!img.dataset.wikiFallbackTried){img.dataset.wikiFallbackTried='true';x.poster='';if(S.wikiImg[x.id])showWikiPoster(x,S.wikiImg[x.id]);else wikiSummary(x).then(data=>{if(data?.thumbnail?.source)showWikiPoster(x,data.thumbnail.source)}).catch(error=>console.warn(`Wikipedia poster fallback failed for ${x.t}.`,error))}
+ img.remove();if(!p.querySelector('.t')){const t=document.createElement('div');t.className='t';t.textContent=title;p.appendChild(t);if(x){const y=document.createElement('div');y.className='y';y.textContent=x.y;p.appendChild(y)}}
+},true);
+document.addEventListener('change',e=>{const c=e.target;if(c.dataset.w){setWatched(+c.dataset.w,c.checked);build()}else if(c.matches('[name="marathon-mode"]')){updateMarathonMode();renderMarathon();plan()}else if(c.matches('[data-marathon-universe],#marathon-include-series,#marathon-weekday-pace,#marathon-weekend-pace,#marathon-hours,#marathon-start')){renderMarathon();plan()}});
 $('#dx').onclick=()=>$('#dg').close();$('#dg').onclick=e=>{if(e.target==$('#dg'))$('#dg').close()};
-$('#q').oninput=list;$('#so').onchange=()=>{if($('#so').value==='story')for(let p=1;p<=6;p++)F.open[p]=true;list()};$('#pq').oninput=plan;$('#dt').onchange=plan;$('#pc').onchange=plan;
+$('#q').oninput=list;$('#so').onchange=()=>{if($('#so').value==='story')for(let p=1;p<=6;p++)F.open[p]=true;list()};$('#pq').oninput=plan;$('#dt').onchange=plan;$('#pc').onchange=plan;$('#plan-universe').onchange=plan;$('#marathon-build').onclick=buildMarathonSchedule;$('#carry-today').onclick=carryTodayForward;
+
+$('#clear-schedule').onclick=()=>{const ids=[...new Set(Object.keys(S.plan).reduce((all,date)=>all.concat(S.plan[date]),[]).filter(T))];if(ids.length&&!confirm(`Clear all ${ids.length} scheduled titles?`))return;S.plan={};try{localStorage.removeItem(MARATHON_MODE_KEY)}catch{}ids.forEach(id=>enqueue({id,d:''}));build();$('#schedule-status').textContent=`Cleared ${ids.length} scheduled titles. Schedule mode unlocked.`};
 $('#ex').onclick=()=>{$('#bk').value=JSON.stringify(S);$('#backup-status').textContent='Backup exported to the text box.'};
 $('#im').onclick=()=>{let next;try{next=normalizeState(JSON.parse($('#bk').value))}catch(error){$('#backup-status').textContent=`Import failed: ${error instanceof Error?error.message:'invalid backup data'}`;return}
  const old=S,ids=new Set([...Object.keys(old.w),...Object.keys(next.w)].map(Number)),dOf=(s,id)=>Object.keys(s.plan).find(k=>s.plan[k].includes(id))||'';
@@ -500,9 +603,9 @@ async function wikiSummary(x){
  }
  wikiData.set(x.id,null);return null
 }
-let posterBusy=false;
+let posterBusy=false,posterRestartRequested=false;
 async function loadWikiPosters(){
- if(posterBusy)return;posterBusy=true;
+ if(posterBusy){posterRestartRequested=true;return}posterBusy=true;
  try{
   const generation=stateGeneration,queue2=D.filter(x=>!x.poster&&!S.wikiImg[x.id]);let done=0;const errors=[];
   for(let i=0;i<queue2.length;i+=4){
@@ -513,12 +616,12 @@ async function loadWikiPosters(){
    if(errors.some(m=>/\((429|5\d\d)\)|Failed to fetch/i.test(m)))break
   }
   if(errors.length)showPosterNotice(`Fallback poster lookup stopped after ${done} of ${queue2.length} titles: ${errors[0]}`)
- }finally{posterBusy=false}
+ }finally{posterBusy=false;if(posterRestartRequested){posterRestartRequested=false;startPosterLookup()}}
 }
 function showPosterNotice(message){const notice=$('#poster-notice');notice.textContent=message;notice.hidden=false;clearTimeout(posterNoticeTimer);posterNoticeTimer=setTimeout(()=>{notice.hidden=true},9000)}
-function startPosterLookup(){loadWikiPosters().catch(e=>showPosterNotice(`Poster lookup could not finish: ${e instanceof Error?e.message:'Unknown error'}`))}
-loadCfg();cd();setInterval(cd,3e4);
-loadCatalog().then(()=>{build();startPosterLookup();if(cfg)pull().then(()=>{if(queue.length)flush()})}).catch(error=>{console.error('Title data failed to load.',error);setSyncStatus(error.message,true);build()});
+function startPosterLookup(){if(posterBusy){posterRestartRequested=true;return}loadWikiPosters().catch(e=>showPosterNotice(`Poster lookup could not finish: ${e instanceof Error?e.message:'Unknown error'}`))}
+loadCfg();cd();setInterval(cd,3e4);setInterval(()=>{const today=iso(new Date());if(today!==lastScheduleDay){lastScheduleDay=today;if(rollMissedScheduleForward())build()}},60000);
+loadCatalog().then(()=>{rollMissedScheduleForward();build();startPosterLookup();if(cfg)pull().then(()=>{if(queue.length)flush()})}).catch(error=>{console.error('Title data failed to load.',error);setSyncStatus(error.message,true);build()});
 </script>
 </body>
 </html>
