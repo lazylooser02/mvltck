@@ -21,10 +21,11 @@ The endpoint must be reachable without Google sign-in for GitHub Pages to call i
 
 ## Publish and connect
 
-1. Keep `The Marvel Tracker.html`, `data.js`, `icon.svg`, and `apple-touch-icon.png` in the repository root. The Pages workflow publishes the tracker as `index.html` without requiring that file in the source repository.
-2. Open the published site and enter the deployed `/exec` URL and token in **Home → Google Sheets sync**.
-3. Choose **Save and sync**. Settings are stored in that browser's local storage. Use **Sync now** to request a refresh immediately.
-4. Repeat on each device using the same Sheet, URL, and token.
+1. Keep `index.html`, `data.js`, `icon.svg`, and `apple-touch-icon.png` in the repository root.
+2. In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+3. Open the published site and enter the deployed `/exec` URL and token in **Home → Google Sheets sync**.
+4. Choose **Save and sync**. Settings are stored in that browser's local storage. Use **Sync now** to request a refresh immediately.
+5. Repeat on each device using the same Sheet, URL, and token.
 
 Changes are uploaded as progress operations; the catalogue is loaded from `data.js`. Only watched status, timestamps, and planned dates are synced to the **Progress** tab. Keep using **Progress backup** for an independent local backup.
 

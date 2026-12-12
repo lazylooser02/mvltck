@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Marvel Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100f16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marvel Tracker">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#090b12;--sf:#121622;--sf2:#191f2e;--tx:#f5f7fb;--mu:#9da8bc;--ln:#293247;--rd:#e62429;--ess:#f5c451;--rec:#79a9ff;--opt:#8d8d9b;--ok:#43d19e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 15% -10%,#35131b 0,transparent 38%),radial-gradient(ellipse at 100% 0%,#152b4d 0,transparent 32%),var(--bg);background-attachment:fixed;color:var(--tx);font:400 15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.04em;margin:0}
+button,select,input{font:inherit;color:var(--tx)}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rd);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:#10131bdd;border-bottom:1px solid #e6242966;backdrop-filter:blur(16px);padding-top:env(safe-area-inset-top,0px)}
+nav .w{display:flex;align-items:center;gap:22px;padding:12px 24px}
+.logo{font:400 28px "Bebas Neue",sans-serif;letter-spacing:.07em;color:var(--rd);margin-right:auto;text-shadow:0 0 24px #e6242933;white-space:nowrap;flex:none}
+.tab{background:none;border:0;padding:8px 3px;color:var(--mu);border-bottom:2px solid transparent;transition:color .18s,border-color .18s;white-space:nowrap}.tab:hover,.tab.on{color:var(--tx)}.tab.on{border-color:var(--rd)}
+.w{max-width:1360px;margin:0 auto;padding:0 24px}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:34px;border:1px solid #49303b;border-radius:28px;background:linear-gradient(115deg,#80121ded,#181e33f0 58%,#0c111df5);box-shadow:0 24px 70px #0008;margin:24px 0 18px}
+.hero:after{content:"MARVEL";position:absolute;right:-12px;bottom:-58px;font-weight:1000;font-size:clamp(100px,20vw,260px);letter-spacing:-.08em;color:#ffffff09;white-space:nowrap;pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,5vw,64px);line-height:1.02;max-width:780px;letter-spacing:-.04em}
+.hero p{color:#e0e5f0;margin:8px 0 0;max-width:60ch}
+.panel{position:relative;background:linear-gradient(150deg,#171e2d,#101520 82%);border:1px solid var(--ln);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 14px 38px #0004}
+.progress-panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#171e2d,#101520)}
+.progress-panel:after{content:attr(data-watermark);position:absolute;right:-12px;bottom:-58px;font-weight:1000;font-size:clamp(100px,18vw,230px);letter-spacing:-.08em;line-height:1;color:#ffffff09;white-space:nowrap;pointer-events:none}
+.progress-panel>*,.home-progress>*{position:relative;z-index:1}
+.pg{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.ring{--v:0;width:144px;height:144px;border-radius:50%;background:conic-gradient(var(--rd) calc(var(--v)*1%),#293247 0);display:grid;place-items:center;flex:none;box-shadow:0 0 34px #e6242920}
+.ring div{width:112px;height:112px;border-radius:50%;background:#10141e;display:grid;place-items:center;font:400 38px "Bebas Neue",sans-serif}
+.ps{display:grid;grid-template-columns:repeat(3,minmax(110px,1fr));gap:10px;margin-top:14px}.ps>div{padding:12px 14px;border:1px solid #ffffff12;border-radius:13px;background:#090e19a8}.ps b{font:400 30px "Bebas Neue",sans-serif}.ps span{color:var(--mu);font-size:12px}
+.cd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--mu);font-size:13px}.cd b{font:400 24px "Bebas Neue",sans-serif;color:var(--tx);background:var(--sf2);padding:0 10px;border-radius:6px}
+.fl{margin:12px 0}.fl h3{font:600 11px Inter;letter-spacing:.12em;color:var(--mu);margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#121826;border:1px solid var(--ln);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--mu);transition:background .18s,border-color .18s,color .18s,transform .18s}.chip:hover{border-color:#596783;color:var(--tx);transform:translateY(-1px)}.chip.on{background:#54202a;border-color:#a83a48;color:#fff}
+.chip.dd.on{background:var(--ess);border-color:var(--ess);color:#111;font-weight:600}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:14px 0}.sort-hint{display:block;color:var(--mu);font-size:11px;margin-top:4px}
+select,input[type=search],input[type=date],input[type=url],input[type=password]{background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:8px 11px;color:var(--tx)}
+.sec{margin:26px 0 6px}.sec h2{font-size:clamp(30px,5vw,44px)}.sec p{color:var(--mu);margin:0}
+.saga{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ln);margin-top:22px;padding-top:12px}.saga h2{font-size:30px}.saga span{color:var(--mu);font-size:13px}
+.ph{width:100%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#161c29,#111621);border:1px solid var(--ln);border-radius:13px;padding:13px 16px;margin-top:10px;font:400 22px "Bebas Neue",sans-serif;letter-spacing:.05em;transition:border-color .18s,background .18s}
+.ph:hover{border-color:#596783;background:#1a2131}
+.ph small{font:400 13px Inter;color:var(--mu);letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:13px;margin-top:12px}
+.c{background:linear-gradient(155deg,#171e2b,#10141e 82%);border:1px solid #ffffff12;border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 10px 24px #0004;transition:transform .2s,border-color .2s,box-shadow .2s}
+.c:hover{border-color:#e6242977;transform:translateY(-3px);box-shadow:0 17px 32px #0007}
+.poster-area{position:relative}
+.poster-open{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.poster-open:focus-visible{outline-offset:-3px}
+.po{position:relative;isolation:isolate;aspect-ratio:2/3;overflow:hidden;background:linear-gradient(165deg,hsl(var(--h) 70% 36%),hsl(var(--h) 60% 10%));display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff}
+.po::before{content:"";position:absolute;z-index:1;width:150px;height:150px;border:22px solid #ffffff18;border-radius:50%;right:-25px;top:-80px;pointer-events:none}
+.po::after{content:attr(data-watermark);position:absolute;z-index:1;right:10px;top:3px;font-weight:1000;font-size:66px;line-height:1;letter-spacing:-.1em;color:#ffffff22;white-space:nowrap;pointer-events:none}
+.po img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.poster-open:hover .po img{transform:scale(1.045)}
+.po .t{position:relative;z-index:2;font:400 28px/.95 "Bebas Neue",sans-serif;letter-spacing:.03em;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.po .y{position:relative;z-index:2;font-size:12px;opacity:.85;margin-top:4px}
+.c.on .po img{filter:grayscale(.7) brightness(.68)}
+.st{position:absolute;top:10px;left:10px;z-index:3;font:700 9px Inter;letter-spacing:.08em;padding:5px 8px;border-radius:999px;background:#070a10e8;color:#e4e9f2;border:1px solid #ffffff45;cursor:pointer;transition:filter .18s,transform .18s}.st:hover{filter:brightness(1.2);transform:translateY(-1px)}.st:focus-visible{outline:2px solid #fff;outline-offset:3px}.st.watched,.c.on .st{background:#087450e8;border-color:#65e8b588;color:#fff}
+.st.up,.st.up:hover{background:#4a3a0de8;border-color:#f5c45188;color:#ffe3a1;cursor:default;transform:none;filter:none}
+.ut{position:absolute;bottom:10px;left:10px;z-index:2;font:600 10px Inter;letter-spacing:.04em;padding:5px 8px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff}
+.ct{position:absolute;top:10px;right:10px;z-index:2;font:700 11px Inter;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#111;box-shadow:0 2px 8px #0006}
+.ct.E{background:var(--ess)}.ct.R{background:var(--rec)}.ct.O{background:var(--opt);color:#fff}
+.tag{display:inline-block;font:600 10px Inter;letter-spacing:.04em;padding:2px 7px;border-radius:10px;background:var(--sf2);white-space:nowrap}.tag.E{color:var(--ess)}.tag.R{color:var(--rec)}.tag.O{color:var(--mu)}
+.card-info{padding:13px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:42px}
+.card-info h3{font:800 15px/1.25 Inter,system-ui,sans-serif;min-height:0;margin:0;letter-spacing:0;flex:1;padding-top:2px}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap}
+.card-tags .tag{font-size:10px;background:#222a39;color:#c5ccda}
+.card-tags .story-year{background:#30243c;color:#e3c2ff}
+.empty{grid-column:1/-1;text-align:center;color:var(--mu);padding:28px;border:1px dashed var(--ln);border-radius:12px}
+dialog{background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:16px;max-width:760px;width:calc(100% - 28px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.profile-dialog{width:min(1000px,calc(100% - 24px));max-width:1000px;max-height:94vh;overflow:auto;position:relative}
+.detail-cover{height:clamp(180px,30vh,300px);position:relative;overflow:hidden;background:linear-gradient(135deg,hsl(var(--h) 60% 28%),#101018)}
+.detail-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55);transform:scale(1.02)}
+.detail-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--sf),transparent 90%)}
+.x{position:absolute;top:14px;right:14px;z-index:5;margin:0;background:#111119d9}
+.md{max-width:920px;margin:-90px auto 34px;padding:0 24px;position:relative;z-index:2}
+.detail-head{display:flex;align-items:end;gap:22px}
+.detail-poster{width:160px;flex:none}
+.detail-poster .po{border-radius:12px;border:2px solid #ffffff30;box-shadow:0 18px 45px #000a}
+.detail-name{padding-bottom:8px;min-width:0}
+.eyebrow{color:var(--rd);font-size:12px;font-weight:700;letter-spacing:.18em;margin:0 0 8px}
+.detail-name .eyebrow{color:#ffb7ba}
+.detail-name h2{font-size:clamp(32px,5vw,54px);line-height:1;margin:8px 0}
+.detail-tags,.detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+.detail-actions{margin-top:16px}
+.detail-columns{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,.8fr);gap:16px;margin-top:24px}
+.detail-panel{background:linear-gradient(150deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-radius:14px;padding:18px;margin-bottom:12px}
+.detail-panel h3{font-size:24px;margin-bottom:8px}
+.detail-panel p{color:#c4c4cf;margin:0;line-height:1.7}
+.detail-panel #detail-synopsis{white-space:pre-line}
+.detail-panel .watch-link{display:inline-flex;margin-top:8px;color:#b8d0ff;font-weight:600}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 12px}.dl dt{color:var(--mu)}.dl dd{margin:0;font-weight:600}
+.detail-status{color:var(--mu)!important;font-size:13px;margin-top:10px!important}
+@media(max-width:620px){.md{margin-top:-62px;padding:0 14px}.detail-head{gap:14px}.detail-poster{width:112px}.detail-columns{grid-template-columns:1fr;gap:0}.detail-panel{padding:15px}.detail-name h2{font-size:29px}}
+.btn{background:#1b2230;border:1px solid #ffffff1a;border-radius:10px;padding:9px 14px;transition:background .18s,border-color .18s,transform .18s;cursor:pointer}.btn:hover{background:#283246;border-color:#53617a;transform:translateY(-1px)}.btn:focus-visible{outline:2px solid #e62429;outline-offset:2px}.btn:disabled,.btn:disabled:hover{opacity:.55;cursor:not-allowed;transform:none}.btn.p{background:linear-gradient(135deg,#f02b32,#b51220);border-color:#f34b51;color:#fff;font-weight:600}.btn.p:hover{background:linear-gradient(135deg,#ff454c,#d51b29)}
+.pl{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;align-items:start}
+#backup-status{min-height:1.5em;margin:8px 0 0!important}
+.sync-fields{display:grid;gap:10px;margin:14px 0}
+.sync-field{display:grid;gap:5px;color:var(--mu);font-size:12px;font-weight:600}
+.sync-field input{width:100%;min-height:40px}
+.sync-actions{display:flex;gap:8px;flex-wrap:wrap}
+#sync-status{min-height:1.5em;margin:10px 0 0!important}
+#sync-status[data-error="true"]{color:#ff858a!important}
+.sync-warning{margin:10px 0 0;color:#e8c879;font-size:12px}
+.plan-picker,.plan-schedule{min-width:0}
+.plan-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.plan-head h2,.plan-schedule-head h2{font-size:28px;margin:0}
+.plan-head p,.plan-schedule-head p{color:var(--mu);margin:5px 0 0}
+.plan-quick{display:flex;gap:7px;flex:none}
+.plan-quick .btn{padding:7px 10px;font-size:12px}
+.plan-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.plan-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--mu);font-size:12px;font-weight:600}
+.plan-field.search-field{grid-column:1/-1}
+.plan-field input,.plan-field select{width:100%;min-height:40px}
+.plan-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.plan-stat{padding:11px 12px;border:1px solid #ffffff12;border-radius:12px;background:#090e19a8;min-width:0}
+.plan-stat strong{display:block;font:400 25px/1 "Bebas Neue",sans-serif}
+.plan-stat span{display:block;color:var(--mu);font-size:11px;margin-top:5px}
+.plan-results-head,.plan-schedule-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan-results-head{margin-top:18px}
+.plan-results-head h3{margin:0;font-size:17px}
+.plan-results-head span{color:var(--mu);font-size:12px}
+.pk{max-height:520px;overflow:auto;margin-top:9px}
+.pick-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 12px;border:1px solid #ffffff12;border-radius:12px;background:#0d121d;margin-top:8px}
+.pick-item:hover{border-color:#596783}
+.pick-title{font-weight:650;line-height:1.3}
+.pick-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:5px;color:var(--mu);font-size:11px}
+.pick-item .btn{min-width:84px;padding:7px 10px;font-size:12px}
+.pick-item .btn:disabled{cursor:default;transform:none;background:#16352f;border-color:#27634f;color:#a5e8ce}
+.plan-empty{padding:20px 14px;text-align:center;color:var(--mu);border:1px dashed var(--ln);border-radius:12px;margin-top:10px}
+.plan-schedule{padding:22px;border:1px solid var(--ln);border-radius:18px;background:linear-gradient(150deg,#171e2d,#101520 82%);box-shadow:0 14px 38px #0004}
+.plan-schedule-head{margin-bottom:14px}
+.dy{border:1px solid var(--ln);border-radius:13px;margin-top:10px;overflow:hidden;background:#0d121d}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:var(--sf2);font-weight:600}
+.day-date{min-width:0}
+.day-date strong{display:block}
+.day-date span{display:block;color:var(--mu);font-size:11px;font-weight:400;margin-top:3px}
+.day-totals{display:flex;gap:10px;align-items:center;color:var(--mu);font-size:12px;font-weight:400;white-space:nowrap}
+.day-add{background:none;border:1px solid #ffffff20;border-radius:8px;color:var(--tx);padding:5px 8px;cursor:pointer;font-size:11px}
+.day-add:hover{border-color:#e62429;color:#fff}
+.day-progress{height:3px;background:#252d3b}
+.day-progress span{display:block;height:100%;background:linear-gradient(90deg,#e62429,#ff777c)}
+.it{display:flex;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--ln)}
+.it label{flex:1;cursor:pointer}
+.it.d label{text-decoration:line-through;color:var(--mu)}
+.it button{background:none;border:0;color:var(--mu);font-size:20px;cursor:pointer;padding:2px 6px}
+.it button:hover{color:#ff858a}
+@media(max-width:800px){.pl{grid-template-columns:1fr}}
+@media(max-width:520px){.panel.plan-picker,.plan-schedule{padding:16px}.plan-head{display:block}.plan-quick{margin-top:12px}.plan-summary{gap:6px}.plan-stat{padding:9px}.plan-stat strong{font-size:22px}.day-totals{gap:6px}.day-add{font-size:10px;padding:5px}.pick-item{padding:10px;gap:8px}.pick-item .btn{min-width:72px}}
+textarea{width:100%;height:70px;background:var(--sf);border:1px solid var(--ln);border-radius:8px;color:var(--tx);padding:8px;font-size:12px}
+footer{color:var(--mu);font-size:12px;text-align:center;padding:30px 20px}
+.home-hero{position:relative;isolation:isolate;overflow:hidden;padding:34px;border:1px solid #49303b;border-radius:28px;background:linear-gradient(115deg,#80121ded,#181e33f0 58%,#0c111df5);box-shadow:0 24px 70px #0008;margin:24px 0}
+.home-hero>*{position:relative;z-index:1}
+.home-hero:after{content:"MARVEL";position:absolute;z-index:0;right:-12px;bottom:-58px;font-weight:1000;font-size:clamp(100px,20vw,260px);letter-spacing:-.08em;color:#ffffff09;white-space:nowrap;pointer-events:none}
+.home-hero h1{font-size:clamp(40px,6vw,76px);line-height:.98;max-width:20ch;letter-spacing:-.045em}
+.home-hero>p:last-child{color:#e0e5f0;max-width:54ch;margin:14px 0 0}
+.home-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.home-next{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:20px;align-items:center}
+.home-next .po{border-radius:10px}
+.home-next h2{font-size:clamp(30px,4vw,44px);line-height:1;margin:4px 0 8px}
+.home-next .next-meta{color:var(--mu);margin:0 0 14px}
+.home-next .next-copy{color:var(--mu);font-size:13px}
+.home-progress{display:flex;gap:18px;align-items:center;min-width:0}
+.home-progress>div:last-child{min-width:0;flex:1}
+.home-progress .ring{width:100px;height:100px}
+.home-progress .ring div{width:76px;height:76px;font-size:26px}
+.home-progress h2{font-size:23px;white-space:normal}
+.home-progress p{color:var(--mu);margin:4px 0}
+.home-progress .cd{display:block;white-space:normal;font-size:10px;line-height:1.7}
+.home-progress .cd b{font-size:14px;padding:0 3px}
+.home-progress .btn{margin-top:6px}
+.next-actions{display:flex;gap:8px;flex-wrap:wrap}
+.home-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.home-bottom .panel{margin:0}
+.home-bottom #recent .grid{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.home-bottom #recent .card-info{padding:10px}
+.home-bottom #recent .card-info h3{font-size:14px}
+.home-bottom-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.home-bottom-head h2{font-size:28px}
+.home-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.home-sync{margin-top:16px}
+.poster-notice{position:fixed;right:18px;bottom:18px;z-index:10;max-width:min(420px,calc(100vw - 36px));padding:12px 16px;border:1px solid var(--ln);border-radius:10px;background:var(--sf2);box-shadow:0 10px 32px #0008;color:var(--tx);font-size:13px}
+@media(max-width:760px){.w{padding:0 16px}nav .w{padding:10px 16px}.home-grid,.home-bottom{grid-template-columns:1fr}.home-hero{padding:24px 19px}.home-next{grid-template-columns:120px 1fr;gap:14px}.hero{padding:24px 19px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ps{grid-template-columns:repeat(2,minmax(0,1fr))}.pg{gap:18px}.ring{width:120px;height:120px}.ring div{width:94px;height:94px}}
+@media(max-width:420px){.w{padding:0 12px}nav .w{gap:8px;padding:9px 12px}.logo{font-size:20px;letter-spacing:.04em}.tab{font-size:12px;padding:7px 1px}.home-hero{padding:24px 19px}.home-next{grid-template-columns:1fr}.home-next .po{max-width:180px}.home-progress{gap:12px;padding:16px}.grid{gap:8px}.card-info{padding:10px}.card-heading{min-height:48px;gap:6px}.card-info h3,.home-bottom #recent .card-info h3{font-size:12px;line-height:1.25}.card-tags{gap:4px}.card-tags .tag{font-size:9px}.st,.ut{font-size:8px}}
+@media(max-width:360px){nav .w{gap:6px;padding:8px}.logo{font-size:18px}.tab{font-size:11px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><div class="w"><span class="logo">THE MARVEL TRACKER</span><button class="tab on" data-v="home" aria-current="page">Home</button><button class="tab" data-v="tr">Track</button><button class="tab" data-v="pl">Daily plan</button></div></nav>
+<div class="w">
+<section id="home">
+<div class="home-hero"><p class="eyebrow">YOUR MARVEL JOURNEY</p><h1>Every story. Your timeline.</h1><p>Pick up where you left off, track what you’ve watched, and build a day-by-day plan that fits you.</p></div>
+<div class="home-grid"><div class="panel home-next" id="next"></div>
+<div class="panel home-progress"><div class="ring" id="hring"><div id="hrp">0%</div></div><div><h2>Journey progress</h2><p id="hs1">0 / 0 watched</p><p id="hs2">0 hours left</p><div class="cd" id="hcd"></div><button class="btn" data-v="tr">Open tracker</button></div></div></div>
+<div class="home-bottom"><div class="panel"><div class="home-bottom-head"><h2>Recently watched</h2><button class="btn" data-v="tr">View all</button></div><div id="recent"></div></div>
+<div class="panel"><h2 style="font-size:28px">Make it your marathon</h2><p style="color:var(--mu)">Choose exactly what you want to watch on each day.</p><div class="home-links"><button class="btn p" data-v="pl">Plan a day</button><button class="btn" data-v="tr">Browse all titles</button></div></div></div>
+<div class="panel home-sync" id="sync-panel"><h2 style="font-size:28px">Google Sheets sync</h2><p style="color:var(--mu);font-size:13px">Movie and series details load from data.js. Your watched log and daily plan sync through the Progress tab in your Sheet. Changes sync automatically. Paste the Web App URL and token from the Code.gs setup steps.</p><div class="sync-fields"><label class="sync-field">Apps Script Web App URL<input type="url" id="sync-url" autocomplete="url" placeholder="https://script.google.com/macros/s/.../exec"></label><label class="sync-field">Sync token<input type="password" id="sync-token" autocomplete="new-password" placeholder="Token from showToken()"></label></div><div class="sync-actions"><button class="btn p" id="sync-save" type="button">Save and sync</button><button class="btn" id="sync-now" type="button">Sync now</button></div><p class="sync-warning">Anyone with your token can read and change your Sheet data. Read requests send it in the URL. It is stored only in this browser. Never share or commit it.</p><p class="detail-status" id="sync-status" role="status" aria-live="polite">Not connected yet.</p></div>
+</section>
+<section id="tr" hidden>
+<div class="hero" id="track-hero"><h1>Track your Marvel journey</h1><p>Keep track of the Marvel movies and series you’ve watched across the Marvel universe.</p></div>
+<div class="panel progress-panel" id="progress-panel" data-watermark="MCU"><div class="pg"><div class="ring" id="ring"><div id="rp">0%</div></div>
+<div><h2 id="progress-title" style="font-size:30px">MCU progress</h2><div class="ps"><div><b id="s1">0 / 0</b><br><span>Watched</span></div><div id="s2w" hidden><b id="s2">0</b><br><span>Essentials left</span></div><div><b id="s3">0h</b><br><span>Hours left</span></div></div><div class="cd" id="cd"></div></div></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--mu)">Progress backup</summary><p style="color:var(--mu);font-size:13px">Export to keep a backup. Importing replaces your current progress and syncs it to the Sheet.</p><textarea id="bk" aria-label="Backup data"></textarea><button class="btn" id="ex" type="button">Export backup</button> <button class="btn" id="im" type="button">Import backup</button><p class="detail-status" id="backup-status" role="status" aria-live="polite"></p></details></div>
+<div class="fl"><h3>UNIVERSE</h3><div class="chips" id="fu"></div></div>
+<div class="fl"><h3>TYPE</h3><div class="chips" id="ft"></div></div>
+<div class="fl"><h3>WATCH STATUS</h3><div class="chips" id="fs"></div></div>
+<div class="fl"><div class="chips"><button class="chip dd" id="dd" aria-pressed="false">Doomsday: off</button></div></div>
+<div class="fl" id="fcw" hidden><h3>IMPORTANCE FOR AVENGERS: DOOMSDAY</h3><div class="chips" id="fc"></div></div>
+<div class="row"><span id="cnt" style="color:var(--mu)"></span><span><input type="search" id="q" placeholder="Search titles" aria-label="Search"> <select id="so" aria-label="Viewing order"><option value="release">Release order</option><option value="story">Story order</option></select><small class="sort-hint" id="sort-hint"></small></span></div>
+<div id="lib"></div>
+</section>
+<section id="pl" hidden>
+<div class="hero"><h1>Daily plan</h1><p>Choose a day, then add the titles you’ll watch on it.</p></div>
+<div class="pl">
+<div class="panel plan-picker">
+ <div class="plan-head"><div><h2>Build your watch day</h2><p>Choose from released titles you haven’t watched yet.</p></div><div class="plan-quick"><button class="btn" type="button" data-date="today">Today</button><button class="btn" type="button" data-date="tomorrow">Tomorrow</button></div></div>
+ <div class="plan-controls">
+  <label class="plan-field">Watch date<input type="date" id="dt" aria-label="Date"></label>
+  <label class="plan-field">Doomsday category<select id="pc" aria-label="Filter by Doomsday importance"><option value="">All categories</option><option value="E">Essential</option><option value="R">Recommended</option><option value="O">Optional</option></select></label>
+  <label class="plan-field search-field">Find a title<input type="search" id="pq" placeholder="Search movies and series" aria-label="Search titles to plan"></label>
+ </div>
+ <div class="plan-summary" id="plan-summary" aria-live="polite"></div>
+ <div class="plan-results-head"><h3>Available titles</h3><span id="pick-count"></span></div>
+ <div class="pk" id="pk"></div>
+</div>
+<div class="plan-schedule">
+ <div class="plan-schedule-head"><div><h2>Your schedule</h2><p>Planned days and their watch progress.</p></div></div>
+ <div id="days"></div>
+</div>
+</div>
+</section>
+</div>
+<div class="poster-notice" id="poster-notice" role="status" hidden></div>
+<dialog id="dg" class="profile-dialog" aria-labelledby="detail-title"><button class="btn x" id="dx" aria-label="Back to tracker">← Back to tracker</button><div class="detail-cover" id="detail-cover"></div><div class="md" id="mb"></div></dialog>
+<footer>An unofficial fan project, not affiliated with or endorsed by Marvel or Disney. Series runtimes are approximate. Doomsday categories come from your Sheet. Plot summaries use Wikipedia plot sections when available; posters come from your Sheet, with Wikipedia thumbnails as a fallback.</footer>
+<script src="./data.js"></script>
+<script>
+const U=['MCU','Spider-Man','X-Men','Sony Marvel','Marvel TV','MCU Animated','MCU Specials','Other Marvel'];
+const UMARK=['MCU','SP','X','SM','TV','AN','S','M'];
+const STORY_PHASE_YEARS={1:'1943–2012',2:'2012–2015',3:'2016–2024',4:'2016–2025',5:'2024–2027',6:'1960s (alternate Earth) · 2026+'};
+let D=[];const BY=new Map(),T=id=>BY.get(id);
+const $=s=>document.querySelector(s),CN={E:'Essential',R:'Recommended',O:'Optional'},hm=m=>!m?'TBA':m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m';
+const F={u:new Set([0]),t:'',s:'',c:'',d:false,open:{1:true,2:true,3:true,4:true,5:true,6:true}};
+let S={w:{},plan:{},recent:[],wiki:{},wikiImg:{}};
+const hue=t=>[...t].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360;
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const isUp=x=>!!x.rd&&x.rd>iso(new Date());
+const posterSrc=x=>x.poster||S.wikiImg[x.id]||'';
+const isRecord=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+const parseUrl=value=>{if(typeof value!=='string')return null;try{return new URL(value)}catch{return null}};
+const num=k=>/^\d+$/.test(k)?Number(k):null;
+function normalizeState(value){
+ if(!isRecord(value)||!isRecord(value.w)||!isRecord(value.plan))throw new Error('Backup must include watched progress and planned days.');
+ const state={w:{},plan:{},recent:[],wiki:{},wikiImg:{}};
+ for(const [key,watched] of Object.entries(value.w)){const id=num(key);if(id===null)continue;if(watched===true)state.w[id]=true;else if(watched!==false)throw new Error('Watched progress contains an invalid value.')}
+ const planned=new Set();
+ for(const [date,ids] of Object.entries(value.plan)){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(new Date(date+'T00:00:00').getTime())||iso(new Date(date+'T00:00:00'))!==date)throw new Error('A planned day has an invalid date.');
+  if(!Array.isArray(ids))throw new Error('A planned day must contain a list of titles.');
+  const valid=ids.map(Number).filter(id=>Number.isInteger(id)&&!planned.has(id));
+  valid.forEach(id=>planned.add(id));if(valid.length)state.plan[date]=valid
+ }
+ for(const [key,source] of Object.entries(isRecord(value.wiki)?value.wiki:{})){const id=num(key),url=parseUrl(source);if(id!==null&&url?.protocol==='https:'&&url.hostname==='en.wikipedia.org')state.wiki[id]=url.href}
+ for(const [key,source] of Object.entries(isRecord(value.wikiImg)?value.wikiImg:{})){const id=num(key);if(id!==null&&parseUrl(source)?.protocol==='https:')state.wikiImg[id]=source}
+ if(value.recent!==undefined&&!Array.isArray(value.recent))throw new Error('Recent watches must be a list.');
+ state.recent=[...new Set((value.recent||[]).map(Number).filter(id=>Number.isInteger(id)&&state.w[id]))];
+ return state
+}
+let stateGeneration=0,persistenceBlocked=false,storageWarningShown=false,posterNoticeTimer;
+try{const raw=localStorage.getItem('mtracker-v2');if(raw)S=normalizeState(JSON.parse(raw))}catch(error){persistenceBlocked=true;console.error('Saved tracker data could not be loaded.',error);showPosterNotice('Saved progress could not be loaded. Sync from your Sheet or import a backup.')}
+const save=()=>{if(persistenceBlocked)return;try{localStorage.setItem('mtracker-v2',JSON.stringify(S));storageWarningShown=false}catch(error){console.error('Tracker progress could not be saved.',error);if(!storageWarningShown){showPosterNotice('Progress could not be saved in this browser. Your Sheet sync still keeps it.');storageWarningShown=true}}};
+
+/* ---------- Catalogue (from data.js) ---------- */
+function setCatalog(rows){
+ D=rows.map(r=>{let u=U.indexOf(r.universe);if(u<0){U.push(r.universe||'Other');UMARK.push((r.universe||'?').split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,3));u=U.length-1}
+  const c=String(r.doomsday||'').toUpperCase();
+  return{id:Number(r.id),t:String(r.title),y:Number(r.release_year)||0,k:r.type==='S'?'S':'M',u,p:Number(r.phase)||0,c:c==='E'||c==='R'?c:'O',m:Number(r.minutes)||0,sy:r.story_year||'',so:r.story_order===''||r.story_order==null?Infinity:Number(r.story_order),rd:r.release_date||'',note:r.doomsday_note||'',poster:parseUrl(r.poster_url)?.protocol==='https:'?r.poster_url:'',tile:parseUrl(r.tile_url)?.protocol==='https:'?r.tile_url:''}});
+ BY.clear();D.forEach(x=>BY.set(x.id,x))
+}
+async function loadCatalog(){
+ const rows=window.MARVEL_DATA;
+ if(!Array.isArray(rows)||!rows.length)throw new Error('Could not load data.js. Keep it beside the tracker page.');
+ setCatalog(rows)
+}
+
+/* ---------- Auto sync ---------- */
+const CFG_KEY='mtracker-sync-v1',QUEUE_KEY='mtracker-queue-v1';
+let cfg=null,queue=[],flushTimer=null,syncing=false,pulling=false,cbSeq=0,failStreak=0;
+try{queue=JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]')}catch{queue=[]}
+const saveQueue=()=>{try{localStorage.setItem(QUEUE_KEY,JSON.stringify(queue))}catch(e){console.warn('Sync queue not saved.',e)}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function setSyncStatus(message,isError=false){const s=$('#sync-status');s.textContent=message;s.dataset.error=String(isError)}
+function parseSyncConfig(rawUrl,rawToken){
+ let url;try{url=new URL(String(rawUrl||'').trim())}catch{throw new Error('Enter the deployed Apps Script Web App URL.')}
+ if(url.protocol!=='https:'||url.hostname!=='script.google.com'||!/^\/macros\/s\/[^/]+\/exec$/.test(url.pathname)||url.search||url.hash)throw new Error('Use the deployed script.google.com Web App URL ending in /exec.');
+ const token=String(rawToken||'').trim();if(!/^[A-Za-z0-9_-]{32,128}$/.test(token))throw new Error('Enter the sync token shown by showToken().');
+ return{url:url.href,token}
+}
+function loadCfg(){
+ try{const raw=localStorage.getItem(CFG_KEY);if(!raw)return;const c=JSON.parse(raw);cfg=parseSyncConfig(c.url,c.token);$('#sync-url').value=cfg.url;$('#sync-token').value=cfg.token}
+ catch(error){console.error('Saved sync settings invalid.',error);setSyncStatus('Saved sync settings are invalid. Re-enter the URL and token.',true)}
+}
+function requestCloud(config){
+ return new Promise((resolve,reject)=>{
+  const callback='__mtCb_'+Date.now()+'_'+(++cbSeq),script=document.createElement('script'),url=new URL(config.url);let done=false;
+  const finish=(err,res)=>{if(done)return;done=true;clearTimeout(timer);delete window[callback];script.remove();err?reject(err):resolve(res)};
+  const timer=setTimeout(()=>finish(new Error('Timed out contacting Apps Script.')),25000);
+  window[callback]=res=>res?.ok===true?finish(null,res):finish(new Error(res?.error||'Invalid response from Apps Script.'));
+  script.async=true;script.referrerPolicy='no-referrer';script.onerror=()=>finish(new Error('Could not load Apps Script. Check the deployment (Execute as: Me, Access: Anyone).'));
+  url.searchParams.set('action','load');url.searchParams.set('token',config.token);url.searchParams.set('callback',callback);url.searchParams.set('r',Date.now()+'_'+cbSeq);
+  script.src=url.href;document.head.appendChild(script)
+ })
+}
+function applyOps(st,ops){
+ for(const op of ops){
+  if(typeof op.w==='boolean'){if(op.w){st.w[op.id]=true;st.recent=[op.id,...st.recent.filter(i=>i!==op.id)]}else{delete st.w[op.id];st.recent=st.recent.filter(i=>i!==op.id)}}
+  if(typeof op.d==='string'){for(const k of Object.keys(st.plan)){st.plan[k]=st.plan[k].filter(i=>i!==op.id);if(!st.plan[k].length)delete st.plan[k]}if(op.d)(st.plan[op.d]=st.plan[op.d]||[]).push(op.id)}
+ }
+}
+function adoptCloud(cloud){
+ const base={w:{},plan:{},recent:[]},rows=(cloud.progress||[]).filter(r=>T(r.id));
+ rows.filter(r=>r.w).sort((a,b)=>String(b.at).localeCompare(String(a.at))).forEach(r=>{base.w[r.id]=true;base.recent.push(r.id)});
+ rows.filter(r=>r.d&&/^\d{4}-\d{2}-\d{2}$/.test(r.d)).forEach(r=>(base.plan[r.d]=base.plan[r.d]||[]).push(r.id));
+ applyOps(base,queue);S.w=base.w;S.plan=base.plan;S.recent=base.recent;stateGeneration++;build();startPosterLookup()
+}
+const clock=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+async function pull(){
+ if(!cfg||pulling)return;pulling=true;
+ try{setSyncStatus('Syncing with your Sheet…');adoptCloud(await requestCloud(cfg));failStreak=0;setSyncStatus('Synced at '+clock()+'. '+D.length+' titles loaded.'+(queue.length?' '+queue.length+' change(s) waiting to upload.':''))}
+ catch(error){console.error('Sheet sync failed.',error);setSyncStatus(error instanceof Error?error.message:'Sync failed.',true)}
+ finally{pulling=false}
+}
+function enqueue(op){queue.push(op);saveQueue();clearTimeout(flushTimer);if(cfg)flushTimer=setTimeout(flush,1200)}
+async function flush(){
+ if(!cfg||syncing||!queue.length)return;syncing=true;const batch=queue.slice();
+ try{
+  setSyncStatus('Saving '+batch.length+' change(s) to your Sheet…');
+  await fetch(cfg.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token:cfg.token,action:'ops',ops:batch})});
+  let cloud=null,ok=false;
+  for(let i=0;i<4&&!ok;i++){
+   await sleep(1500*(i+1));cloud=await requestCloud(cfg);
+   const rows=new Map((cloud.progress||[]).map(r=>[r.id,r]));
+   const last=new Map();batch.forEach(op=>{last.set(op.id,Object.assign(last.get(op.id)||{},op))});
+   ok=[...last.values()].every(op=>{const r=rows.get(op.id);return(typeof op.w!=='boolean'||!!r?.w===op.w)&&(typeof op.d!=='string'||(r?.d||'')===op.d)})
+  }
+  if(!ok)throw new Error('Upload could not be confirmed. Will retry.');
+  queue=queue.slice(batch.length);saveQueue();adoptCloud(cloud);failStreak=0;setSyncStatus('Saved and synced at '+clock()+'.')
+ }catch(error){console.error('Upload failed.',error);failStreak++;setSyncStatus(error instanceof Error?error.message:'Upload failed.',true);if(failStreak<5)flushTimer=setTimeout(flush,15000*failStreak)}
+ finally{syncing=false;if(queue.length&&failStreak===0)flush()}
+}
+async function connect(){
+ try{cfg=parseSyncConfig($('#sync-url').value,$('#sync-token').value);localStorage.setItem(CFG_KEY,JSON.stringify(cfg))}catch(error){setSyncStatus(error.message,true);return}
+ await pull();if(queue.length)flush()
+}
+$('#sync-save').onclick=connect;
+$('#sync-now').onclick=async()=>{if(!cfg){setSyncStatus('Save the URL and token first.',true);return}failStreak=0;await flush();await pull()};
+setInterval(()=>{if(!document.hidden&&cfg&&!queue.length&&!syncing)pull()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg&&!queue.length&&!syncing)pull()});
+
+/* ---------- UI ---------- */
+$('#dt').value=iso(new Date());
+function chips(el,opts,get,set){el.innerHTML=opts.map(o=>`<button type="button" class="chip${get(o[0])?' on':''}" aria-pressed="${get(o[0])}" data-k="${o[0]}">${o[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(b){set(b.dataset.k);build()}}}
+function poster(x,full,cardView=false){const im=posterSrc(x);return`<div class="po" data-id="${x.id}" data-watermark="${UMARK[x.u]}" style="--h:${hue(x.t)}">${im?`<img src="${im}" alt="${x.t} poster" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}${im?'':`<div class="t">${x.t}</div><div class="y">${x.y}</div>`}${full?'':`${cardView?`<span class="ut">${U[x.u]} · ${x.k=='M'?'Movie':'Series'}</span>`:''}${F.d?`<span class="ct ${x.c}" title="${CN[x.c]}">${x.c}</span>`:''}`}</div>`}
+const card=x=>`<article class="c${S.w[x.id]?' on':''}"><div class="poster-area"><button type="button" class="poster-open" data-o="${x.id}" aria-label="View details for ${x.t}">${poster(x,false,true)}</button>${isUp(x)?`<span class="st up">COMING ${x.rd}</span>`:`<button type="button" class="st${S.w[x.id]?' watched':''}" data-watched="${x.id}" aria-label="Mark ${x.t} as ${S.w[x.id]?'not watched':'watched'}" aria-pressed="${!!S.w[x.id]}">${S.w[x.id]?'WATCHED':'NOT WATCHED'}</button>`}</div><div class="card-info"><div class="card-heading"><h3>${x.t}</h3></div><div class="card-tags"><span class="tag" title="Release year">${x.y}</span><span class="tag" title="Runtime">${hm(x.m)}</span>${x.sy?`<span class="tag story-year" title="Approximate in-universe year: ${x.sy}">Story ${x.sy}</span>`:''}</div></div></article>`;
+function storyYear(x){const m=x.sy.match(/\d{4}/);return m?Number(m[0]):/\b1960s\b/.test(x.sy)?1960:Infinity}
+function orderTitles(titles,universe,mode){
+ return[...titles].sort((a,b)=>{
+  if(mode==='story'){if(universe===0){const ya=storyYear(a),yb=storyYear(b);if(ya!==yb)return ya-yb}if(a.so!==b.so)return a.so-b.so}
+  return a.y-b.y||(a.rd||'').localeCompare(b.rd||'')||a.id-b.id})
+}
+function list(){const q=$('#q').value.toLowerCase(),so=$('#so').value;
+ $('#sort-hint').textContent=so==='story'?'Approximate in-universe years; TVA and alternate-Earth stories are marked.':'Chronological release years within each universe.';
+ if(!D.length){$('#cnt').textContent='Showing 0 entries';$('#lib').innerHTML='<div class="grid"><div class="empty">No titles loaded. Check that data.js is beside the tracker page.</div></div>';return}
+ const stOk=x=>!F.s||(F.s==='w'?!!S.w[x.id]:F.s==='up'?isUp(x):!S.w[x.id]&&!isUp(x));
+ let L=D.filter(x=>F.u.has(x.u)&&(!F.t||x.k==F.t)&&stOk(x)&&(!F.d||!F.c||x.c==F.c)&&x.t.toLowerCase().includes(q));
+ $('#cnt').textContent='Showing '+L.length+' entries';
+ if(!L.length){$('#lib').innerHTML='<div class="grid"><div class="empty">No titles match. Clear a filter or pick another universe.</div></div>';return}
+ let h='';
+ [...F.u].sort((a,b)=>a-b).forEach(u=>{const A=orderTitles(L.filter(x=>x.u==u),u,so);if(!A.length)return;
+  h+=`<div class="sec"><h2>${u?U[u]:'The Marvel Cinematic Universe'}</h2><p>${u?A.length+' titles':so==='story'?'Curated viewing sequence through the MCU timeline.':'One universe. Countless stories. Your journey through every phase.'}</p></div>`;
+  if(u===0&&so==='story'){
+   [1,2,3,4,5,6].forEach(p=>{const B=A.filter(x=>x.p===p),o=F.open[p];if(!B.length)return;
+    h+=`<button class="ph story-phase" data-ph="${p}" aria-expanded="${!!o}"><span>Phase ${p}</span><small>Approx. ${STORY_PHASE_YEARS[p]} · ${B.length} titles ${o?'▲':'▼'}</small></button>${o?`<div class="grid">${B.map(card).join('')}</div>`:''}`});
+   return
+  }
+  if(u){h+=`<div class="grid">${A.map(card).join('')}</div>`;return}
+  [['The Infinity Saga','Phases 1–3',[1,2,3]],['The Multiverse Saga','Phases 4–6',[4,5,6]]].forEach(s=>{
+   h+=`<div class="saga"><h2>${s[0]}</h2><span>${s[1]}</span></div>`;
+   s[2].forEach(p=>{const B=A.filter(x=>x.p==p);if(!B.length)return;const w=B.filter(x=>S.w[x.id]).length,o=F.open[p];
+    h+=`<button class="ph" data-ph="${p}" aria-expanded="${!!o}"><span>Phase ${p}</span><small>${w}/${B.filter(x=>!isUp(x)).length} watched ${o?'▲':'▼'}</small></button>${o?`<div class="grid">${B.map(card).join('')}</div>`:''}`})})});
+ $('#lib').innerHTML=h}
+function stats(){const rel=D.filter(x=>!isUp(x)),scope=rel.filter(x=>F.u.has(x.u)&&(!F.t||x.k==F.t)),total=scope.length,watched=scope.filter(x=>S.w[x.id]).length,pc=total?Math.round(watched/total*100):0;
+ const universeName=F.u.size===U.length?'All Marvel':[...F.u].map(i=>U[i]).join(', '),typeName=F.t==='M'?' movies':F.t==='S'?' series':'',watermark=F.u.size===1?UMARK[[...F.u][0]]:'MARVEL';
+ $('#progress-panel').dataset.watermark=watermark;
+ $('#progress-title').textContent=universeName+typeName+' progress';$('#ring').style.setProperty('--v',pc);$('#rp').textContent=pc+'%';$('#s1').textContent=watched+' / '+total;
+ const hw=rel.filter(x=>S.w[x.id]).length,hp=rel.length?Math.round(hw/rel.length*100):0;
+ $('#hring').style.setProperty('--v',hp);$('#hrp').textContent=hp+'%';$('#hs1').textContent=hw+' / '+rel.length+' watched';
+ $('#s2w').hidden=!F.d;$('#s2').textContent=scope.filter(x=>x.c=='E'&&!S.w[x.id]).length;$('#s3').textContent=Math.round(scope.filter(x=>!S.w[x.id]).reduce((a,x)=>a+x.m,0)/60)+'h'}
+function cd(){const t=new Date('2026-12-18T00:00:00')-new Date(),d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=t<=0?'<b>Avengers: Doomsday is out</b>':'Avengers: Doomsday in <b>'+d+'</b>days <b>'+h+'</b>hrs <b>'+m+'</b>min',hs=t<=0?'<b>Avengers: Doomsday is out</b>':'Doomsday in <b>'+d+'d</b> <b>'+h+'h</b> <b>'+m+'m</b>';$('#cd').innerHTML=s;$('#hcd').innerHTML=hs}
+function home(){const x=D.find(x=>x.u===0&&!S.w[x.id]&&!isUp(x));
+ $('#next').innerHTML=!D.length?'<div><p class="eyebrow">TITLE DATA UNAVAILABLE</p><h2>Could not load data.js</h2><p class="next-copy">Make sure data.js is published beside the tracker page.</p></div>':x?`<div>${poster(x,true)}</div><div><p class="eyebrow">WATCH NEXT</p><h2>${x.t}</h2><p class="next-meta">${x.k=='M'?'Movie':'Series'} · ${x.y}${x.p?' · Phase '+x.p:''} · ${hm(x.m)}</p><p class="next-copy">Continue your MCU journey with the next unwatched entry.</p><div class="next-actions"><button class="btn p" data-o="${x.id}">View details</button><button class="btn" data-mark="${x.id}">Mark watched</button></div></div>`:'<div><p class="eyebrow">WATCH NEXT</p><h2>You’ve watched every released MCU title</h2><p class="next-copy">Browse another universe or check upcoming releases.</p><button class="btn p" data-v="tr">Browse all titles</button></div>';
+ const recent=S.recent.filter(id=>S.w[id]&&T(id)).slice(0,5);
+ $('#recent').innerHTML=recent.length?`<div class="grid">${recent.map(id=>card(T(id))).join('')}</div>`:'<p style="color:var(--mu)">Your watched titles will appear here.</p>';
+ $('#hs2').textContent=Math.round(D.filter(x=>!S.w[x.id]&&!isUp(x)).reduce((a,x)=>a+x.m,0)/60)+' hours left'}
+const dayOf=id=>Object.keys(S.plan).find(d=>S.plan[d].includes(id));
+function plan(){const q=$('#pq').value.toLowerCase().trim(),d=$('#dt').value,c=$('#pc').value,selected=(S.plan[d]||[]).filter(T),total=selected.reduce((a,i)=>a+T(i).m,0),done=selected.filter(i=>S.w[i]).length;
+ const dateLabel=d?new Date(d+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'Choose a date';
+ $('#plan-summary').innerHTML=`<div class="plan-stat"><strong>${selected.length}</strong><span>Titles on ${dateLabel}</span></div><div class="plan-stat"><strong>${hm(total)}</strong><span>Planned watch time</span></div><div class="plan-stat"><strong>${done}/${selected.length}</strong><span>Completed</span></div>`;
+ const matches=D.filter(x=>!S.w[x.id]&&!isUp(x)&&(!c||x.c==c)&&x.t.toLowerCase().includes(q));
+ $('#pick-count').textContent=`${matches.length} unwatched ${matches.length===1?'title':'titles'}`;
+ $('#pk').innerHTML=matches.map(x=>{const o=dayOf(x.id),added=!!d&&o===d;return`<div class="pick-item"><div><div class="pick-title">${x.t}</div><div class="pick-meta"><span>${U[x.u]}</span><span>·</span><span>${x.k=='M'?'Movie':'Series'}</span><span>·</span><span>${hm(x.m)}</span><span class="tag ${x.c}">${CN[x.c]}</span></div></div><button class="btn" type="button" data-a="${x.id}"${added||!d?' disabled':''}>${added?'Added':!d?'Choose date':o?'Move here':'Add'}</button></div>`}).join('')||'<div class="plan-empty">No unwatched titles match. Try another search or category.</div>';
+ const ds=Object.keys(S.plan).filter(k=>S.plan[k].some(T)).sort();
+ $('#days').innerHTML=ds.map(k=>{const ids=S.plan[k].filter(T),tot=ids.reduce((a,i)=>a+T(i).m,0),watched=ids.filter(i=>S.w[i]).length,pc=ids.length?Math.round(watched/ids.length*100):0,date=new Date(k+'T00:00');return`<div class="dy"><div class="dh"><div class="day-date"><strong>${date.toLocaleDateString(undefined,{weekday:'long'})}</strong><span>${date.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</span></div><div class="day-totals"><span>${watched}/${ids.length} done</span><span>${hm(tot)}</span><button class="day-add" type="button" data-select-day="${k}">Add titles</button></div></div><div class="day-progress"><span style="width:${pc}%"></span></div>${ids.map(i=>`<div class="it${S.w[i]?' d':''}"><input type="checkbox" id="k${i}" data-w="${i}" aria-label="Mark ${T(i).t} as watched"${S.w[i]?' checked':''}><label for="k${i}">${T(i).t} <small class="tag ${T(i).c}">${CN[T(i).c]}</small><small class="pick-meta">${U[T(i).u]} · ${hm(T(i).m)}</small></label><button type="button" data-r="${i}" aria-label="Remove ${T(i).t} from ${date.toLocaleDateString(undefined,{month:'long',day:'numeric'})} plan">×</button></div>`).join('')}</div>`}).join('')||'<div class="plan-empty">No days planned yet. Choose a date and add an unwatched title.</div>'}
+function setWatched(id,watched){if(watched){S.w[id]=true;S.recent=[id,...S.recent.filter(i=>i!==id)].slice(0,20)}else{delete S.w[id];S.recent=S.recent.filter(i=>i!==id)}enqueue({id,w:!!watched})}
+function build(){
+ chips($('#fu'),[[-1,'All universes'],...U.map((u,i)=>[i,u])],k=>k==='-1'?F.u.size===U.length:F.u.has(+k)&&F.u.size<U.length,k=>{F.u=k==='-1'?new Set(U.map((_,i)=>i)):new Set([+k])});
+ chips($('#ft'),[['','All'],['M','Movies'],['S','Series']],k=>F.t==k,k=>F.t=k);
+ chips($('#fs'),[['','All'],['w','Watched'],['u','Not watched'],['up','Upcoming']],k=>F.s==k,k=>F.s=k);
+ chips($('#fc'),[['','All'],['E','Essential'],['R','Recommended'],['O','Optional']],k=>F.c==k,k=>F.c=k);
+ list();stats();plan();home();save()}
+function open(id){const x=T(id);if(!x)return;const d=dayOf(id),planDate=$('#dt').value,generation=stateGeneration,cover=$('#detail-cover'),up=isUp(x);
+ const coverSrc=()=>x.tile||posterSrc(x);
+ $('#mb').dataset.id=id;
+ cover.style.setProperty('--h',hue(x.t));cover.innerHTML=coverSrc()?`<img src="${coverSrc()}" alt="" referrerpolicy="no-referrer">`:'';
+ $('#mb').innerHTML=`<div class="detail-head"><div class="detail-poster" id="detail-poster">${poster(x,true)}</div><div class="detail-name"><p class="eyebrow">${U[x.u]} · ${x.k=='M'?'MOVIE':'SERIES'}</p><h2 id="detail-title">${x.t}</h2><div class="detail-tags"><span class="tag">${x.y}</span><span class="tag">${x.p?'Phase '+x.p:'Standalone'}</span><span class="tag">${hm(x.m)}</span>${up?`<span class="tag">Upcoming ${x.rd}</span>`:''}</div><div class="detail-actions"><button class="btn p" type="button" data-detail-watch="${id}"${up?' disabled':''}>${up?'Not released yet':S.w[id]?'Mark not watched':'Mark watched'}</button><button class="btn" type="button" data-a="${id}"${up||S.w[id]||d===planDate||!planDate?' disabled':''}>${up?'Plan after release':S.w[id]?'Already watched':!planDate?'Choose a date':d===planDate?'Already planned':d?'Move to '+planDate:'Plan on '+planDate}</button></div></div></div><div class="detail-columns"><section class="detail-panel"><h3>Plot summary</h3><p id="detail-synopsis">Loading plot summary…</p><p id="detail-synopsis-note" class="detail-status" hidden></p></section><div><section class="detail-panel"><h3>Viewing details</h3><dl class="dl"><dt>Release</dt><dd>${x.rd||x.y}</dd><dt>Universe</dt><dd>${U[x.u]}</dd><dt>Type</dt><dd>${x.k=='M'?'Movie':'Series'}</dd><dt>Runtime</dt><dd>${hm(x.m)}</dd><dt>Phase</dt><dd>${x.p||'—'}</dd><dt>Planned</dt><dd>${d||'Not planned'}</dd>${F.d?`<dt>For Doomsday</dt><dd>${CN[x.c]}<br><small style="color:var(--mu);font-weight:400">${x.note||(x.c=='E'?'Essential in this tracker’s Doomsday guide.':x.c=='R'?'Recommended in this tracker’s Doomsday guide.':'Not required for this tracker’s Doomsday path.')}</small></dd>`:''}</dl><p id="detail-status" class="detail-status">${up?'Not released yet.':S.w[id]?'Completed — counted in your watched progress.':'Not watched yet.'}</p><a id="detail-source" class="watch-link" target="_blank" rel="noopener" hidden>Read more ↗</a></section><section class="detail-panel"><h3>About this title</h3><p id="detail-about">${x.t} is listed in the ${U[x.u]} collection. Runtime is an estimate for this tracker.</p><label class="poster-link-field" for="poster-url-${id}">Poster URL<input type="url" id="poster-url-${id}" value="${x.poster}" placeholder="https://…" autocomplete="url"></label><div class="poster-link-actions"><button class="btn" type="button" data-search-images="${id}">Search Google Images</button><button class="btn" type="button" data-copy-poster="${id}">Copy poster_url line</button></div><p class="detail-status" id="poster-link-status">Paste the copied line into this title’s record in data.js.</p></section></div></div>`;
+ const dg=$('#dg');dg.open||dg.showModal();
+ const stale=()=>generation!==stateGeneration||!dg.open||$('#mb').dataset.id!=id;
+ wikiSummary(x).then(async data=>{if(stale())return;if(!data){$('#detail-synopsis').textContent='A plot summary is not available from the public reference source.';return}
+  $('#detail-about').textContent=data.description||`${x.t} is listed in the ${U[x.u]} collection.`;
+  let changed=false;const source=data.content_urls?.desktop?.page||S.wiki[id];
+  if(source&&S.wiki[id]!==source){S.wiki[id]=source;changed=true}
+  const image=data.thumbnail?.source;if(image&&!x.poster&&S.wikiImg[id]!==image){S.wikiImg[id]=image;changed=true}
+  if(source){$('#detail-source').href=source;$('#detail-source').hidden=false}
+  if(changed){save();build()}
+  if(coverSrc()){cover.innerHTML=`<img src="${coverSrc()}" alt="" referrerpolicy="no-referrer">`;$('#detail-poster').innerHTML=poster(x,true)}
+  const synopsis=$('#detail-synopsis'),note=$('#detail-synopsis-note'),fallback=leadPlotSummary(data.extract);let plot='';
+  try{plot=await wikiPlot(data.title)}catch(error){console.warn(`Wikipedia plot-section lookup failed for ${data.title}.`,error)}
+  if(stale())return;synopsis.textContent=plot||fallback||'A plot summary is not available for this title.';
+  if(!plot){note.textContent=fallback?'Showing the available article introduction because a separate plot section was unavailable.':'The plot section could not be loaded. Check your connection and try again.';note.hidden=false}
+ }).catch(()=>{if(!stale())$('#detail-synopsis').textContent='The plot summary could not be loaded. Check your connection and try again.'})}
+document.addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');
+ let b;
+ if(b=g('data-o'))open(+b.dataset.o);
+ else if(b=g('data-watched')){const id=+b.dataset.watched;setWatched(id,!S.w[id]);build()}
+ else if(b=g('data-ph')){F.open[b.dataset.ph]=!F.open[b.dataset.ph];list()}
+ else if(b=g('data-mark')){const id=+b.dataset.mark;setWatched(id,!S.w[id]);build()}
+ else if(b=g('data-detail-watch')){const id=+b.dataset.detailWatch;setWatched(id,!S.w[id]);build();open(id)}
+ else if(b=g('data-date')){const date=new Date();if(b.dataset.date==='tomorrow')date.setDate(date.getDate()+1);$('#dt').value=iso(date);plan()}
+ else if(b=g('data-select-day')){$('#dt').value=b.dataset.selectDay;plan()}
+ else if(b=g('data-a')){const id=+b.dataset.a,d=$('#dt').value,o=dayOf(id);if(!d||S.w[id]||(T(id)&&isUp(T(id))))return;if(o)S.plan[o]=S.plan[o].filter(i=>i!=id);if(o!=d){(S.plan[d]=S.plan[d]||[]).push(id);enqueue({id,d})}else enqueue({id,d:''});build();if($('#dg').open)open(id)}
+ else if(b=g('data-r')){const id=+b.dataset.r,o=dayOf(id);if(o)S.plan[o]=S.plan[o].filter(i=>i!=id);enqueue({id,d:''});build()}
+ else if(b=g('data-v')){document.querySelectorAll('.tab').forEach(t=>{const active=t.dataset.v===b.dataset.v;t.classList.toggle('on',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});$('#home').hidden=b.dataset.v!='home';$('#tr').hidden=b.dataset.v!='tr';$('#pl').hidden=b.dataset.v!='pl';plan();window.scrollTo(0,0)}});
+document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.matches('.po img'))return;const p=img.parentElement,title=img.alt.replace(/ poster$/,'');img.remove();if(!p.querySelector('.t')){const t=document.createElement('div');t.className='t';t.textContent=title;p.appendChild(t);const x=D.find(item=>item.t===title);if(x){const y=document.createElement('div');y.className='y';y.textContent=x.y;p.appendChild(y)}}},true);
+document.addEventListener('change',e=>{const c=e.target;if(c.dataset.w){setWatched(+c.dataset.w,c.checked);build()}});
+$('#dx').onclick=()=>$('#dg').close();$('#dg').onclick=e=>{if(e.target==$('#dg'))$('#dg').close()};
+$('#q').oninput=list;$('#so').onchange=()=>{if($('#so').value==='story')for(let p=1;p<=6;p++)F.open[p]=true;list()};$('#pq').oninput=plan;$('#dt').onchange=plan;$('#pc').onchange=plan;
+$('#ex').onclick=()=>{$('#bk').value=JSON.stringify(S);$('#backup-status').textContent='Backup exported to the text box.'};
+$('#im').onclick=()=>{let next;try{next=normalizeState(JSON.parse($('#bk').value))}catch(error){$('#backup-status').textContent=`Import failed: ${error instanceof Error?error.message:'invalid backup data'}`;return}
+ const old=S,ids=new Set([...Object.keys(old.w),...Object.keys(next.w)].map(Number)),dOf=(s,id)=>Object.keys(s.plan).find(k=>s.plan[k].includes(id))||'';
+ [old,next].forEach(s=>Object.values(s.plan).forEach(a=>a.forEach(id=>ids.add(id))));
+ ids.forEach(id=>{const w=!!next.w[id],d=dOf(next,id);if(w!==!!old.w[id]||d!==dOf(old,id))enqueue({id,w,d})});
+ S=next;stateGeneration++;persistenceBlocked=false;storageWarningShown=false;build();startPosterLookup();$('#backup-status').textContent='Backup imported'+(cfg?' and syncing to your Sheet.':'.')};
+$('#dd').onclick=()=>{F.d=!F.d;const b=$('#dd');b.textContent='Doomsday: '+(F.d?'on':'off');b.classList.toggle('on',F.d);b.setAttribute('aria-pressed',F.d);$('#fcw').hidden=!F.d;if(!F.d)F.c='';build()};
+
+/* ---------- Wikipedia: plot text + fallback posters ---------- */
+const WIKI_ALIASES={'Iron Man':'Iron Man (2008 film)','Iron Man 2':'Iron Man 2 (2010 film)','The Incredible Hulk':'The Incredible Hulk (film)','The Avengers':'The Avengers (2012 film)','Spider-Man':'Spider-Man (2002 film)','X-Men':'X-Men (film)','X2: X-Men United':'X2 (film)','Fantastic Four':'Fantastic Four (2005 film)','Blade':'Blade (1998 film)','Ghost Rider':'Ghost Rider (2007 film)','Logan':'Logan (film)','The Wolverine':'The Wolverine (film)','The New Mutants':'The New Mutants (film)','Deadpool':'Deadpool (film)','Deadpool 2':'Deadpool 2','The Marvels':'The Marvels (film)','Thor':'Thor (film)','Ant-Man':'Ant-Man (film)','Guardians of the Galaxy':'Guardians of the Galaxy (film)','Doctor Strange':'Doctor Strange (2016 film)','Black Widow':'Black Widow (2021 film)','Venom':'Venom (2018 film)','Morbius':'Morbius (film)','Madame Web':'Madame Web (film)','Loki':'Loki (TV series)','What If…?':'What If...? (TV series)','X-Men ’97':"X-Men '97",'Daredevil':'Daredevil (TV series)','The Punisher':'The Punisher (TV series)','Agent Carter':'Agent Carter (TV series)','Hawkeye':'Hawkeye (2021 TV series)','The Defenders':'The Defenders (miniseries)'};
+function wikiCandidates(x){const titles=[];if(x.k==='M')titles.push(`${x.t} (${x.y} film)`);if(WIKI_ALIASES[x.t])titles.push(WIKI_ALIASES[x.t]);if(x.k==='S')titles.push(`${x.t} (TV series)`);if(x.k==='M')titles.push(`${x.t} (film)`);titles.push(x.t);return[...new Set(titles)]}
+const wikiData=new Map(),wikiPlots=new Map();
+function leadPlotSummary(extract){return String(extract||'').replace(/\[\d+\]/g,'').replace(/\s+/g,' ').trim()}
+async function wikiPlot(title){
+ if(wikiPlots.has(title))return wikiPlots.get(title);
+ const request=async params=>{const url=new URL('https://en.wikipedia.org/w/api.php');url.search=new URLSearchParams({action:'parse',page:title.replace(/ /g,'_'),format:'json',origin:'*',...params}).toString();const response=await fetch(url);if(!response.ok)throw new Error(`Wikipedia plot lookup failed (${response.status}).`);return response.json()};
+ const toc=await request({prop:'tocdata'}),sections=toc.parse?.tocdata?.sections||[];
+ const section=sections.find(item=>item.tocLevel===1&&/^(plot|premise|synopsis|story)$/i.test(item.line.trim()));
+ if(!section){wikiPlots.set(title,null);return null}
+ const parsed=await request({prop:'text',section:section.index}),markup=parsed.parse?.text?.['*'];
+ if(!markup)throw new Error('Wikipedia returned an empty plot section.');
+ const doc=new DOMParser().parseFromString(markup,'text/html');
+ doc.querySelectorAll('sup.reference,.mw-editsection,style,script').forEach(node=>node.remove());
+ const summary=[...doc.querySelectorAll('.mw-parser-output > p,p')].map(node=>node.textContent.replace(/\s+/g,' ').trim()).filter(text=>text.length>40).join('\n\n');
+ wikiPlots.set(title,summary||null);return summary||null
+}
+async function wikiSummary(x){
+ if(wikiData.has(x.id))return wikiData.get(x.id);
+ for(const title of wikiCandidates(x)){
+  const response=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`);
+  if(response.status===404)continue;
+  if(!response.ok)throw new Error(`Wikipedia summary lookup failed (${response.status}).`);
+  const data=await response.json();if(data.type!=='disambiguation'){wikiData.set(x.id,data);return data}
+ }
+ wikiData.set(x.id,null);return null
+}
+let posterBusy=false;
+async function loadWikiPosters(){
+ if(posterBusy)return;posterBusy=true;
+ try{
+  const generation=stateGeneration,queue2=D.filter(x=>!x.poster&&!S.wikiImg[x.id]);let done=0;const errors=[];
+  for(let i=0;i<queue2.length;i+=4){
+   const batch=await Promise.all(queue2.slice(i,i+4).map(async x=>{try{const d=await wikiSummary(x);return{id:x.id,d}}catch(e){return{id:x.id,error:e instanceof Error?e.message:'Unknown Wikipedia lookup error'}}}));
+   if(generation!==stateGeneration)return;
+   for(const item of batch){done++;if(item.error)errors.push(item.error);else if(item.d){const img=item.d.thumbnail?.source;if(img&&!S.wikiImg[item.id]){S.wikiImg[item.id]=img;S.wiki[item.id]=item.d.content_urls?.desktop?.page||S.wiki[item.id]}}}
+   build();
+   if(errors.some(m=>/\((429|5\d\d)\)|Failed to fetch/i.test(m)))break
+  }
+  if(errors.length)showPosterNotice(`Fallback poster lookup stopped after ${done} of ${queue2.length} titles: ${errors[0]}`)
+ }finally{posterBusy=false}
+}
+function showPosterNotice(message){const notice=$('#poster-notice');notice.textContent=message;notice.hidden=false;clearTimeout(posterNoticeTimer);posterNoticeTimer=setTimeout(()=>{notice.hidden=true},9000)}
+function startPosterLookup(){loadWikiPosters().catch(e=>showPosterNotice(`Poster lookup could not finish: ${e instanceof Error?e.message:'Unknown error'}`))}
+loadCfg();cd();setInterval(cd,3e4);
+loadCatalog().then(()=>{build();startPosterLookup();if(cfg)pull().then(()=>{if(queue.length)flush()})}).catch(error=>{console.error('Title data failed to load.',error);setSyncStatus(error.message,true);build()});
+</script>
+</body>
+</html>
