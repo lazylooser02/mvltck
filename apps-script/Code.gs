@@ -1,24 +1,34 @@
 /**
- * THE MARVEL TRACKER – Google Sheets backend
+ * THE MARVEL TRACKER – Google Sheets backend (v2)
  *
  * SETUP (once)
  * 1. Create a Google Sheet. Extensions > Apps Script. Paste this file as Code.gs.
- * 2. Run setup() and approve permissions. It creates the "Progress" sheet and sync token.
+ * 2. Run setup() and approve permissions. It creates/upgrades the "Progress" sheet and sync token.
  * 3. Run showToken() and copy the token from View > Logs.
  * 4. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the /exec URL.
  * 5. In the tracker: Home > Google Sheets sync (bottom) > paste URL + token > Save and sync.
  *
- * Movie and series data lives in data.json. The "Progress" sheet stores watch
- * state and planned dates (with a legacy title column retained for existing sheets).
+ * UPGRADING FROM v1: paste this file over the old one, run setup() once (it adds the
+ * rating / note / rewatches columns without touching existing rows), then
+ * Deploy > Manage deployments > Edit > New version.
+ *
+ * Movie and series data lives in data.js. The "Progress" sheet stores watch state,
+ * planned dates, ratings, notes and rewatch counts (with a legacy title column retained
+ * for existing sheets). Columns A–E are unchanged from v1, so old clients keep working.
  */
+const API_VERSION = 2;
 const PROGRESS = 'Progress';
-const PROG_HEADERS = ['id','title','watched','watched_at','planned_date'];
-
+const PROG_HEADERS = ['id', 'title', 'watched', 'watched_at', 'planned_date', 'rating', 'note', 'rewatches'];
+const COLS = PROG_HEADERS.length;
+const MAX_OPS = 300;
+const MAX_NOTE = 500;
+const MAX_ID = 100000;
 
 function setup() {
   const ss = SpreadsheetApp.getActive();
   const prog = sheet_(ss, PROGRESS, PROG_HEADERS);
   prog.getRange('D2:E').setNumberFormat('@');     // watched_at, planned_date stay text
+  prog.getRange('G2:G').setNumberFormat('@');     // note stays text (never evaluated as a formula)
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('SYNC_TOKEN')) {
     props.setProperty('SYNC_TOKEN', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48));
@@ -28,6 +38,12 @@ function setup() {
 
 function showToken() {
   Logger.log('Sync token: ' + PropertiesService.getScriptProperties().getProperty('SYNC_TOKEN'));
+}
+
+/** Run this if you ever need a new token (the old one stops working immediately). */
+function rotateToken() {
+  PropertiesService.getScriptProperties().setProperty('SYNC_TOKEN', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48));
+  showToken();
 }
 
 function doGet(e) {
@@ -44,9 +60,10 @@ function doGet(e) {
 function doPost(e) {
   let out;
   try {
+    if (!e || !e.postData || !e.postData.contents || e.postData.contents.length > 200000) throw new Error('Bad request.');
     const b = JSON.parse(e.postData.contents);
     if (!auth_(b.token)) throw new Error('Invalid token.');
-    if (b.action !== 'ops' || !Array.isArray(b.ops) || b.ops.length > 300) throw new Error('Bad request.');
+    if (b.action !== 'ops' || !Array.isArray(b.ops) || b.ops.length > MAX_OPS) throw new Error('Bad request.');
     out = withLock_(() => applyOps_(b.ops));
   } catch (err) { out = { ok: false, error: String(err.message || err) }; }
   return respond_(out);
@@ -54,7 +71,10 @@ function doPost(e) {
 
 function auth_(token) {
   const saved = PropertiesService.getScriptProperties().getProperty('SYNC_TOKEN');
-  return !!saved && typeof token === 'string' && token === saved;
+  if (!saved || typeof token !== 'string' || token.length !== saved.length) return false;
+  let diff = 0;                                    // constant-time comparison
+  for (let i = 0; i < saved.length; i++) diff |= saved.charCodeAt(i) ^ token.charCodeAt(i);
+  return diff === 0;
 }
 
 function withLock_(fn) {
@@ -85,36 +105,60 @@ function text_(v) {
 function load_() {
   const ss = SpreadsheetApp.getActive();
   const prog = sheet_(ss, PROGRESS, PROG_HEADERS);
-  return { ok: true, progress: readProgress_(prog), updatedAt: new Date().toISOString() };
+  return { ok: true, v: API_VERSION, progress: readProgress_(prog), updatedAt: new Date().toISOString() };
 }
 
 function readProgress_(prog) {
   const n = Math.max(prog.getLastRow() - 1, 0);
   if (!n) return [];
-  return prog.getRange(2, 1, n, 5).getValues().map(r => ({
-    id: Number(r[0]), w: r[2] === true || String(r[2]).toUpperCase() === 'TRUE', at: text_(r[3]), d: text_(r[4])
-  })).filter(r => r.id && (r.w || r.d));
+  return prog.getRange(2, 1, n, COLS).getValues().map(r => ({
+    id: Number(r[0]),
+    w: r[2] === true || String(r[2]).toUpperCase() === 'TRUE',
+    at: text_(r[3]),
+    d: text_(r[4]),
+    r: clampInt_(r[5], 0, 5),
+    n: text_(r[6]).slice(0, MAX_NOTE),
+    rw: clampInt_(r[7], 0, 99)
+  })).filter(r => r.id && (r.w || r.d || r.r || r.n || r.rw));
+}
+
+function clampInt_(v, lo, hi) {
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : 0;
+}
+
+/** Notes are plain text: control characters are stripped and the column is formatted as text (@),
+ *  so a note beginning with = + - @ is never evaluated as a formula. */
+function safeNote_(s) {
+  return String(s || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, MAX_NOTE);
 }
 
 function applyOps_(ops) {
   const ss = SpreadsheetApp.getActive();
   const prog = sheet_(ss, PROGRESS, PROG_HEADERS);
   const n = Math.max(prog.getLastRow() - 1, 0);
-  const rows = n ? prog.getRange(2, 1, n, 5).getValues() : [];
+  const rows = n ? prog.getRange(2, 1, n, COLS).getValues() : [];
   const index = {};
   rows.forEach((r, i) => { index[Number(r[0])] = i; });
+  let applied = 0;
   ops.forEach(op => {
-    const id = Number(op && op.id);
-    if (!Number.isInteger(id) || id < 1) return;
+    if (!op || typeof op !== 'object') return;
+    const id = Number(op.id);
+    if (!Number.isInteger(id) || id < 1 || id > MAX_ID) return;
     let i = index[id];
-    if (i === undefined) { rows.push([id, '', false, '', '']); i = index[id] = rows.length - 1; }
+    if (i === undefined) { rows.push([id, '', false, '', '', '', '', '']); i = index[id] = rows.length - 1; }
     const r = rows[i];
     if (typeof op.w === 'boolean') { r[2] = op.w; r[3] = op.w ? new Date().toISOString() : ''; }
     if (typeof op.d === 'string' && (op.d === '' || /^\d{4}-\d{2}-\d{2}$/.test(op.d))) r[4] = op.d;
+    if (op.r !== undefined) { const v = clampInt_(op.r, 0, 5); r[5] = v || ''; }
+    if (typeof op.n === 'string') r[6] = safeNote_(op.n);
+    if (op.rw !== undefined) { const v = clampInt_(op.rw, 0, 99); r[7] = v || ''; }
+    applied++;
   });
   if (rows.length) {
     prog.getRange(2, 4, rows.length, 2).setNumberFormat('@');
-    prog.getRange(2, 1, rows.length, 5).setValues(rows);
+    prog.getRange(2, 7, rows.length, 1).setNumberFormat('@');
+    prog.getRange(2, 1, rows.length, COLS).setValues(rows);
   }
-  return { ok: true, applied: ops.length };
+  return { ok: true, v: API_VERSION, applied: applied };
 }
