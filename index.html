@@ -7,11 +7,17 @@
 <meta name="theme-color" content="#100f16">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Marvel Tracker">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.json">
+<script>try{var __p=JSON.parse(localStorage.getItem('mtracker-prefs')||'{}'),__t=__p.theme||'auto';document.documentElement.dataset.theme=__t==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):__t}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#090b12;--sf:#121622;--sf2:#191f2e;--tx:#f5f7fb;--mu:#9da8bc;--ln:#293247;--rd:#e62429;--ess:#f5c451;--rec:#79a9ff;--opt:#8d8d9b;--ok:#43d19e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#090b12;--sf:#121622;--sf2:#191f2e;--tx:#f5f7fb;--mu:#9da8bc;--ln:#293247;--rd:#e62429;--ess:#f5c451;--rec:#79a9ff;--opt:#8d8d9b;--ok:#43d19e;--ins:#090e19a8;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);color-scheme:dark;box-sizing:border-box}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:radial-gradient(ellipse at 15% -10%,#35131b 0,transparent 38%),radial-gradient(ellipse at 100% 0%,#152b4d 0,transparent 32%),var(--bg);background-attachment:fixed;color:var(--tx);font:400 15px/1.5 Inter,system-ui,sans-serif}
 h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.04em;margin:0}
@@ -218,25 +224,127 @@ footer{color:var(--mu);font-size:12px;text-align:center;padding:30px 20px}
 @media(max-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ps{grid-template-columns:repeat(2,minmax(0,1fr))}.pg{gap:18px}.ring{width:120px;height:120px}.ring div{width:94px;height:94px}}
 @media(max-width:420px){.w{padding:0 12px}nav .w{gap:8px;padding:9px 12px}.logo{font-size:20px;letter-spacing:.04em}.tab{font-size:12px;padding:7px 1px}.home-hero{padding:24px 19px}.home-next{grid-template-columns:1fr}.home-next .po{max-width:180px}.home-progress{gap:12px;padding:16px}.grid{gap:8px}.card-info{padding:10px}.card-heading{min-height:48px;gap:6px}.card-info h3,.home-bottom #recent .card-info h3{font-size:12px;line-height:1.25}.card-tags{gap:4px}.card-tags .tag{font-size:9px}.st,.ut{font-size:8px}}
 @media(max-width:360px){nav .w{gap:6px;padding:8px}.logo{font-size:18px}.tab{font-size:11px}}
+/* ===== v2: iPhone polish, themes, new features ===== */
+html{-webkit-text-size-adjust:100%}
+button,.chip,.tab,.btn,select,input,textarea{touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent}
+.ti{display:none}
+.mhead{display:none}
+.theme-btn{background:#1b2230;border:1px solid #ffffff1f;border-radius:999px;color:#fff;padding:6px 12px;font-size:12px;white-space:nowrap}
+.seg{display:inline-flex;background:var(--sf2);border:1px solid var(--ln);border-radius:999px;padding:3px}
+.seg button{background:none;border:0;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--mu)}
+.seg button.on{background:var(--rd);color:#fff}
+.tag.star{color:var(--ess)}
+.stars{display:flex;gap:2px;margin:2px 0 10px}
+.star{background:none;border:0;font-size:32px;line-height:1;color:var(--ln);padding:2px 4px}
+.star.on{color:var(--ess)}
+.review textarea{height:96px;margin-top:6px;font-size:16px;font-family:inherit;resize:vertical}
+.review .lab{color:var(--mu);font-size:12px;font-weight:600}
+.rewatch{display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--mu);font-size:13px}
+.rewatch .btn{padding:4px 14px;font-size:18px;line-height:1.2}
+.rewatch b{font:400 26px "Bebas Neue",sans-serif;color:var(--tx);min-width:24px;text-align:center}
+.head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.head-row h2{font-size:28px}
+.up-list{display:grid;gap:8px;margin-top:12px}
+.up-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid #ffffff12;border-radius:12px;background:var(--ins)}
+.up-item .n{font:400 26px "Bebas Neue",sans-serif;color:var(--rd);min-width:22px;text-align:center}
+.up-item>div{flex:1;min-width:0}
+.up-item b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.up-item small{color:var(--mu)}
+.up-item .btn{padding:6px 10px;font-size:12px;flex:none}
+.qp-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.qp-out{margin-top:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:14px 0}
+.kpi{padding:14px;border:1px solid #ffffff12;border-radius:14px;background:var(--ins)}
+.kpi b{display:block;font:400 34px/1 "Bebas Neue",sans-serif}
+.kpi span{color:var(--mu);font-size:12px}
+.rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;margin-top:14px}
+.mring{text-align:center}
+.mring .ring{width:92px;height:92px;margin:0 auto;box-shadow:none}
+.mring .ring div{width:70px;height:70px;font-size:24px}
+.mring b{display:block;font-size:13px;margin-top:8px}
+.mring small{color:var(--mu);font-size:11px}
+.ubar{display:grid;grid-template-columns:minmax(84px,140px) 1fr auto;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.ubar i{display:block;height:9px;border-radius:9px;background:var(--ln);overflow:hidden}
+.ubar i span{display:block;height:100%;background:linear-gradient(90deg,var(--rd),#ff777c)}
+.ubar small{color:var(--mu)}
+.dist{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:12px}
+.dist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.dist i{display:block;width:100%;border-radius:7px 7px 3px 3px;background:linear-gradient(var(--ess),#c98a1a);min-height:3px}
+.dist span{font-size:11px;color:var(--mu)}
+.dist em{font-style:normal;font-size:11px}
+.panel h2.sub{font-size:26px}
+.muted-p{color:var(--mu);margin:4px 0 0}
+
+/* ----- light theme (nav, hero banners and poster overlays stay dark on purpose) ----- */
+html[data-theme=light]{--bg:#f5f2f0;--sf:#fff;--sf2:#efeaee;--tx:#1d1a26;--mu:#625d70;--ln:#ddd5de;--rd:#d01a22;--ess:#a86a00;--rec:#2457c5;--opt:#6a6a78;--ok:#12805c;--ins:#f6f1f4;color-scheme:light}
+html[data-theme=light] body{background:radial-gradient(ellipse at 15% -10%,#ffd9de 0,transparent 40%),radial-gradient(ellipse at 100% 0%,#d6e4ff 0,transparent 34%),var(--bg)}
+html[data-theme=light] :is(.panel,.progress-panel,.plan-schedule,.c,.detail-panel){background:#fff;box-shadow:0 8px 22px #3a2a3a14}
+html[data-theme=light] :is(.ph,.chip,.dy,.pick-item,.marathon-universes label,.marathon-exclusions label,.poster-notice,.btn:not(.p)){background:#fff}
+html[data-theme=light] :is(.ps>div,.plan-stat,.track-today-item,.track-estimate-item,.track-date-item,.up-item,.kpi){background:#f6f1f4;border-color:#e4dbe4}
+html[data-theme=light] .marathon-panel{background:linear-gradient(145deg,#fdecee,#eef2fb)}
+html[data-theme=light] .dh{background:#f0ebf0}
+html[data-theme=light] .ring{background:conic-gradient(var(--rd) calc(var(--v)*1%),#e3dce4 0)}
+html[data-theme=light] .today-ring{background:conic-gradient(var(--rd) calc(var(--v)*1%),#e3dce4 0)}
+html[data-theme=light] :is(.ring div,.today-ring>div){background:#fff}
+html[data-theme=light] .detail-panel p{color:#4b4658}
+html[data-theme=light] .chip.on{background:#ffe3e5;border-color:#d01a22;color:#7a0c12}
+html[data-theme=light] .chip.dd.on{background:var(--ess);color:#fff}
+html[data-theme=light] .tag{background:#f0ebf0}
+html[data-theme=light] .card-tags .tag{background:#f0ebf0;color:#4b4658}
+html[data-theme=light] .card-tags .story-year{background:#efe3fa;color:#6a3b92}
+html[data-theme=light] .btn:not(.p):hover{background:#f3eef2;border-color:#bdb3c2}
+html[data-theme=light] .btn{border-color:#ddd5de}
+html[data-theme=light] .pick-item:hover{border-color:#bdb3c2}
+html[data-theme=light] .x{color:#fff}
+html[data-theme=light] nav .tab{color:#aeb6c6}
+html[data-theme=light] nav .tab.on,html[data-theme=light] nav .tab:hover{color:#fff}
+html[data-theme=light] .ph:hover{background:#faf6f9}
+html[data-theme=light] :is(select,input[type=search],input[type=date],input[type=url],input[type=password],input[type=number],textarea){background:#fff}
+html[data-theme=light] .day-move,html[data-theme=light] .it .move-day{background:#f6f1f4;color:var(--tx)}
+html[data-theme=light] .excluded-date{color:var(--tx)}
+html[data-theme=light] .sync-warning{color:#8a5a00}
+
+/* ----- iPhone / small screens ----- */
+@media(max-width:760px){
+ body{padding-bottom:calc(78px + var(--sab))}
+ .mhead{display:flex;position:sticky;top:0;z-index:5;align-items:center;justify-content:space-between;gap:10px;padding:calc(var(--sat) + 10px) 16px 10px;background:#10131bee;border-bottom:1px solid #e6242966;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+ .mhead .logo{font-size:22px;margin:0}
+ nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid #e6242966;padding:0 0 var(--sab);background:#10131bf4}
+ nav .w{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px}
+ nav .logo,nav .theme-btn{display:none}
+ .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;padding:6px 2px;min-height:50px;border-bottom:0;border-radius:12px}
+ .tab.on{background:#e6242933}
+ .ti{display:block;font-size:19px;line-height:1}
+ input,select,textarea{font-size:16px!important}
+ .poster-notice{bottom:calc(88px + var(--sab));right:12px}
+ .md{padding-bottom:calc(34px + var(--sab))}
+ .ubar{grid-template-columns:90px 1fr auto}
+}
+@media(hover:none){.c:hover,.chip:hover,.btn:hover{transform:none}.poster-open:hover .po img{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<nav><div class="w"><span class="logo">THE MARVEL TRACKER</span><button class="tab on" data-v="home" aria-current="page">Home</button><button class="tab" data-v="tr">Track</button><button class="tab" data-v="pl">Daily plan</button></div></nav>
+<header class="mhead"><span class="logo">THE MARVEL TRACKER</span><button class="theme-btn" type="button" data-theme-cycle aria-label="Change theme">◐ Auto</button></header>
+<nav aria-label="Main"><div class="w"><span class="logo">THE MARVEL TRACKER</span><button class="tab on" data-v="home" aria-current="page"><span class="ti">🏠</span>Home</button><button class="tab" data-v="tr"><span class="ti">🎬</span>Track</button><button class="tab" data-v="pl"><span class="ti">🗓️</span>Plan</button><button class="tab" data-v="st"><span class="ti">📊</span>Stats</button><button class="theme-btn" type="button" data-theme-cycle aria-label="Change theme">◐ Auto</button></div></nav>
 <div class="w">
 <section id="home">
 <div class="home-hero"><p class="eyebrow">YOUR MARVEL JOURNEY</p><h1>Every story. Your timeline.</h1><p>Pick up where you left off, track what you’ve watched, and build a day-by-day plan that fits you.</p></div>
 <div class="home-grid"><div class="panel home-next" id="next"></div>
-<div class="panel home-progress"><div class="ring" id="hring"><div id="hrp">0%</div></div><div><h2>Journey progress</h2><p id="hs1">0 / 0 watched</p><p id="hs2">0 hours left</p><div class="cd" id="hcd"></div><button class="btn" data-v="tr">Open tracker</button></div></div></div>
+<div class="panel home-progress"><div class="ring" id="hring"><div id="hrp">0%</div></div><div><h2>Journey progress</h2><p id="hs1">0 / 0 watched</p><p id="hs2">0 hours left</p><p id="hs3"></p><div class="cd" id="hcd"></div><button class="btn" data-v="tr">Open tracker</button></div></div></div>
+<div class="home-bottom"><div class="panel"><div class="head-row"><h2>Up next</h2><div class="seg" id="ord-toggle" role="group" aria-label="Viewing order"><button type="button" data-ord="release">Release order</button><button type="button" data-ord="story">Story order</button></div></div><div class="up-list" id="upnext"></div></div>
+<div class="panel"><h2 style="font-size:28px">Quick pick</h2><p class="muted-p">Not sure what to watch? Tell us how much time you have.</p><div class="qp-row"><select id="qp-time" aria-label="Time available"><option value="0">Any length</option><option value="100">Up to 100 min</option><option value="130">Up to 130 min</option><option value="160">Up to 160 min</option></select><select id="qp-scope" aria-label="Universe"><option value="mcu">MCU only</option><option value="all">Any universe</option></select><button class="btn p" id="qp-go" type="button">Pick for me</button></div><div class="qp-out" id="qp-out"></div></div></div>
 <div class="home-bottom"><div class="panel"><div class="home-bottom-head"><h2>Recently watched</h2><button class="btn" data-v="tr">View all</button></div><div id="recent"></div></div>
 <div class="panel"><h2 style="font-size:28px">Make it your marathon</h2><p style="color:var(--mu)">Choose exactly what you want to watch on each day.</p><div class="home-links"><button class="btn p" data-v="pl">Plan a day</button><button class="btn" data-v="tr">Browse all titles</button></div></div></div>
-<div class="panel home-sync" id="sync-panel"><h2 style="font-size:28px">Google Sheets sync</h2><p style="color:var(--mu);font-size:13px">Movie and series details load from data.js. Your watched log and daily plan sync through the Progress tab in your Sheet. Changes sync automatically. Paste the Web App URL and token from the Code.gs setup steps.</p><div class="sync-fields"><label class="sync-field">Apps Script Web App URL<input type="url" id="sync-url" autocomplete="url" placeholder="https://script.google.com/macros/s/.../exec"></label><label class="sync-field">Sync token<input type="password" id="sync-token" autocomplete="new-password" placeholder="Token from showToken()"></label></div><div class="sync-actions"><button class="btn p" id="sync-save" type="button">Save and sync</button><button class="btn" id="sync-now" type="button">Sync now</button></div><p class="sync-warning">Anyone with your token can read and change your Sheet data. Read requests send it in the URL. It is stored only in this browser. Never share or commit it.</p><p class="detail-status" id="sync-status" role="status" aria-live="polite">Not connected yet.</p></div>
+<div class="panel home-sync" id="sync-panel"><h2 style="font-size:28px">Google Sheets sync</h2><p style="color:var(--mu);font-size:13px">Movie and series details load from data.js. Your watched log, daily plan, ratings, notes and rewatch counts sync through the Progress tab in your Sheet (ratings and notes need the v2 Code.gs). Changes sync automatically. Paste the Web App URL and token from the Code.gs setup steps.</p><div class="sync-fields"><label class="sync-field">Apps Script Web App URL<input type="url" id="sync-url" autocomplete="url" placeholder="https://script.google.com/macros/s/.../exec"></label><label class="sync-field">Sync token<input type="password" id="sync-token" autocomplete="new-password" placeholder="Token from showToken()"></label></div><div class="sync-actions"><button class="btn p" id="sync-save" type="button">Save and sync</button><button class="btn" id="sync-now" type="button">Sync now</button></div><p class="sync-warning">Anyone with your token can read and change your Sheet data. Read requests send it in the URL. It is stored only in this browser. Never share or commit it. Your ratings and notes live in the same Sheet, so a token also exposes them.</p><p class="detail-status" id="sync-status" role="status" aria-live="polite">Not connected yet.</p></div>
 </section>
 <section id="tr" hidden>
 <div class="hero" id="track-hero"><h1>Track your Marvel journey</h1><p>Keep track of the Marvel movies and series you’ve watched across the Marvel universe.</p></div>
 <div class="panel progress-panel" id="progress-panel" data-watermark="MCU"><div class="pg"><div class="ring" id="ring"><div id="rp">0%</div></div>
 <div><h2 id="progress-title" style="font-size:30px">MCU progress</h2><div class="ps"><div><b id="s1">0 / 0</b><br><span>Watched</span></div><div id="s2w" hidden><b id="s2">0</b><br><span>Essentials left</span></div><div><b id="s3">0h</b><br><span>Hours left</span></div></div><div class="cd" id="cd"></div></div></div>
-<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--mu)">Progress backup</summary><p style="color:var(--mu);font-size:13px">Export to keep a backup. Importing replaces your current progress and syncs it to the Sheet.</p><textarea id="bk" aria-label="Backup data"></textarea><button class="btn" id="ex" type="button">Export backup</button> <button class="btn" id="im" type="button">Import backup</button><p class="detail-status" id="backup-status" role="status" aria-live="polite"></p></details></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;color:var(--mu)">Progress backup</summary><p style="color:var(--mu);font-size:13px">Export to keep a backup. Importing replaces your current progress and syncs it to the Sheet.</p><textarea id="bk" aria-label="Backup data"></textarea><button class="btn" id="ex" type="button">Export backup</button> <button class="btn" id="im" type="button">Import backup</button> <button class="btn" id="dl" type="button">Download file</button> <button class="btn" id="imf" type="button">Import file</button><input type="file" id="imfile" accept="application/json,.json" hidden><p class="detail-status" id="backup-status" role="status" aria-live="polite"></p></details></div>
 <div class="track-overview" id="track-overview" hidden><section class="panel track-plan-panel"><h2>Today’s watch plan</h2><p class="track-plan-date" id="track-today-date"></p><div id="track-today-list" class="track-today-list"></div><div class="track-plan-actions"><button class="btn p" type="button" id="carry-today" disabled>Move unwatched titles forward</button><span id="carry-status" role="status" class="muted"></span></div></section>
 <section class="panel track-plan-panel"><h2>Plan estimate</h2><div class="today-progress-summary"><div class="today-ring" id="today-progress-ring" role="img" aria-label="Today's title completion"><div><strong id="today-progress-count">0 / 0</strong><span>completed</span></div></div><div id="today-progress-copy" class="today-progress-copy">0 of 0 titles completed today.</div></div><div class="track-dates"><div class="track-date-item"><span>Current end date</span><strong id="track-current-end-date">—</strong></div><div class="track-date-item"><span>Planned end date</span><strong id="track-planned-end-date">—</strong></div></div><div id="track-plan-details" class="today-progress-copy" style="margin-top:12px">Build a schedule in Daily plan to see your estimate.</div></section></div>
 <div class="fl"><h3>UNIVERSE</h3><div class="chips" id="fu"></div></div>
@@ -244,7 +352,8 @@ footer{color:var(--mu);font-size:12px;text-align:center;padding:30px 20px}
 <div class="fl"><h3>WATCH STATUS</h3><div class="chips" id="fs"></div></div>
 <div class="fl"><div class="chips"><button class="chip dd" id="dd" aria-pressed="false">Doomsday: off</button></div></div>
 <div class="fl" id="fcw" hidden><h3>IMPORTANCE FOR AVENGERS: DOOMSDAY</h3><div class="chips" id="fc"></div></div>
-<div class="row"><span id="cnt" style="color:var(--mu)"></span><span><input type="search" id="q" placeholder="Search titles" aria-label="Search"> <select id="so" aria-label="Viewing order"><option value="release">Release order</option><option value="story">Story order</option></select><small class="sort-hint" id="sort-hint"></small></span></div>
+<div class="fl"><h3>MY RATINGS &amp; NOTES</h3><div class="chips" id="fr"></div></div>
+<div class="row"><span id="cnt" style="color:var(--mu)"></span><span><input type="search" id="q" placeholder="Title, year, phase, note" aria-label="Search"> <select id="so" aria-label="Viewing order"><option value="release">Release order</option><option value="story">Story order</option><option value="rating">Highest rated</option><option value="runtime">Shortest first</option><option value="runlong">Longest first</option><option value="title">A–Z</option></select><small class="sort-hint" id="sort-hint"></small></span></div>
 <div id="lib"></div>
 </section>
 <section id="pl" hidden>
@@ -262,6 +371,7 @@ footer{color:var(--mu);font-size:12px;text-align:center;padding:30px 20px}
   <label class="plan-field">Start date<input type="date" id="marathon-start"></label>
  </div>
  <div class="marathon-summary" id="marathon-summary" aria-live="polite"></div>
+ <p class="marathon-note" id="est-lock" hidden>🔒 Estimate locked while a schedule exists, so hours per day, pacing and start date stay fixed as you move days or titles. Use <b>Clear all</b> to unlock.</p>
  <div class="marathon-actions"><button class="btn p" type="button" id="marathon-build">Build this schedule</button><span id="marathon-status" class="muted" role="status"></span></div>
  <p class="marathon-note">Use the arrows beside a date to move that day and the following schedule earlier or later without changing title order. Individual title arrows move one title and rebalance later dates.</p>
 </div>
@@ -283,6 +393,10 @@ footer{color:var(--mu);font-size:12px;text-align:center;padding:30px 20px}
 </div>
 </div>
 </section>
+<section id="st" hidden>
+<div class="hero"><h1>Your stats</h1><p>Streaks, watch time, progress rings and your ratings in one place.</p></div>
+<div id="st-body"></div>
+</section>
 </div>
 <div class="poster-notice" id="poster-notice" role="status" hidden></div>
 <dialog id="dg" class="profile-dialog" aria-labelledby="detail-title"><button class="btn x" id="dx" aria-label="Back to tracker">← Back to tracker</button><div class="detail-cover" id="detail-cover"></div><div class="md" id="mb"></div></dialog>
@@ -294,10 +408,11 @@ const UMARK=['MCU','SP','X','SM','TV','AN','S','M'];
 const STORY_PHASE_YEARS={1:'1943–2012',2:'2012–2015',3:'2016–2024',4:'2016–2025',5:'2024–2027',6:'1960s (alternate Earth) · 2026+'};
 let D=[];const BY=new Map(),T=id=>BY.get(id);
 const $=s=>document.querySelector(s),CN={E:'Essential',R:'Recommended',O:'Optional'},hm=m=>!m?'TBA':m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m';
-const F={u:new Set([0]),t:'',s:'',c:'',d:false,open:{1:true,2:true,3:true,4:true,5:true,6:true}};
+const F={u:new Set([0]),t:'',s:'',c:'',r:'',d:false,open:{1:true,2:true,3:true,4:true,5:true,6:true}};
 const MARATHON_MODE_KEY='mtracker-schedule-mode';
+const EST_KEY='mtracker-schedule-est',EST_INPUTS='[data-marathon-universe],#marathon-include-series,#marathon-weekday-pace,#marathon-weekend-pace,#marathon-hours,#marathon-start';
 try{localStorage.removeItem('mtracker-skipped-days');localStorage.removeItem('mtracker-skipped-moves')}catch{}
-let S={w:{},plan:{},recent:[],wiki:{},wikiImg:{}};
+let S={w:{},plan:{},recent:[],wiki:{},wikiImg:{},r:{},n:{},rw:{},wa:{}};
 const hue=t=>[...t].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360;
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 let lastScheduleDay=iso(new Date());
@@ -308,7 +423,7 @@ const parseUrl=value=>{if(typeof value!=='string')return null;try{return new URL
 const num=k=>/^\d+$/.test(k)?Number(k):null;
 function normalizeState(value){
  if(!isRecord(value)||!isRecord(value.w)||!isRecord(value.plan))throw new Error('Backup must include watched progress and planned days.');
- const state={w:{},plan:{},recent:[],wiki:{},wikiImg:{}};
+ const state={w:{},plan:{},recent:[],wiki:{},wikiImg:{},r:{},n:{},rw:{},wa:{}};
  for(const [key,watched] of Object.entries(value.w)){const id=num(key);if(id===null)continue;if(watched===true)state.w[id]=true;else if(watched!==false)throw new Error('Watched progress contains an invalid value.')}
  const planned=new Set();
  for(const [date,ids] of Object.entries(value.plan)){
@@ -319,6 +434,10 @@ function normalizeState(value){
  }
  for(const [key,source] of Object.entries(isRecord(value.wiki)?value.wiki:{})){const id=num(key),url=parseUrl(source);if(id!==null&&url?.protocol==='https:'&&url.hostname==='en.wikipedia.org')state.wiki[id]=url.href}
  for(const [key,source] of Object.entries(isRecord(value.wikiImg)?value.wikiImg:{})){const id=num(key);if(id!==null&&parseUrl(source)?.protocol==='https:')state.wikiImg[id]=source}
+ for(const [key,v] of Object.entries(isRecord(value.r)?value.r:{})){const id=num(key),n=Math.round(Number(v));if(id!==null&&n>=1&&n<=5)state.r[id]=n}
+ for(const [key,v] of Object.entries(isRecord(value.n)?value.n:{})){const id=num(key);if(id!==null&&typeof v==='string'&&v.trim())state.n[id]=v.trim().slice(0,500)}
+ for(const [key,v] of Object.entries(isRecord(value.rw)?value.rw:{})){const id=num(key),n=Math.round(Number(v));if(id!==null&&n>=1&&n<=99)state.rw[id]=n}
+ for(const [key,v] of Object.entries(isRecord(value.wa)?value.wa:{})){const id=num(key);if(id!==null&&state.w[id]&&typeof v==='string'&&!Number.isNaN(Date.parse(v)))state.wa[id]=v}
  if(value.recent!==undefined&&!Array.isArray(value.recent))throw new Error('Recent watches must be a list.');
  state.recent=[...new Set((value.recent||[]).map(Number).filter(id=>Number.isInteger(id)&&state.w[id]))];
  return state
@@ -335,8 +454,16 @@ function setCatalog(rows){
  BY.clear();D.forEach(x=>BY.set(x.id,x))
 }
 async function loadCatalog(){
- const rows=window.MARVEL_DATA;
- if(!Array.isArray(rows)||!rows.length)throw new Error('Could not load data.js. Keep it beside the tracker page.');
+ let rows=window.MARVEL_DATA,why='';
+ if(!Array.isArray(rows)||!rows.length){
+  /* The <script src="data.js"> tag did not give us data (missing file, stale cache or syntax error): retry once and say exactly why. */
+  try{
+   const res=await fetch('./data.js?v='+Date.now(),{cache:'no-store'});
+   if(!res.ok)why=`data.js returned HTTP ${res.status}. Upload data.js to the same folder as index.html (the repository root on GitHub Pages).`;
+   else{try{new Function(await res.text())();rows=window.MARVEL_DATA}catch(e){why='data.js has a syntax error: '+e.message}}
+  }catch(e){why='Could not fetch data.js ('+(e&&e.message||'network error')+'). Check your connection.'}
+ }
+ if(!Array.isArray(rows)||!rows.length)throw new Error(why||'data.js loaded but contains no titles (window.MARVEL_DATA is empty).');
  setCatalog(rows);$('#plan-universe').innerHTML='<option value="">All universes</option>'+U.map((name,index)=>`<option value="${index}">${name}</option>`).join('')
 }
 
@@ -370,15 +497,19 @@ function requestCloud(config){
 }
 function applyOps(st,ops){
  for(const op of ops){
-  if(typeof op.w==='boolean'){if(op.w){st.w[op.id]=true;st.recent=[op.id,...st.recent.filter(i=>i!==op.id)]}else{delete st.w[op.id];st.recent=st.recent.filter(i=>i!==op.id)}}
+  if(typeof op.w==='boolean'){if(op.w){st.w[op.id]=true;st.wa[op.id]=op.at||st.wa[op.id]||new Date().toISOString();st.recent=[op.id,...st.recent.filter(i=>i!==op.id)]}else{delete st.w[op.id];delete st.wa[op.id];st.recent=st.recent.filter(i=>i!==op.id)}}
+  if(op.r!==undefined){op.r?st.r[op.id]=op.r:delete st.r[op.id]}
+  if(typeof op.n==='string'){op.n?st.n[op.id]=op.n:delete st.n[op.id]}
+  if(op.rw!==undefined){op.rw?st.rw[op.id]=op.rw:delete st.rw[op.id]}
   if(typeof op.d==='string'){for(const k of Object.keys(st.plan)){st.plan[k]=st.plan[k].filter(i=>i!==op.id);if(!st.plan[k].length)delete st.plan[k]}if(op.d)(st.plan[op.d]=st.plan[op.d]||[]).push(op.id)}
  }
 }
 function adoptCloud(cloud){
- const base={w:{},plan:{},recent:[]},rows=(cloud.progress||[]).filter(r=>T(r.id));
- rows.filter(r=>r.w).sort((a,b)=>String(b.at).localeCompare(String(a.at))).forEach(r=>{base.w[r.id]=true;base.recent.push(r.id)});
+ const v2=cloud.v>=2,base={w:{},plan:{},recent:[],r:v2?{}:{...S.r},n:v2?{}:{...S.n},rw:v2?{}:{...S.rw},wa:{}},rows=(cloud.progress||[]).filter(r=>T(r.id));
+ rows.filter(r=>r.w).sort((a,b)=>String(b.at).localeCompare(String(a.at))).forEach(r=>{base.w[r.id]=true;base.recent.push(r.id);if(r.at&&!Number.isNaN(Date.parse(r.at)))base.wa[r.id]=r.at});
+ if(v2)rows.forEach(r=>{if(r.r)base.r[r.id]=r.r;if(r.n)base.n[r.id]=r.n;if(r.rw)base.rw[r.id]=r.rw});
  rows.filter(r=>r.d&&/^\d{4}-\d{2}-\d{2}$/.test(r.d)).forEach(r=>(base.plan[r.d]=base.plan[r.d]||[]).push(r.id));
- applyOps(base,queue);S.w=base.w;S.plan=base.plan;S.recent=base.recent;stateGeneration++;rollMissedScheduleForward();build();startPosterLookup()
+ applyOps(base,queue);S.w=base.w;S.plan=base.plan;S.recent=base.recent;S.r=base.r;S.n=base.n;S.rw=base.rw;S.wa=base.wa;stateGeneration++;rollMissedScheduleForward();build();startPosterLookup()
 }
 const clock=()=>new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 async function pull(){
@@ -389,7 +520,7 @@ async function pull(){
 }
 function enqueue(op){queue.push(op);saveQueue();clearTimeout(flushTimer);if(cfg)flushTimer=setTimeout(flush,1200)}
 async function flush(){
- if(!cfg||syncing||!queue.length)return;syncing=true;const batch=queue.slice();
+ if(!cfg||syncing||!queue.length)return;syncing=true;const batch=queue.slice(0,250);
  try{
   setSyncStatus('Saving '+batch.length+' change(s) to your Sheet…');
   await fetch(cfg.url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token:cfg.token,action:'ops',ops:batch})});
@@ -418,18 +549,22 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cfg&&!que
 $('#dt').value=iso(new Date());$('#marathon-start').value=iso(new Date());applyMarathonScheduleLock();
 function chips(el,opts,get,set){el.innerHTML=opts.map(o=>`<button type="button" class="chip${get(o[0])?' on':''}" aria-pressed="${get(o[0])}" data-k="${o[0]}">${o[1]}</button>`).join('');el.onclick=e=>{const b=e.target.closest('.chip');if(b){set(b.dataset.k);build()}}}
 function poster(x,full,cardView=false){const im=posterSrc(x);return`<div class="po" data-id="${x.id}" data-watermark="${UMARK[x.u]}" style="--h:${hue(x.t)}">${im?`<img src="${im}" alt="${x.t} poster" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}${im?'':`<div class="t">${x.t}</div><div class="y">${x.y}</div>`}${full?'':`${cardView?`<span class="ut">${U[x.u]} · ${x.k=='M'?'Movie':'Series'}</span>`:''}${F.d?`<span class="ct ${x.c}" title="${CN[x.c]}">${x.c}</span>`:''}`}</div>`}
-const card=x=>`<article class="c${S.w[x.id]?' on':''}"><div class="poster-area"><button type="button" class="poster-open" data-o="${x.id}" aria-label="View details for ${x.t}">${poster(x,false,true)}</button>${isUp(x)?`<span class="st up">COMING ${x.rd}</span>`:`<button type="button" class="st${S.w[x.id]?' watched':''}" data-watched="${x.id}" aria-label="Mark ${x.t} as ${S.w[x.id]?'not watched':'watched'}" aria-pressed="${!!S.w[x.id]}">${S.w[x.id]?'WATCHED':'NOT WATCHED'}</button>`}</div><div class="card-info"><div class="card-heading"><h3>${x.t}</h3></div><div class="card-tags"><span class="tag" title="Release year">${x.y}</span><span class="tag" title="Runtime">${hm(x.m)}</span>${x.sy?`<span class="tag story-year" title="Approximate in-universe year: ${x.sy}">Story ${x.sy}</span>`:''}</div></div></article>`;
+const card=x=>`<article class="c${S.w[x.id]?' on':''}"><div class="poster-area"><button type="button" class="poster-open" data-o="${x.id}" aria-label="View details for ${x.t}">${poster(x,false,true)}</button>${isUp(x)?`<span class="st up">COMING ${x.rd}</span>`:`<button type="button" class="st${S.w[x.id]?' watched':''}" data-watched="${x.id}" aria-label="Mark ${x.t} as ${S.w[x.id]?'not watched':'watched'}" aria-pressed="${!!S.w[x.id]}">${S.w[x.id]?'WATCHED':'NOT WATCHED'}</button>`}</div><div class="card-info"><div class="card-heading"><h3>${x.t}</h3></div><div class="card-tags"><span class="tag" title="Release year">${x.y}</span><span class="tag" title="Runtime">${hm(x.m)}</span>${S.r[x.id]?`<span class="tag star" title="Your rating">★ ${S.r[x.id]}</span>`:''}${S.rw[x.id]?`<span class="tag" title="Rewatches">↻ ${S.rw[x.id]}</span>`:''}${x.sy?`<span class="tag story-year" title="Approximate in-universe year: ${x.sy}">Story ${x.sy}</span>`:''}</div></div></article>`;
 function storyYear(x){const m=x.sy.match(/\d{4}/);return m?Number(m[0]):/\b1960s\b/.test(x.sy)?1960:Infinity}
 function orderTitles(titles,universe,mode){
  return[...titles].sort((a,b)=>{
+  if(mode==='rating')return(S.r[b.id]||0)-(S.r[a.id]||0)||a.t.localeCompare(b.t);
+  if(mode==='runtime')return(a.m||99999)-(b.m||99999)||a.t.localeCompare(b.t);
+  if(mode==='runlong')return(b.m||0)-(a.m||0)||a.t.localeCompare(b.t);
+  if(mode==='title')return a.t.localeCompare(b.t);
   if(mode==='story'){if(universe===0){const ya=storyYear(a),yb=storyYear(b);if(ya!==yb)return ya-yb}if(a.so!==b.so)return a.so-b.so}
   return a.y-b.y||(a.rd||'').localeCompare(b.rd||'')||a.id-b.id})
 }
 function list(){const q=$('#q').value.toLowerCase(),so=$('#so').value;
- $('#sort-hint').textContent=so==='story'?'Approximate in-universe years; TVA and alternate-Earth stories are marked.':'Chronological release years within each universe.';
+ $('#sort-hint').textContent=({story:'Story order: approximate in-universe years; TVA and alternate-Earth stories are marked.',rating:'Your highest-rated titles first.',runtime:'Shortest runtimes first.',runlong:'Longest runtimes first.',title:'Alphabetical.'})[so]||'Chronological release years within each universe.';
  if(!D.length){$('#cnt').textContent='Showing 0 entries';$('#lib').innerHTML='<div class="grid"><div class="empty">No titles loaded. Check that data.js is beside the tracker page.</div></div>';return}
  const stOk=x=>!F.s||(F.s==='w'?!!S.w[x.id]:F.s==='up'?isUp(x):!S.w[x.id]&&!isUp(x));
- let L=D.filter(x=>F.u.has(x.u)&&(!F.t||x.k==F.t)&&stOk(x)&&(!F.d||!F.c||x.c==F.c)&&x.t.toLowerCase().includes(q));
+ let L=D.filter(x=>F.u.has(x.u)&&(!F.t||x.k==F.t)&&stOk(x)&&(!F.d||!F.c||x.c==F.c)&&rOk(x)&&matchQ(x,q));
  $('#cnt').textContent='Showing '+L.length+' entries';
  if(!L.length){$('#lib').innerHTML='<div class="grid"><div class="empty">No titles match. Clear a filter or pick another universe.</div></div>';return}
  let h='';
@@ -440,7 +575,7 @@ function list(){const q=$('#q').value.toLowerCase(),so=$('#so').value;
     h+=`<button class="ph story-phase" data-ph="${p}" aria-expanded="${!!o}"><span>Phase ${p}</span><small>Approx. ${STORY_PHASE_YEARS[p]} · ${B.length} titles ${o?'▲':'▼'}</small></button>${o?`<div class="grid">${B.map(card).join('')}</div>`:''}`});
    return
   }
-  if(u){h+=`<div class="grid">${A.map(card).join('')}</div>`;return}
+  if(u||FLAT.has(so)){h+=`<div class="grid">${A.map(card).join('')}</div>`;return}
   [['The Infinity Saga','Phases 1–3',[1,2,3]],['The Multiverse Saga','Phases 4–6',[4,5,6]]].forEach(s=>{
    h+=`<div class="saga"><h2>${s[0]}</h2><span>${s[1]}</span></div>`;
    s[2].forEach(p=>{const B=A.filter(x=>x.p==p);if(!B.length)return;const w=B.filter(x=>S.w[x.id]).length,o=F.open[p];
@@ -454,11 +589,11 @@ function stats(){const rel=D.filter(x=>!isUp(x)),scope=rel.filter(x=>F.u.has(x.u
  $('#hring').style.setProperty('--v',hp);$('#hrp').textContent=hp+'%';$('#hs1').textContent=hw+' / '+rel.length+' watched';
  $('#s2w').hidden=!F.d;$('#s2').textContent=scope.filter(x=>x.c=='E'&&!S.w[x.id]).length;$('#s3').textContent=Math.round(scope.filter(x=>!S.w[x.id]).reduce((a,x)=>a+x.m,0)/60)+'h';renderTrackToday();renderTrackEstimate()}
 function cd(){const t=new Date('2026-12-18T00:00:00')-new Date(),d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=t<=0?'<b>Avengers: Doomsday is out</b>':'Avengers: Doomsday in <b>'+d+'</b>days <b>'+h+'</b>hrs <b>'+m+'</b>min',hs=t<=0?'<b>Avengers: Doomsday is out</b>':'Doomsday in <b>'+d+'d</b> <b>'+h+'h</b> <b>'+m+'m</b>';$('#cd').innerHTML=s;$('#hcd').innerHTML=hs}
-function home(){const x=D.find(x=>x.u===0&&!S.w[x.id]&&!isUp(x));
+function home(){const x=nextUp(1)[0];
  $('#next').innerHTML=!D.length?'<div><p class="eyebrow">TITLE DATA UNAVAILABLE</p><h2>Could not load data.js</h2><p class="next-copy">Make sure data.js is published beside the tracker page.</p></div>':x?`<div>${poster(x,true)}</div><div><p class="eyebrow">WATCH NEXT</p><h2>${x.t}</h2><p class="next-meta">${x.k=='M'?'Movie':'Series'} · ${x.y}${x.p?' · Phase '+x.p:''} · ${hm(x.m)}</p><p class="next-copy">Continue your MCU journey with the next unwatched entry.</p><div class="next-actions"><button class="btn p" data-o="${x.id}">View details</button><button class="btn" data-mark="${x.id}">Mark watched</button></div></div>`:'<div><p class="eyebrow">WATCH NEXT</p><h2>You’ve watched every released MCU title</h2><p class="next-copy">Browse another universe or check upcoming releases.</p><button class="btn p" data-v="tr">Browse all titles</button></div>';
  const recent=S.recent.filter(id=>S.w[id]&&T(id)).slice(0,5);
  $('#recent').innerHTML=recent.length?`<div class="grid">${recent.map(id=>card(T(id))).join('')}</div>`:'<p style="color:var(--mu)">Your watched titles will appear here.</p>';
- $('#hs2').textContent=Math.round(D.filter(x=>!S.w[x.id]&&!isUp(x)).reduce((a,x)=>a+x.m,0)/60)+' hours left'}
+ $('#hs2').textContent=Math.round(D.filter(x=>!S.w[x.id]&&!isUp(x)).reduce((a,x)=>a+x.m,0)/60)+' hours left';$('#hs3').textContent=streakText()}
 const dayOf=id=>Object.keys(S.plan).find(d=>S.plan[d].includes(id));
 function renderTrackToday(){const today=iso(new Date()),ids=(S.plan[today]||[]).filter(T),watched=ids.filter(id=>S.w[id]).length,movies=ids.filter(id=>T(id).k==='M'),series=ids.filter(id=>T(id).k==='S'),watchedMovies=movies.filter(id=>S.w[id]).length,watchedSeries=series.filter(id=>S.w[id]).length,percent=ids.length?Math.round(watched/ids.length*100):0;$('#track-overview').hidden=!scheduleHasItems();$('#track-today-date').textContent=new Date(today+'T00:00:00').toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#track-today-list').innerHTML=ids.length?ids.map(id=>`<div class="track-today-item"><span>${T(id).t} <small>${T(id).k==='S'?'Series':'Movie'} · ${hm(T(id).m)}</small></span><small>${S.w[id]?'Watched':'Not watched'}</small></div>`).join(''):'<p class="muted">No titles planned for today. Add titles from Daily plan.</p>';$('#today-progress-ring').style.setProperty('--v',percent);$('#today-progress-ring').setAttribute('aria-label',`${watched} of ${ids.length} titles completed today`);$('#today-progress-count').textContent=`${watched} / ${ids.length}`;$('#today-progress-copy').textContent=`${watched} of ${ids.length} titles complete · ${watchedMovies}/${movies.length} movies · ${watchedSeries}/${series.length} series`;$('#carry-today').disabled=!ids.some(id=>!S.w[id]);}
 function renderTrackEstimate(){const today=iso(new Date()),scheduled=Object.keys(S.plan).filter(day=>day>=today).sort().flatMap(day=>(S.plan[day]||[]).filter(id=>T(id)&&!S.w[id]).map(id=>({id,day}))),currentFinish=scheduled.length?new Date(scheduled[scheduled.length-1].day+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'—',titles=marathonTitles().sort((a,b)=>a.y-b.y||a.t.localeCompare(b.t)),start=$('#marathon-start').value,mode=marathonMode(),assignments=start&&titles.length?marathonAssignments(titles,start,paceValue('#marathon-weekday-pace'),paceValue('#marathon-weekend-pace'),hoursPerDay(),mode):{items:[],complete:false},plannedFinish=assignments.complete&&assignments.items.length?new Date(assignments.items[assignments.items.length-1].date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'—',runtime=scheduled.reduce((sum,x)=>sum+(Number(T(x.id).m)||0),0);$('#track-current-end-date').textContent=currentFinish;$('#track-planned-end-date').textContent=plannedFinish;$('#track-plan-details').textContent=`Current schedule: ${scheduled.length} unwatched titles · ${hm(runtime)} remaining. Planned estimate: ${titles.length} selected titles at ${mode==='hours'?hoursPerDay()+' watch hours/day':paceValue('#marathon-weekday-pace')+' weekday and '+paceValue('#marathon-weekend-pace')+' weekend titles'}.`}
@@ -473,7 +608,21 @@ const paceValue=id=>Math.min(20,Math.max(0,Number.parseInt($(id).value,10)||0));
 const hoursPerDay=()=>Math.min(24,Math.max(.5,Number($('#marathon-hours').value)||3));
 function marathonMode(){return document.querySelector('[name="marathon-mode"]:checked')?.value||'titles'}
 function scheduleHasItems(){return Object.values(S.plan).some(ids=>ids.some(T))}
-function applyMarathonScheduleLock(){let saved=localStorage.getItem(MARATHON_MODE_KEY);if(!saved&&scheduleHasItems()){saved=marathonMode();try{localStorage.setItem(MARATHON_MODE_KEY,saved)}catch{}}if(saved==='titles'||saved==='hours'){const radio=document.querySelector(`[name="marathon-mode"][value="${saved}"]`);if(radio)radio.checked=true}document.querySelectorAll('[name="marathon-mode"]').forEach(radio=>radio.disabled=saved==='titles'||saved==='hours');updateMarathonMode()}
+function readEst(){try{const e=JSON.parse(localStorage.getItem(EST_KEY));return e&&typeof e==='object'?e:null}catch{return null}}
+function captureEst(){return{mode:marathonMode(),hours:hoursPerDay(),wd:paceValue('#marathon-weekday-pace'),we:paceValue('#marathon-weekend-pace'),start:$('#marathon-start').value,series:$('#marathon-include-series').checked,uni:[...document.querySelectorAll('[data-marathon-universe]')].filter(c=>c.checked).map(c=>c.dataset.marathonUniverse)}}
+function applyMarathonScheduleLock(){
+ let est=readEst();
+ if(!est&&scheduleHasItems()){est=captureEst();const legacy=localStorage.getItem(MARATHON_MODE_KEY);if(legacy==='titles'||legacy==='hours')est.mode=legacy;try{localStorage.setItem(EST_KEY,JSON.stringify(est));localStorage.setItem(MARATHON_MODE_KEY,est.mode)}catch{}}
+ if(est){
+  const radio=document.querySelector(`[name="marathon-mode"][value="${est.mode}"]`);if(radio)radio.checked=true;
+  $('#marathon-hours').value=est.hours;$('#marathon-weekday-pace').value=est.wd;$('#marathon-weekend-pace').value=est.we;if(est.start)$('#marathon-start').value=est.start;
+  $('#marathon-include-series').checked=!!est.series;document.querySelectorAll('[data-marathon-universe]').forEach(c=>c.checked=(est.uni||[]).includes(c.dataset.marathonUniverse));
+ }
+ const locked=!!est;
+ document.querySelectorAll('[name="marathon-mode"],'+EST_INPUTS).forEach(el=>el.disabled=locked);
+ const note=$('#est-lock');if(note)note.hidden=!locked;
+ updateMarathonMode();
+}
 function marathonAssignments(items,start,weekdayPace,weekendPace,hours,mode){
  const assignments=[],date=new Date(start+'T00:00:00');let index=0,guard=0;
  while(index<items.length&&guard<36600){const pace=date.getDay()===0||date.getDay()===6?weekendPace:weekdayPace;if(mode==='titles'&&!pace){date.setDate(date.getDate()+1);guard++;continue}
@@ -492,7 +641,7 @@ function renderMarathon(){
  const mode=marathonMode(),titles=marathonTitles(),start=$('#marathon-start').value,weekdayPace=paceValue('#marathon-weekday-pace'),weekendPace=paceValue('#marathon-weekend-pace'),hours=hoursPerDay(),assignments=start&&titles.length&&(mode==='hours'||weekdayPace||weekendPace)?marathonAssignments(titles,start,weekdayPace,weekendPace,hours,mode):{items:[],complete:false},finish=assignments.items.length?new Date(assignments.items[assignments.items.length-1].date+'T00:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'}):titles.length?'No available watch days':'—';
  const movies=titles.filter(x=>x.k==='M').length,series=titles.length-movies,planned=titles.filter(x=>dayOf(x.id)).length,totalHours=titles.reduce((sum,x)=>sum+(Number(x.m)||0)/60,0),seriesDays=titles.filter(x=>x.k==='S').reduce((sum,x)=>sum+Math.max(1,Math.ceil((Number(x.m)||0)/(hours*60))),0),paceLabel=mode==='hours'?`${hours} watch hours/day`:`${weekdayPace} titles weekdays · ${weekendPace} titles weekends · ${hours}h/day for series`;
  $('#marathon-summary').innerHTML=`<span><strong>${titles.length}</strong> titles remaining (${movies} movies, ${series} series)</span><span><strong>${totalHours.toFixed(1)}h</strong> total watch time</span><span><strong>${seriesDays}</strong> series watch-days at this pace</span><span><strong>${planned}</strong> already planned</span><span><strong>${paceLabel}</strong></span><span><strong>${assignments.complete?finish:'No available watch days'}</strong> estimated finish</span>`;
- $('#marathon-build').disabled=!assignments.complete||!assignments.items.length;
+ $('#marathon-build').disabled=!!readEst()||!assignments.complete||!assignments.items.length;
 }
 function buildMarathonSchedule(){
  const mode=marathonMode(),titles=marathonTitles().sort((a,b)=>a.y-b.y||a.t.localeCompare(b.t)),start=$('#marathon-start').value,weekdayPace=paceValue('#marathon-weekday-pace'),weekendPace=paceValue('#marathon-weekend-pace'),assignments=start&&titles.length?marathonAssignments(titles,start,weekdayPace,weekendPace,hoursPerDay(),mode):{items:[],complete:false};
@@ -500,7 +649,7 @@ function buildMarathonSchedule(){
  const ids=new Set(titles.map(x=>x.id));
  Object.keys(S.plan).forEach(date=>{S.plan[date]=S.plan[date].filter(id=>!ids.has(id));if(!S.plan[date].length)delete S.plan[date]});
  assignments.items.forEach(({item,date})=>{(S.plan[date]=S.plan[date]||[]).push(item.id);enqueue({id:item.id,d:date})});
- try{localStorage.setItem(MARATHON_MODE_KEY,mode)}catch{}applyMarathonScheduleLock();
+ try{localStorage.setItem(MARATHON_MODE_KEY,mode);localStorage.setItem(EST_KEY,JSON.stringify(captureEst()))}catch{}applyMarathonScheduleLock();
  $('#marathon-status').textContent=`Scheduled ${titles.length} titles by ${mode==='hours'?'watch hours':'titles per day'}.`;
  build()
 }
@@ -513,18 +662,19 @@ function plan(){const q=$('#pq').value.toLowerCase().trim(),d=$('#dt').value,c=$
  const ds=Object.keys(S.plan).filter(k=>S.plan[k].some(T)).sort();
  $('#days').innerHTML=ds.map(k=>{const ids=S.plan[k].filter(T),tot=ids.reduce((a,i)=>a+T(i).m,0),watched=ids.filter(i=>S.w[i]).length,pc=ids.length?Math.round(watched/ids.length*100):0,date=new Date(k+'T00:00');return`<div class="dy"><div class="dh"><div class="day-date"><strong>${date.toLocaleDateString(undefined,{weekday:'long'})}</strong><span>${date.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</span><div class="day-move-controls"><button class="day-move" type="button" data-move-whole-day="${k}" data-offset="-1" title="Move this whole day to the previous day" aria-label="Move ${date.toLocaleDateString(undefined,{weekday:'long'})} and following days back one day">←</button><button class="day-move" type="button" data-move-whole-day="${k}" data-offset="1" title="Move this whole day to the next day" aria-label="Move ${date.toLocaleDateString(undefined,{weekday:'long'})} and later days forward one day">→</button></div></div><div class="day-totals"><span>${watched}/${ids.length} done</span><span>${hm(tot)}</span><button class="day-add" type="button" data-select-day="${k}">Add titles</button></div></div><div class="day-progress"><span style="width:${pc}%"></span></div>${ids.map(i=>`<div class="it${S.w[i]?' d':''}"><input type="checkbox" id="k${i}" data-w="${i}" aria-label="Mark ${T(i).t} as watched"${S.w[i]?' checked':''}><label for="k${i}">${T(i).t} <small class="tag ${T(i).c}">${CN[T(i).c]}</small><small class="pick-meta">${planMeta(i)}</small></label><button class="move-day" type="button" data-move-day="${i}" data-offset="-1" title="Move to previous day" aria-label="Move ${T(i).t} to previous day">↑ Prev day</button><button class="move-day" type="button" data-move-day="${i}" data-offset="1" title="Move to next day" aria-label="Move ${T(i).t} to next day">↓ Next day</button><button type="button" data-r="${i}" aria-label="Remove ${T(i).t} from ${date.toLocaleDateString(undefined,{month:'long',day:'numeric'})} plan">×</button></div>`).join('')}</div>`}).join('')||'<div class="plan-empty">No days planned yet. Choose a date and add an unwatched title.</div>';
  applyMarathonScheduleLock();renderMarathon();$('#clear-schedule').disabled=!scheduleHasItems()&&!localStorage.getItem(MARATHON_MODE_KEY)}
-function setWatched(id,watched){if(watched){S.w[id]=true;S.recent=[id,...S.recent.filter(i=>i!==id)].slice(0,20)}else{delete S.w[id];S.recent=S.recent.filter(i=>i!==id)}enqueue({id,w:!!watched})}
+function setWatched(id,watched){if(watched){S.w[id]=true;S.recent=[id,...S.recent.filter(i=>i!==id)].slice(0,20)}else{delete S.w[id];delete S.wa[id];S.recent=S.recent.filter(i=>i!==id)}if(watched)S.wa[id]=new Date().toISOString();enqueue({id,w:!!watched,at:new Date().toISOString()})}
 function build(){
  chips($('#fu'),[[-1,'All universes'],...U.map((u,i)=>[i,u])],k=>k==='-1'?F.u.size===U.length:F.u.has(+k)&&F.u.size<U.length,k=>{F.u=k==='-1'?new Set(U.map((_,i)=>i)):new Set([+k])});
  chips($('#ft'),[['','All'],['M','Movies'],['S','Series']],k=>F.t==k,k=>F.t=k);
  chips($('#fs'),[['','All'],['w','Watched'],['u','Not watched'],['up','Upcoming']],k=>F.s==k,k=>F.s=k);
  chips($('#fc'),[['','All'],['E','Essential'],['R','Recommended'],['O','Optional']],k=>F.c==k,k=>F.c=k);
- list();stats();plan();home();save()}
+ chips($('#fr'),[['','All'],['rated','Rated'],['unrated','Watched, unrated'],['4','4★ & up'],['note','Has notes'],['rw','Rewatched']],k=>F.r==k,k=>F.r=k);
+ list();stats();plan();home();renderExtras();save()}
 function open(id){const x=T(id);if(!x)return;const d=dayOf(id),planDate=$('#dt').value,generation=stateGeneration,cover=$('#detail-cover'),up=isUp(x);
  const coverSrc=()=>x.tile||posterSrc(x);
  $('#mb').dataset.id=id;
  cover.style.setProperty('--h',hue(x.t));cover.innerHTML=coverSrc()?`<img src="${coverSrc()}" alt="" referrerpolicy="no-referrer">`:'';
- $('#mb').innerHTML=`<div class="detail-head"><div class="detail-poster" id="detail-poster">${poster(x,true)}</div><div class="detail-name"><p class="eyebrow">${U[x.u]} · ${x.k=='M'?'MOVIE':'SERIES'}</p><h2 id="detail-title">${x.t}</h2><div class="detail-tags"><span class="tag">${x.y}</span><span class="tag">${x.p?'Phase '+x.p:'Standalone'}</span><span class="tag">${hm(x.m)}</span>${up?`<span class="tag">Upcoming ${x.rd}</span>`:''}</div><div class="detail-actions"><button class="btn p" type="button" data-detail-watch="${id}"${up?' disabled':''}>${up?'Not released yet':S.w[id]?'Mark not watched':'Mark watched'}</button><button class="btn" type="button" data-a="${id}"${up||S.w[id]||d===planDate||!planDate?' disabled':''}>${up?'Plan after release':S.w[id]?'Already watched':!planDate?'Choose a date':d===planDate?'Already planned':d?'Move to '+planDate:'Plan on '+planDate}</button></div></div></div><div class="detail-columns"><section class="detail-panel"><h3>Plot summary</h3><p id="detail-synopsis">Loading plot summary…</p><p id="detail-synopsis-note" class="detail-status" hidden></p></section><div><section class="detail-panel"><h3>Viewing details</h3><dl class="dl"><dt>Release</dt><dd>${x.rd||x.y}</dd><dt>Universe</dt><dd>${U[x.u]}</dd><dt>Type</dt><dd>${x.k=='M'?'Movie':'Series'}</dd><dt>Runtime</dt><dd>${hm(x.m)}</dd><dt>Phase</dt><dd>${x.p||'—'}</dd><dt>Planned</dt><dd>${d||'Not planned'}</dd>${F.d?`<dt>For Doomsday</dt><dd>${CN[x.c]}<br><small style="color:var(--mu);font-weight:400">${x.note||(x.c=='E'?'Essential in this tracker’s Doomsday guide.':x.c=='R'?'Recommended in this tracker’s Doomsday guide.':'Not required for this tracker’s Doomsday path.')}</small></dd>`:''}</dl><p id="detail-status" class="detail-status">${up?'Not released yet.':S.w[id]?'Completed — counted in your watched progress.':'Not watched yet.'}</p><a id="detail-source" class="watch-link" target="_blank" rel="noopener" hidden>Read more ↗</a></section><section class="detail-panel"><h3>About this title</h3><p id="detail-about">${x.t} is listed in the ${U[x.u]} collection. Runtime is an estimate for this tracker.</p></section></div></div>`;
+ $('#mb').innerHTML=`<div class="detail-head"><div class="detail-poster" id="detail-poster">${poster(x,true)}</div><div class="detail-name"><p class="eyebrow">${U[x.u]} · ${x.k=='M'?'MOVIE':'SERIES'}</p><h2 id="detail-title">${x.t}</h2><div class="detail-tags"><span class="tag">${x.y}</span><span class="tag">${x.p?'Phase '+x.p:'Standalone'}</span><span class="tag">${hm(x.m)}</span>${up?`<span class="tag">Upcoming ${x.rd}</span>`:''}</div><div class="detail-actions"><button class="btn p" type="button" data-detail-watch="${id}"${up?' disabled':''}>${up?'Not released yet':S.w[id]?'Mark not watched':'Mark watched'}</button><button class="btn" type="button" data-a="${id}"${up||S.w[id]||d===planDate||!planDate?' disabled':''}>${up?'Plan after release':S.w[id]?'Already watched':!planDate?'Choose a date':d===planDate?'Already planned':d?'Move to '+planDate:'Plan on '+planDate}</button></div></div></div><div class="detail-columns"><section class="detail-panel"><h3>Plot summary</h3><p id="detail-synopsis">Loading plot summary…</p><p id="detail-synopsis-note" class="detail-status" hidden></p></section><div><section class="detail-panel"><h3>Viewing details</h3><dl class="dl"><dt>Release</dt><dd>${x.rd||x.y}</dd><dt>Universe</dt><dd>${U[x.u]}</dd><dt>Type</dt><dd>${x.k=='M'?'Movie':'Series'}</dd><dt>Runtime</dt><dd>${hm(x.m)}</dd><dt>Phase</dt><dd>${x.p||'—'}</dd><dt>Planned</dt><dd>${d||'Not planned'}</dd>${F.d?`<dt>For Doomsday</dt><dd>${CN[x.c]}<br><small style="color:var(--mu);font-weight:400">${x.note||(x.c=='E'?'Essential in this tracker’s Doomsday guide.':x.c=='R'?'Recommended in this tracker’s Doomsday guide.':'Not required for this tracker’s Doomsday path.')}</small></dd>`:''}</dl><p id="detail-status" class="detail-status">${up?'Not released yet.':S.w[id]?'Completed — counted in your watched progress.':'Not watched yet.'}</p><a id="detail-source" class="watch-link" target="_blank" rel="noopener" hidden>Read more ↗</a></section>${reviewHtml(id)}<section class="detail-panel"><h3>About this title</h3><p id="detail-about">${x.t} is listed in the ${U[x.u]} collection. Runtime is an estimate for this tracker.</p></section></div></div>`;
  const dg=$('#dg');dg.open||dg.showModal();dg.scrollTop=0;
  const stale=()=>generation!==stateGeneration||!dg.open||$('#mb').dataset.id!=id;
  wikiSummary(x).then(async data=>{if(stale())return;if(!data){$('#detail-synopsis').textContent='A plot summary is not available from the public reference source.';return}
@@ -553,7 +703,7 @@ document.addEventListener('click',e=>{const g=a=>e.target.closest('['+a+']');
  else if(b=g('data-move-day')){const id=Number(b.dataset.moveDay),old=dayOf(id);if(!old)return;const date=new Date(old+'T00:00:00');date.setDate(date.getDate()+Number(b.dataset.offset));const next=iso(date),previous=Object.fromEntries(Object.entries(S.plan).map(([day,ids])=>[day,[...ids]]));S.plan[old]=S.plan[old].filter(item=>item!==id);if(!S.plan[old].length)delete S.plan[old];const target=S.plan[next]=S.plan[next]||[];if(Number(b.dataset.offset)>0)target.unshift(id);else target.push(id);if(!rebalanceScheduleFrom(next)){S.plan=previous;$('#schedule-status').textContent='Could not fit this move within the current daily limit.'}build()}
  else if(b=g('data-a')){const id=+b.dataset.a,d=$('#dt').value,o=dayOf(id);if(!d||S.w[id]||(T(id)&&isUp(T(id))))return;if(o)S.plan[o]=S.plan[o].filter(i=>i!=id);if(o!=d){(S.plan[d]=S.plan[d]||[]).push(id);enqueue({id,d})}else enqueue({id,d:''});build();if($('#dg').open)open(id)}
  else if(b=g('data-r')){const id=+b.dataset.r,o=dayOf(id);if(o)S.plan[o]=S.plan[o].filter(i=>i!=id);enqueue({id,d:''});build()}
- else if(b=g('data-v')){document.querySelectorAll('.tab').forEach(t=>{const active=t.dataset.v===b.dataset.v;t.classList.toggle('on',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});$('#home').hidden=b.dataset.v!='home';$('#tr').hidden=b.dataset.v!='tr';$('#pl').hidden=b.dataset.v!='pl';plan();window.scrollTo(0,0)}});
+ else if(b=g('data-v')){document.querySelectorAll('.tab').forEach(t=>{const active=t.dataset.v===b.dataset.v;t.classList.toggle('on',active);if(active)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});$('#home').hidden=b.dataset.v!='home';$('#tr').hidden=b.dataset.v!='tr';$('#pl').hidden=b.dataset.v!='pl';$('#st').hidden=b.dataset.v!='st';plan();renderInsights();window.scrollTo(0,0)}});
 function showWikiPoster(x,source){if(!source)return;S.wikiImg[x.id]=source;save();build();if($('#dg').open&&Number($('#mb').dataset.id)===x.id){$('#detail-poster').innerHTML=poster(x,true);const cover=$('#detail-cover'),coverSource=x.tile||posterSrc(x);cover.innerHTML=coverSource?`<img src="${coverSource}" alt="" referrerpolicy="no-referrer">`:''}}
 document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement))return;
  if(img.matches('#detail-cover img')){const id=Number($('#mb').dataset.id),x=T(id);if(x?.tile){x.tile='';const fallback=posterSrc(x);if(fallback){img.src=fallback;return}}img.remove();return}
@@ -564,14 +714,14 @@ document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTM
 },true);
 document.addEventListener('change',e=>{const c=e.target;if(c.dataset.w){setWatched(+c.dataset.w,c.checked);build()}else if(c.matches('[name="marathon-mode"]')){updateMarathonMode();renderMarathon();plan()}else if(c.matches('[data-marathon-universe],#marathon-include-series,#marathon-weekday-pace,#marathon-weekend-pace,#marathon-hours,#marathon-start')){renderMarathon();plan()}});
 $('#dx').onclick=()=>$('#dg').close();$('#dg').onclick=e=>{if(e.target==$('#dg'))$('#dg').close()};
-$('#q').oninput=list;$('#so').onchange=()=>{if($('#so').value==='story')for(let p=1;p<=6;p++)F.open[p]=true;list()};$('#pq').oninput=plan;$('#dt').onchange=plan;$('#pc').onchange=plan;$('#plan-universe').onchange=plan;$('#marathon-build').onclick=buildMarathonSchedule;$('#carry-today').onclick=carryTodayForward;
+$('#q').oninput=list;$('#so').onchange=()=>{if($('#so').value==='story')for(let p=1;p<=6;p++)F.open[p]=true;list();PREF.order=$('#so').value;savePrefs();renderExtras()};$('#pq').oninput=plan;$('#dt').onchange=plan;$('#pc').onchange=plan;$('#plan-universe').onchange=plan;$('#marathon-build').onclick=buildMarathonSchedule;$('#carry-today').onclick=carryTodayForward;
 
-$('#clear-schedule').onclick=()=>{const ids=[...new Set(Object.keys(S.plan).reduce((all,date)=>all.concat(S.plan[date]),[]).filter(T))];if(ids.length&&!confirm(`Clear all ${ids.length} scheduled titles?`))return;S.plan={};try{localStorage.removeItem(MARATHON_MODE_KEY)}catch{}ids.forEach(id=>enqueue({id,d:''}));build();$('#schedule-status').textContent=`Cleared ${ids.length} scheduled titles. Schedule mode unlocked.`};
+$('#clear-schedule').onclick=()=>{const ids=[...new Set(Object.keys(S.plan).reduce((all,date)=>all.concat(S.plan[date]),[]).filter(T))];if(ids.length&&!confirm(`Clear all ${ids.length} scheduled titles?`))return;S.plan={};try{localStorage.removeItem(MARATHON_MODE_KEY);localStorage.removeItem(EST_KEY)}catch{}ids.forEach(id=>enqueue({id,d:''}));build();$('#schedule-status').textContent=`Cleared ${ids.length} scheduled titles. Estimate unlocked.`};
 $('#ex').onclick=()=>{$('#bk').value=JSON.stringify(S);$('#backup-status').textContent='Backup exported to the text box.'};
 $('#im').onclick=()=>{let next;try{next=normalizeState(JSON.parse($('#bk').value))}catch(error){$('#backup-status').textContent=`Import failed: ${error instanceof Error?error.message:'invalid backup data'}`;return}
- const old=S,ids=new Set([...Object.keys(old.w),...Object.keys(next.w)].map(Number)),dOf=(s,id)=>Object.keys(s.plan).find(k=>s.plan[k].includes(id))||'';
+ const old=S,ids=new Set([...Object.keys(old.w),...Object.keys(next.w),...Object.keys(old.r),...Object.keys(next.r),...Object.keys(old.n),...Object.keys(next.n),...Object.keys(old.rw),...Object.keys(next.rw)].map(Number)),dOf=(s,id)=>Object.keys(s.plan).find(k=>s.plan[k].includes(id))||'';
  [old,next].forEach(s=>Object.values(s.plan).forEach(a=>a.forEach(id=>ids.add(id))));
- ids.forEach(id=>{const w=!!next.w[id],d=dOf(next,id);if(w!==!!old.w[id]||d!==dOf(old,id))enqueue({id,w,d})});
+ ids.forEach(id=>{const w=!!next.w[id],d=dOf(next,id),op={id,w,d};let ch=w!==!!old.w[id]||d!==dOf(old,id);if((next.r[id]||0)!==(old.r[id]||0)){op.r=next.r[id]||0;ch=true}if((next.n[id]||'')!==(old.n[id]||'')){op.n=next.n[id]||'';ch=true}if((next.rw[id]||0)!==(old.rw[id]||0)){op.rw=next.rw[id]||0;ch=true}if(ch)enqueue(op)});
  S=next;stateGeneration++;persistenceBlocked=false;storageWarningShown=false;build();startPosterLookup();$('#backup-status').textContent='Backup imported'+(cfg?' and syncing to your Sheet.':'.')};
 $('#dd').onclick=()=>{F.d=!F.d;const b=$('#dd');b.textContent='Doomsday: '+(F.d?'on':'off');b.classList.toggle('on',F.d);b.setAttribute('aria-pressed',F.d);$('#fcw').hidden=!F.d;if(!F.d)F.c='';build()};
 
@@ -620,6 +770,142 @@ async function loadWikiPosters(){
 }
 function showPosterNotice(message){const notice=$('#poster-notice');notice.textContent=message;notice.hidden=false;clearTimeout(posterNoticeTimer);posterNoticeTimer=setTimeout(()=>{notice.hidden=true},9000)}
 function startPosterLookup(){if(posterBusy){posterRestartRequested=true;return}loadWikiPosters().catch(e=>showPosterNotice(`Poster lookup could not finish: ${e instanceof Error?e.message:'Unknown error'}`))}
+/* ---------- v2 enhancements: themes, ratings & notes, stats, next-up, quick pick, backups ---------- */
+const PREF=Object.assign({theme:'auto',order:'release'},(()=>{try{return JSON.parse(localStorage.getItem('mtracker-prefs')||'{}')}catch{return{}}})());
+const savePrefs=()=>{try{localStorage.setItem('mtracker-prefs',JSON.stringify(PREF))}catch{}};
+const FLAT=new Set(['rating','runtime','runlong','title']);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDay=ts=>{const d=new Date(ts);return Number.isNaN(d.getTime())?'':d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})};
+const addDay=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return iso(d)};
+const ordMode=()=>$('#so').value==='story'?'story':'release';
+
+/* theme: auto follows the phone, or force light/dark */
+function applyTheme(){
+ const t=PREF.theme==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):PREF.theme;
+ document.documentElement.dataset.theme=t;
+ document.querySelectorAll('.theme-btn').forEach(b=>b.textContent=({auto:'◐ Auto',light:'☀ Light',dark:'☾ Dark'})[PREF.theme]||'◐ Auto')
+}
+function cycleTheme(){PREF.theme=({auto:'light',light:'dark',dark:'auto'})[PREF.theme]||'auto';savePrefs();applyTheme()}
+try{matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>{if(PREF.theme==='auto')applyTheme()})}catch{}
+if(['release','story','rating','runtime','runlong','title'].includes(PREF.order))$('#so').value=PREF.order;
+applyTheme();
+
+/* filters */
+function rOk(x){
+ switch(F.r){case'rated':return!!S.r[x.id];case'unrated':return!!S.w[x.id]&&!S.r[x.id];case'4':return(S.r[x.id]||0)>=4;case'note':return!!S.n[x.id];case'rw':return!!S.rw[x.id];default:return true}
+}
+function matchQ(x,q){
+ if(!q)return true;
+ const hay=[x.t,x.y,U[x.u],x.k==='S'?'series':'movie',x.p?'phase '+x.p:'',x.sy,S.n[x.id]||''].join(' ').toLowerCase();
+ return q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w))
+}
+
+/* watch streaks (from the date each title was marked watched) */
+function wdates(){
+ return Object.keys(S.wa).filter(id=>S.w[id]).map(id=>{const d=new Date(S.wa[id]);return Number.isNaN(d.getTime())?'':iso(d)}).filter(Boolean)
+}
+function streakInfo(){
+ const days=[...new Set(wdates())].sort(),set=new Set(days),today=iso(new Date());
+ let cur=0,d=set.has(today)?today:addDay(today,-1);
+ while(set.has(d)){cur++;d=addDay(d,-1)}
+ let best=0,run=0,prev='';
+ for(const x of days){run=prev&&addDay(prev,1)===x?run+1:1;best=Math.max(best,run);prev=x}
+ return{cur,best}
+}
+function streakText(){const s=streakInfo();return s.cur?`🔥 ${s.cur}-day watch streak`:s.best?`Best streak: ${s.best} day${s.best>1?'s':''}`:'Mark a title watched to start a streak'}
+
+/* next up (MCU, in release or story order) + quick pick */
+function nextUp(n){return orderTitles(D.filter(x=>x.u===0&&!S.w[x.id]&&!isUp(x)),0,ordMode()).slice(0,n)}
+function renderUpNext(){
+ const el=$('#upnext');if(!el)return;
+ const items=nextUp(5);
+ el.innerHTML=items.length?items.map((x,i)=>`<div class="up-item"><span class="n">${i+1}</span><div><b>${esc(x.t)}</b><small>${x.y}${x.p?' · Phase '+x.p:''} · ${hm(x.m)}</small></div><button class="btn" type="button" data-o="${x.id}">Details</button><button class="btn p" type="button" data-mark="${x.id}">Watched</button></div>`).join(''):'<p style="color:var(--mu)">You’re caught up on released MCU titles.</p>';
+ document.querySelectorAll('#ord-toggle button').forEach(b=>{const on=b.dataset.ord===ordMode();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})
+}
+function quickPick(){
+ const lim=Number($('#qp-time').value)||0,mcu=$('#qp-scope').value==='mcu',out=$('#qp-out');
+ const pool=D.filter(x=>!S.w[x.id]&&!isUp(x)&&x.m>0&&(!mcu||x.u===0)&&(!lim||(x.k==='M'&&x.m<=lim)));
+ if(!pool.length){out.innerHTML='<p style="color:var(--mu)">Nothing unwatched fits that. Try a longer window.</p>';return}
+ const x=pool[Math.floor(Math.random()*pool.length)];
+ out.innerHTML=`<div class="up-item"><span class="n">★</span><div><b>${esc(x.t)}</b><small>${U[x.u]} · ${x.y} · ${hm(x.m)}</small></div><button class="btn" type="button" data-o="${x.id}">Details</button><button class="btn p" type="button" data-mark="${x.id}">Watched</button></div>`
+}
+
+/* ratings, notes, rewatches */
+function reviewHtml(id){
+ const r=S.r[id]||0,rw=S.rw[id]||0;
+ return `<section class="detail-panel review"><h3>My review</h3><div class="stars" role="group" aria-label="Your rating">${[1,2,3,4,5].map(n=>`<button type="button" class="star${r>=n?' on':''}" data-star="${id}:${n}" aria-label="${n} star${n>1?'s':''}" aria-pressed="${r>=n}">★</button>`).join('')}</div><label class="lab" for="note-in">Notes</label><textarea id="note-in" data-note="${id}" maxlength="500" placeholder="Thoughts, where to stream it, who you watched with…">${esc(S.n[id]||'')}</textarea><div class="rewatch"><span>Rewatched</span><button class="btn" type="button" data-rw="${id}:-1" aria-label="Fewer rewatches">−</button><b id="rw-n">${rw}</b><button class="btn" type="button" data-rw="${id}:1" aria-label="More rewatches">+</button></div><p class="detail-status">${S.w[id]&&S.wa[id]?'Marked watched '+fmtDay(S.wa[id])+'.':S.w[id]?'Marked watched.':'Not watched yet.'}</p></section>`
+}
+function setRating(id,n){
+ const v=(S.r[id]||0)===n?0:n;
+ if(v)S.r[id]=v;else delete S.r[id];
+ enqueue({id,r:v});build();
+ document.querySelectorAll('#mb .star').forEach((s,i)=>{s.classList.toggle('on',i<v);s.setAttribute('aria-pressed',i<v)})
+}
+function setRw(id,delta){
+ const v=Math.min(99,Math.max(0,(S.rw[id]||0)+delta));
+ if(v)S.rw[id]=v;else delete S.rw[id];
+ enqueue({id,rw:v});build();const el=$('#rw-n');if(el)el.textContent=v
+}
+function commitNote(id,value){
+ const v=String(value||'').trim().slice(0,500);
+ if((S.n[id]||'')===v)return;
+ if(v)S.n[id]=v;else delete S.n[id];
+ enqueue({id,n:v});save();renderInsights()
+}
+let noteTimer;
+document.addEventListener('input',e=>{const t=e.target;if(!(t instanceof HTMLTextAreaElement)||t.id!=='note-in')return;const id=+t.dataset.note;clearTimeout(noteTimer);noteTimer=setTimeout(()=>commitNote(id,t.value),900)});
+document.addEventListener('focusout',e=>{const t=e.target;if(t instanceof HTMLTextAreaElement&&t.id==='note-in'){clearTimeout(noteTimer);commitNote(+t.dataset.note,t.value)}});
+document.addEventListener('click',e=>{
+ const g=a=>e.target.closest&&e.target.closest('['+a+']');let b;
+ if(b=g('data-star')){const[id,n]=b.dataset.star.split(':').map(Number);setRating(id,n)}
+ else if(b=g('data-rw')){const[id,d]=b.dataset.rw.split(':').map(Number);setRw(id,d)}
+ else if(b=g('data-ord')){$('#so').value=b.dataset.ord;$('#so').onchange()}
+ else if(g('data-theme-cycle'))cycleTheme()
+});
+$('#qp-go').onclick=quickPick;
+
+/* stats tab */
+function ringHtml(label,w,t){const pc=t?Math.round(w/t*100):0;return `<div class="mring"><div class="ring" style="--v:${pc}" role="img" aria-label="${esc(label)} ${pc}%"><div>${pc}%</div></div><b>${esc(label)}</b><small>${w}/${t}</small></div>`}
+function renderInsights(){
+ const el=$('#st-body');if(!el)return;
+ if(!D.length){el.innerHTML='<div class="panel">No titles loaded yet.</div>';return}
+ const rel=D.filter(x=>!isUp(x)),done=rel.filter(x=>S.w[x.id]),left=rel.filter(x=>!S.w[x.id]);
+ const mins=a=>a.reduce((s,x)=>s+(x.m||0),0),h=m=>m>=6000?Math.round(m/60)+'h':(m/60).toFixed(1)+'h';
+ const rated=D.filter(x=>S.r[x.id]),avg=rated.length?rated.reduce((s,x)=>s+S.r[x.id],0)/rated.length:0;
+ const rwTotal=Object.values(S.rw).reduce((a,b)=>a+b,0),rwMins=D.reduce((s,x)=>s+(S.rw[x.id]||0)*(x.m||0),0);
+ const sk=streakInfo(),today=iso(new Date()),wd=wdates(),wk=wd.filter(d=>d>=addDay(today,-6)).length,mo=wd.filter(d=>d.slice(0,7)===today.slice(0,7)).length;
+ const mcu=n=>rel.filter(x=>x.u===0&&n.includes(x.p)),cnt=a=>a.filter(x=>S.w[x.id]).length;
+ const ess=rel.filter(x=>x.c==='E');
+ const kpi=(b,s)=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`;
+ const phases=[1,2,3,4,5,6].map(p=>{const a=mcu([p]);return a.length?ringHtml('Phase '+p,cnt(a),a.length):''}).join('');
+ const sagas=ringHtml('Infinity Saga',cnt(mcu([1,2,3])),mcu([1,2,3]).length)+ringHtml('Multiverse Saga',cnt(mcu([4,5,6])),mcu([4,5,6]).length)+ringHtml('Doomsday essentials',cnt(ess),ess.length);
+ const ubars=U.map((name,i)=>{const a=rel.filter(x=>x.u===i);if(!a.length)return '';const w=cnt(a),pc=Math.round(w/a.length*100);return `<div class="ubar"><span>${esc(name)}</span><i><span style="width:${pc}%"></span></i><small>${w}/${a.length}</small></div>`}).join('');
+ const dist=[1,2,3,4,5].map(n=>rated.filter(x=>S.r[x.id]===n).length),dmax=Math.max(1,...dist);
+ const top=rated.slice().sort((a,b)=>S.r[b.id]-S.r[a.id]||(S.rw[b.id]||0)-(S.rw[a.id]||0)||a.t.localeCompare(b.t)).slice(0,5);
+ el.innerHTML=`<div class="panel"><div class="head-row"><h2>${esc(streakText())}</h2>${sk.best?`<span style="color:var(--mu);font-size:13px">Best: ${sk.best} day${sk.best>1?'s':''}</span>`:''}</div>
+ <div class="kpis">${kpi(done.length+' / '+rel.length,'Titles watched')}${kpi(h(mins(done)),'Watch time logged')}${kpi(h(mins(left)),'Watch time left')}${kpi(wk,'Watched in last 7 days')}${kpi(mo,'Watched this month')}${kpi(rated.length?avg.toFixed(1)+' ★':'—','Average rating'+(rated.length?' ('+rated.length+')':''))}${kpi(rwTotal,'Rewatches'+(rwMins?' · '+h(rwMins):''))}${kpi(Object.keys(S.n).length,'Titles with notes')}</div></div>
+ <div class="panel"><h2 class="sub">Progress by phase</h2><div class="rings">${phases}</div></div>
+ <div class="panel"><h2 class="sub">Sagas &amp; Doomsday prep</h2><div class="rings">${sagas}</div></div>
+ <div class="panel"><h2 class="sub">Every universe</h2>${ubars}</div>
+ <div class="panel"><h2 class="sub">My ratings</h2>${rated.length?`<div class="dist">${dist.map((n,i)=>`<div><em>${n||''}</em><i style="height:${Math.max(3,n/dmax*84)}px"></i><span>${i+1}★</span></div>`).join('')}</div><div class="up-list">${top.map((x,i)=>`<div class="up-item" data-o="${x.id}"><span class="n">${i+1}</span><div><b>${esc(x.t)}</b><small>${'★'.repeat(S.r[x.id])}${'☆'.repeat(5-S.r[x.id])}${S.rw[x.id]?' · ↻ '+S.rw[x.id]:''}</small></div></div>`).join('')}</div>`:'<p class="muted-p">Open any title and tap the stars to rate it.</p>'}</div>`
+}
+function renderExtras(){renderUpNext();renderInsights()}
+
+/* backups as files */
+$('#dl').onclick=()=>{
+ const blob=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='marvel-backup-'+iso(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500);$('#backup-status').textContent='Backup file downloaded.'
+};
+$('#imf').onclick=()=>$('#imfile').click();
+$('#imfile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(f.size>5e6){$('#backup-status').textContent='Import failed: that file is too large.';return}
+ try{$('#bk').value=await f.text();$('#im').onclick()}catch{$('#backup-status').textContent='Import failed: could not read the file.'}
+};
+
+/* offline app shell */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('service-worker.js').catch(e=>console.warn('Service worker not registered.',e));
 loadCfg();cd();setInterval(cd,3e4);setInterval(()=>{const today=iso(new Date());if(today!==lastScheduleDay){lastScheduleDay=today;if(rollMissedScheduleForward())build()}},60000);
 loadCatalog().then(()=>{rollMissedScheduleForward();build();startPosterLookup();if(cfg)pull().then(()=>{if(queue.length)flush()})}).catch(error=>{console.error('Title data failed to load.',error);setSyncStatus(error.message,true);build()});
 </script>

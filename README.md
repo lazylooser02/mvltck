@@ -1,6 +1,18 @@
-# Marvel Tracker
+# Marvel Tracker (v2)
 
-The tracker loads movie and series details from `data.js`. Google Sheets stores watched status and planned dates in the **Progress** tab. Once connected, progress changes are queued and synced automatically.
+The tracker loads movie and series details from `data.js`. Google Sheets stores watched status, planned dates, ratings, notes and rewatch counts in the **Progress** tab. Once connected, progress changes are queued and synced automatically.
+
+## What's new in v2
+
+- **iPhone app feel:** a bottom tab bar, safe-area padding for the notch and home bar, 16px inputs (Safari doesn't zoom), a web manifest and an offline service worker. Add it to the Home Screen and it opens full-screen.
+- **Themes:** Auto (follows the phone), Light or Dark. Use the theme button in the header.
+- **Up next:** the next unwatched MCU titles, with a **Release order / Story order** toggle (remembered on the device).
+- **Quick pick:** pick a random unwatched title that fits the time you have.
+- **Ratings, notes and rewatches:** open any title to give it 1–5 stars, add a note (500 characters) and count rewatches. Cards show your rating and rewatch count.
+- **More ways to browse:** sort by highest rated, shortest or longest runtime, or A–Z. Filter by rated, watched but unrated, 4★ and up, has notes, or rewatched. Search covers title, year, phase, universe and your notes.
+- **Stats tab:** watch streak and best streak, watch time logged and left, 7-day and monthly counts, average rating, progress rings per phase and saga, Doomsday-essentials progress, progress per universe, a ratings chart and your top rated titles.
+- **Backups as files:** Download file and Import file buttons next to the existing text-box backup. Backups include ratings, notes, rewatches and watched dates.
+- **Code.gs v2:** adds `rating`, `note` and `rewatches` columns (A–E are unchanged), validates every operation, and uses constant-time token comparison. It also adds `rotateToken()`, and writes notes as plain text so they are never evaluated as formulas.
 
 ## Set up the Google Sheet
 
@@ -8,7 +20,10 @@ The tracker loads movie and series details from `data.js`. Google Sheets stores 
 2. Choose **Extensions → Apps Script** and replace the editor contents with [`apps-script/Code.gs`](./apps-script/Code.gs).
 3. Run `setup()` and approve the requested permissions. It creates the **Progress** tab and a sync token in Apps Script Script Properties.
 4. Copy the token from the execution log. Run `showToken()` later if you need to display it again.
-The **Progress** tab is managed by the script; it stores watched status/timestamps and planned dates. Edit the `window.MARVEL_DATA` array in `data.js` and keep each title's `id` stable so it continues matching saved progress. Supply image URLs in `poster_url` or `tile_url` as needed; when `poster_url` is empty, the tracker looks up a Wikipedia thumbnail.
+
+**Upgrading from v1:** paste the new `Code.gs`, run `setup()` once (it only adds the three new columns), then **Deploy → Manage deployments → Edit → New version**. Until you do this, the app still works: watched status and plans sync as before, and ratings and notes stay on that device only.
+
+The **Progress** tab is managed by the script; it stores watched status/timestamps, planned dates, ratings, notes and rewatch counts. Edit the `window.MARVEL_DATA` array in `data.js` and keep each title's `id` stable so it continues matching saved progress. Supply image URLs in `poster_url` or `tile_url` as needed; when `poster_url` is empty, the tracker looks up a Wikipedia thumbnail. `poster-links.html` is unchanged and still helps you fill in missing artwork links.
 
 ## Deploy the web app
 
@@ -17,24 +32,26 @@ The **Progress** tab is managed by the script; it stores watched status/timestam
 3. Deploy, approve access if prompted, and copy the Web app URL ending in `/exec` (not `/dev`).
 4. If you edit the Apps Script later, update the deployment to a new version.
 
-The endpoint must be reachable without Google sign-in for GitHub Pages to call it. If your account or organization blocks **Anyone** access, this setup will not work there.
+The endpoint must be reachable without Google sign-in for a static host to call it. If your account or organization blocks **Anyone** access, this setup will not work there.
 
 ## Publish and connect
 
-1. Keep `index.html`, `data.js`, `icon.svg`, and `apple-touch-icon.png` in the repository root.
-2. In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
-3. Open the published site and enter the deployed `/exec` URL and token in **Home → Google Sheets sync**.
-4. Choose **Save and sync**. Settings are stored in that browser's local storage. Use **Sync now** to request a refresh immediately.
-5. Repeat on each device using the same Sheet, URL, and token.
+1. Keep `index.html`, `data.js`, `manifest.json`, `service-worker.js` and the icon files (`icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) together in the site root, served over HTTPS. A service worker needs HTTPS or localhost.
+2. Open the published site and enter the deployed `/exec` URL and token in **Home → Google Sheets sync**.
+3. Choose **Save and sync**. Settings are stored in that browser's local storage. Use **Sync now** to request a refresh immediately.
+4. Repeat on each device using the same Sheet, URL, and token.
 
-Changes are uploaded as progress operations; the catalogue is loaded from `data.js`. Only watched status, timestamps, and planned dates are synced to the **Progress** tab. Keep using **Progress backup** for an independent local backup.
+Changes are uploaded as progress operations; the catalogue is loaded from `data.js`. Watched status, timestamps, planned dates, ratings, notes and rewatch counts are synced to the **Progress** tab. Keep using **Progress backup** for an independent local backup.
+
+When you change `index.html` or `data.js`, increment `CACHE_NAME` in `service-worker.js` so installed copies pick up the update.
 
 ## Add the icon on iPhone
 
-Open the GitHub Pages site in Safari, tap **Share → Add to Home Screen**, then add it. Safari uses `apple-touch-icon.png` (180×180) for the home-screen icon.
+Open the site in Safari, tap **Share → Add to Home Screen**, then add it. Safari uses `apple-touch-icon.png` (180×180) for the home-screen icon.
 
 ## Security notes
 
-- The token is a bearer secret: anyone who obtains it can read and change the Sheet data. Do not share or commit it. The tracker stores it only in that browser's local storage, but someone with access to the browser profile can inspect it.
-- The web app is publicly reachable so the static site can connect. Reads send the token as a URL parameter for cross-origin JSONP; treat request URLs and logs as credential-bearing. Do not use this setup for sensitive data.
+- The token is a bearer secret: anyone who obtains it can read and change the Sheet data, **including your ratings and notes**. Do not share or commit it. The tracker stores it only in that browser's local storage, but someone with access to the browser profile can inspect it. `rotateToken()` in Code.gs issues a new one.
+- The web app is publicly reachable so the static site can connect. Reads send the token as a URL parameter for cross-origin JSONP; treat request URLs and logs as credential-bearing. Do not use this setup for sensitive data, and keep private details out of notes.
 - Sync is automatic while the tracker is open, but concurrent edits to the same title or plan date resolve to whichever operation is applied last. The local queue retries failed uploads. Export a backup before major changes.
+- The service worker caches only this site's own files. Sheet sync, Wikipedia and poster requests always go to the network.
