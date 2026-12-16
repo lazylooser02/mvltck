@@ -1,5 +1,5 @@
 /**
- * THE MARVEL TRACKER – Google Sheets backend (v2)
+ * THE MARVEL TRACKER – Google Sheets backend (v3)
  *
  * SETUP (once)
  * 1. Create a Google Sheet. Extensions > Apps Script. Paste this file as Code.gs.
@@ -11,14 +11,16 @@
  * UPGRADING FROM v1: paste this file over the old one, run setup() once (it adds the
  * rating / note / rewatches columns without touching existing rows), then
  * Deploy > Manage deployments > Edit > New version.
+ * UPGRADING FROM v2: paste this file over the old one, run setup() once to add the
+ * episodes column, then deploy a new version. Existing progress rows are retained.
  *
  * Movie and series data lives in data.js. The "Progress" sheet stores watch state,
  * planned dates, ratings, notes and rewatch counts (with a legacy title column retained
  * for existing sheets). Columns A–E are unchanged from v1, so old clients keep working.
  */
-const API_VERSION = 2;
+const API_VERSION = 3;
 const PROGRESS = 'Progress';
-const PROG_HEADERS = ['id', 'title', 'watched', 'watched_at', 'planned_date', 'rating', 'note', 'rewatches'];
+const PROG_HEADERS = ['id', 'title', 'watched', 'watched_at', 'planned_date', 'rating', 'note', 'rewatches', 'episodes'];
 const COLS = PROG_HEADERS.length;
 const MAX_OPS = 300;
 const MAX_NOTE = 500;
@@ -29,6 +31,7 @@ function setup() {
   const prog = sheet_(ss, PROGRESS, PROG_HEADERS);
   prog.getRange('D2:E').setNumberFormat('@');     // watched_at, planned_date stay text
   prog.getRange('G2:G').setNumberFormat('@');     // note stays text (never evaluated as a formula)
+  prog.getRange('I2:I').setNumberFormat('@');     // episode progress is JSON text
   const props = PropertiesService.getScriptProperties();
   if (!props.getProperty('SYNC_TOKEN')) {
     props.setProperty('SYNC_TOKEN', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 48));
@@ -118,8 +121,16 @@ function readProgress_(prog) {
     d: text_(r[4]),
     r: clampInt_(r[5], 0, 5),
     n: text_(r[6]).slice(0, MAX_NOTE),
-    rw: clampInt_(r[7], 0, 99)
-  })).filter(r => r.id && (r.w || r.d || r.r || r.n || r.rw));
+    rw: clampInt_(r[7], 0, 99),
+    e: readEpisodes_(r[8])
+  })).filter(r => r.id && (r.w || r.d || r.r || r.n || r.rw || r.e.length));
+}
+
+function readEpisodes_(value) {
+  try {
+    const episodes = JSON.parse(text_(value));
+    return Array.isArray(episodes) ? [...new Set(episodes.map(Number).filter(n => Number.isInteger(n) && n > 0 && n <= 500))].sort((a, b) => a - b) : [];
+  } catch (_) { return []; }
 }
 
 function clampInt_(v, lo, hi) {
@@ -146,18 +157,20 @@ function applyOps_(ops) {
     const id = Number(op.id);
     if (!Number.isInteger(id) || id < 1 || id > MAX_ID) return;
     let i = index[id];
-    if (i === undefined) { rows.push([id, '', false, '', '', '', '', '']); i = index[id] = rows.length - 1; }
+    if (i === undefined) { rows.push([id, '', false, '', '', '', '', '', '']); i = index[id] = rows.length - 1; }
     const r = rows[i];
     if (typeof op.w === 'boolean') { r[2] = op.w; r[3] = op.w ? new Date().toISOString() : ''; }
     if (typeof op.d === 'string' && (op.d === '' || /^\d{4}-\d{2}-\d{2}$/.test(op.d))) r[4] = op.d;
     if (op.r !== undefined) { const v = clampInt_(op.r, 0, 5); r[5] = v || ''; }
     if (typeof op.n === 'string') r[6] = safeNote_(op.n);
     if (op.rw !== undefined) { const v = clampInt_(op.rw, 0, 99); r[7] = v || ''; }
+    if (Array.isArray(op.e)) r[8] = JSON.stringify([...new Set(op.e.map(Number).filter(v => Number.isInteger(v) && v > 0 && v <= 500))].sort((a, b) => a - b));
     applied++;
   });
   if (rows.length) {
     prog.getRange(2, 4, rows.length, 2).setNumberFormat('@');
     prog.getRange(2, 7, rows.length, 1).setNumberFormat('@');
+    prog.getRange(2, 9, rows.length, 1).setNumberFormat('@');
     prog.getRange(2, 1, rows.length, COLS).setValues(rows);
   }
   return { ok: true, v: API_VERSION, applied: applied };
