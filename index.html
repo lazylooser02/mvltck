@@ -77,6 +77,7 @@ select,input[type=search],input[type=date],input[type=url],input[type=password]{
 .card-info{padding:13px 14px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:42px}
 .card-info h3{font:800 15px/1.25 Inter,system-ui,sans-serif;min-height:0;margin:0;letter-spacing:0;flex:1;padding-top:2px}
+.card-release-date{color:var(--mu);font-size:11px;font-weight:650;line-height:1}
 .card-tags{display:flex;gap:6px;flex-wrap:wrap}
 .card-tags .tag{font-size:10px;background:#222a39;color:#c5ccda}
 .card-tags .story-year{background:#30243c;color:#e3c2ff}
@@ -335,7 +336,7 @@ html[data-theme=light] .sync-warning{color:#8a5a00}
 <section id="home">
 <div class="home-hero"><p class="eyebrow">YOUR MARVEL JOURNEY</p><h1>Every story. Your timeline.</h1><p>Pick up where you left off, track what you’ve watched, and build a day-by-day plan that fits you.</p></div>
 <div class="home-grid"><div class="panel home-next" id="next"></div>
-<div class="panel home-progress"><div class="ring" id="hring"><div id="hrp">0%</div></div><div><h2>Journey progress</h2><p id="hs1">0 / 0 watched</p><p id="hs2">0 hours left</p><p id="hs3"></p><div class="cd" id="hcd"></div><button class="btn" data-v="tr">Open tracker</button></div></div></div>
+<div class="panel home-progress"><div class="ring" id="hring"><div id="hrp">0%</div></div><div><h2>Journey progress</h2><p id="hs1">0 / 0 watched</p><p id="hs2">0 hours left</p><p id="hs3"></p><button class="btn" data-v="tr">Open tracker</button></div></div></div>
 <div class="home-bottom"><div class="panel"><div class="head-row"><h2>Up next</h2><div class="seg" id="ord-toggle" role="group" aria-label="Viewing order"><button type="button" data-ord="release">Release order</button><button type="button" data-ord="story">Story order</button></div></div><div class="up-list" id="upnext"></div></div>
 <div class="panel"><h2 style="font-size:28px">Quick pick</h2><p class="muted-p">Not sure what to watch? Tell us how much time you have.</p><div class="qp-row"><select id="qp-time" aria-label="Time available"><option value="0">Any length</option><option value="100">Up to 100 min</option><option value="130">Up to 130 min</option><option value="160">Up to 160 min</option></select><select id="qp-scope" aria-label="Universe"><option value="mcu">MCU only</option><option value="all">Any universe</option></select><button class="btn p" id="qp-go" type="button">Pick for me</button></div><div class="qp-out" id="qp-out"></div></div></div>
 <div class="home-bottom"><div class="panel"><div class="home-bottom-head"><h2>Recently watched</h2><button class="btn" data-v="tr">View all</button></div><div id="recent"></div></div>
@@ -344,13 +345,14 @@ html[data-theme=light] .sync-warning{color:#8a5a00}
 </section>
 <section id="tr" hidden>
 <div class="hero" id="track-hero"><h1>Track your Marvel journey</h1><p>Keep track of the Marvel movies and series you’ve watched across the Marvel universe.</p></div>
-<div class="panel progress-panel" id="progress-panel" data-watermark="MCU"><div class="pg"><div class="ring" id="ring"><div id="rp">0%</div></div>
-<div><h2 id="progress-title" style="font-size:30px">MCU progress</h2><div class="ps"><div><b id="s1">0 / 0</b><br><span>Watched</span></div><div id="s2w" hidden><b id="s2">0</b><br><span>Essentials left</span></div><div><b id="s3">0h</b><br><span>Hours left</span></div></div><div class="cd" id="cd"></div></div></div>
+<div class="panel progress-panel" id="progress-panel" data-watermark="MCU"><div class="pg"><div class="ring" id="ring" role="img" aria-label="Main storyline progress"><div id="rp">0%</div></div>
+<div><h2 id="progress-title" style="font-size:30px">MCU main storyline progress</h2><div class="ps"><div id="main-count-box" hidden><b id="main-watched-count">0 / 0</b><br><span>Main story</span></div><div><b id="s1">0 / 0</b><br><span id="s1-label">Watched</span></div><div id="s2w" hidden><b id="s2">0</b><br><span>Essentials left</span></div><div><b id="s3">0h</b><br><span>Hours left</span></div></div></div></div>
 <details style="margin-top:14px"><summary style="cursor:pointer;color:var(--mu)">Progress backup</summary><p style="color:var(--mu);font-size:13px">Export to keep a backup. Importing replaces your current progress and syncs it to the Sheet.</p><textarea id="bk" aria-label="Backup data"></textarea><button class="btn" id="ex" type="button">Export backup</button> <button class="btn" id="im" type="button">Import backup</button> <button class="btn" id="dl" type="button">Download file</button> <button class="btn" id="imf" type="button">Import file</button><input type="file" id="imfile" accept="application/json,.json" hidden><p class="detail-status" id="backup-status" role="status" aria-live="polite"></p></details></div>
 <div class="track-overview" id="track-overview" hidden><section class="panel track-plan-panel"><h2>Today’s watch plan</h2><p class="track-plan-date" id="track-today-date"></p><div id="track-today-list" class="track-today-list"></div><div class="track-plan-actions"><button class="btn p" type="button" id="carry-today" disabled>Move unwatched titles forward</button><span id="carry-status" role="status" class="muted"></span></div></section>
 <section class="panel track-plan-panel"><h2>Plan estimate</h2><div class="today-progress-summary"><div class="today-ring" id="today-progress-ring" role="img" aria-label="Today's title completion"><div><strong id="today-progress-count">0 / 0</strong><span>completed</span></div></div><div id="today-progress-copy" class="today-progress-copy">0 of 0 titles completed today.</div></div><div class="track-dates"><div class="track-date-item"><span>Current end date</span><strong id="track-current-end-date">—</strong></div><div class="track-date-item"><span>Planned end date</span><strong id="track-planned-end-date">—</strong></div></div><div id="track-plan-details" class="today-progress-copy" style="margin-top:12px">Build a schedule in Daily plan to see your estimate.</div></section></div>
 <div class="fl"><h3>UNIVERSE</h3><div class="chips" id="fu"></div></div>
 <div class="fl"><h3>TYPE</h3><div class="chips" id="ft"></div></div>
+<div class="fl"><h3>STORYLINE</h3><div class="chips" id="fls"></div></div>
 <div class="fl"><h3>WATCH STATUS</h3><div class="chips" id="fs"></div></div>
 <div class="fl"><div class="chips"><button class="chip dd" id="dd" aria-pressed="false">Doomsday: off</button></div></div>
 <div class="fl" id="fcw" hidden><h3>IMPORTANCE FOR AVENGERS: DOOMSDAY</h3><div class="chips" id="fc"></div></div>
@@ -405,12 +407,15 @@ html[data-theme=light] .sync-warning{color:#8a5a00}
 <footer>An unofficial fan project, not affiliated with or endorsed by Marvel or Disney. Series runtimes are approximate. Doomsday categories come from your Sheet. Plot summaries use Wikipedia plot sections when available; posters come from your Sheet, with Wikipedia thumbnails as a fallback.</footer>
 <script src="./data.js"></script>
 <script>
-const U=['MCU','Spider-Man','X-Men','Sony Marvel','Marvel TV','MCU Animated','MCU Specials','Other Marvel'];
-const UMARK=['MCU','SP','X','SM','TV','AN','S','M'];
-const STORY_PHASE_YEARS={1:'1943–2012',2:'2012–2015',3:'2016–2024',4:'2016–2025',5:'2024–2027',6:'1960s (alternate Earth) · 2026+'};
+const U=['MCU','Spider-Man','X-Men','Sony Marvel','Marvel TV','MCU Animated','Other Marvel'];
+const UMARK=['MCU','SP','X','SM','TV','AN','M'];
+const STORY_PHASE_YEARS={1:'1943–2012',2:'2012–2015',3:'2016–2024',4:'2016–2025',5:'2024–2027',6:'1960s (alternate Earth) · 2026+',7:'Future releases'};
+const PHASE_LABELS={1:'Phase 1 · Infinity Saga',2:'Phase 2 · Infinity Saga',3:'Phase 3 · Infinity Saga',4:'Phase 4 · WandaVision through Wakanda Forever',5:'Phase 5 · Quantumania through Thunderbolts*',6:'Phase 6 · Fantastic Four onwards',7:'Phase 7'};
+const phaseLabel=p=>PHASE_LABELS[p]||'Standalone';
+const storylineFor=x=>x.u===0?(x.sl||'MAIN'):'MAIN';
 let D=[];const BY=new Map(),T=id=>BY.get(id);
 const $=s=>document.querySelector(s),CN={E:'Essential',R:'Recommended',O:'Optional'},hm=m=>!m?'TBA':m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m';
-const F={u:new Set([0]),t:'',s:'',c:'',r:'',d:false,open:{1:true,2:true,3:true,4:true,5:true,6:true}};
+const F={u:new Set([0]),t:'',s:'',l:'',c:'',r:'',d:false,open:{1:true,2:true,3:true,4:true,5:true,6:true,7:true}};
 const MARATHON_MODE_KEY='mtracker-schedule-mode';
 const EST_KEY='mtracker-schedule-est',EST_INPUTS='[data-marathon-universe],#marathon-include-series,#marathon-weekday-pace,#marathon-weekend-pace,#marathon-hours,#marathon-start';
 try{localStorage.removeItem('mtracker-skipped-days');localStorage.removeItem('mtracker-skipped-moves')}catch{}
@@ -453,8 +458,8 @@ const save=()=>{if(persistenceBlocked)return;try{localStorage.setItem('mtracker-
 function setCatalog(rows){
  D=rows.map(r=>{let u=U.indexOf(r.universe);if(u<0){U.push(r.universe||'Other');UMARK.push((r.universe||'?').split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,3));u=U.length-1}
   const c=String(r.doomsday||'').toUpperCase();
-  return{id:Number(r.id),t:String(r.title),y:Number(r.release_year)||0,k:r.type==='S'?'S':'M',u,p:Number(r.phase)||0,c:c==='E'||c==='R'?c:'O',m:Number(r.minutes)||0,eps:Number(r.episodes)||0,sy:r.story_year||'',so:r.story_order===''||r.story_order==null?Infinity:Number(r.story_order),rd:r.release_date||'',note:r.doomsday_note||'',poster:parseUrl(r.poster_url)?.protocol==='https:'?r.poster_url:'',tile:parseUrl(r.tile_url)?.protocol==='https:'?r.tile_url:''}});
-  BY.clear();D.forEach(x=>BY.set(x.id,x));[1,2,3,4,5,6].forEach(p=>{if(phaseMoviesComplete(p))F.open[p]=false})
+  return{id:Number(r.id),t:String(r.title),y:Number(r.release_year)||0,k:r.type==='S'?'S':'M',u,p:Number(r.phase)||0,c:c==='E'||c==='R'?c:'O',m:Number(r.minutes)||0,eps:Number(r.episodes)||0,sy:r.story_year||'',so:r.story_order===''||r.story_order==null?Infinity:Number(r.story_order),ro:r.release_order===''||r.release_order==null?Infinity:Number(r.release_order),sl:String(r.storyline||'').toUpperCase(),rd:r.release_date||'',note:r.doomsday_note||'',poster:parseUrl(r.poster_url)?.protocol==='https:'?r.poster_url:'',tile:parseUrl(r.tile_url)?.protocol==='https:'?r.tile_url:''}});
+  BY.clear();D.forEach(x=>BY.set(x.id,x));[1,2,3,4,5,6,7].forEach(p=>{if(phaseMoviesComplete(p))F.open[p]=false})
 }
 async function loadCatalog(){
  let rows=window.MARVEL_DATA,why='';
@@ -557,15 +562,17 @@ function episodeSet(x){return new Set(S.w[x.id]?Array.from({length:x.eps},(_,i)=
 function episodeProgress(x){const watched=episodeSet(x).size,remaining=x.eps?Math.max(0,x.m-Math.round(x.m*watched/x.eps)):0;return{watched,remaining,percent:x.eps?Math.round(watched/x.eps*100):0,each:x.eps&&x.m?Math.round(x.m/x.eps):0}}
 function seriesCardProgress(x){if(x.k!=='S'||!x.eps)return'';const p=episodeProgress(x),left=p.watched===x.eps?'0m left':x.m?hm(p.remaining)+' left':'Runtime TBA';return`<div class="episode-progress" aria-label="${p.watched} of ${x.eps} episodes watched"><div class="episode-progress-track"><span style="width:${p.percent}%"></span></div><div class="episode-progress-copy"><span>${p.watched}/${x.eps} episodes</span><span>${left}</span></div></div>`}
 function episodePanelHtml(x){const p=episodeProgress(x),watched=episodeSet(x),remaining=p.watched===x.eps?'0m remaining':x.m?hm(p.remaining)+' remaining':'Runtime TBA';return`<section class="detail-panel" id="episode-progress-panel"><h3>Episodes</h3><p class="episode-total">${p.watched} of ${x.eps} watched · ${remaining} · approx. ${p.each?hm(p.each):'TBA'} each</p><div class="episodes-list">${Array.from({length:x.eps},(_,i)=>i+1).map(n=>`<label class="episode-row${watched.has(n)?' done':''}"><input type="checkbox" data-episode="${x.id}:${n}"${watched.has(n)?' checked':''}${isUp(x)?' disabled':''}><span>Episode ${n}</span><small>Approx. ${p.each?hm(p.each):'TBA'}</small></label>`).join('')}</div></section>`}
-const card=x=>`<article class="c${S.w[x.id]?' on':''}"><div class="poster-area"><button type="button" class="poster-open" data-o="${x.id}" aria-label="View details for ${x.t}">${poster(x,false,true)}</button>${isUp(x)?`<span class="st up">COMING ${x.rd}</span>`:`<button type="button" class="st${S.w[x.id]?' watched':''}" data-watched="${x.id}" aria-label="Mark ${x.t} as ${S.w[x.id]?'not watched':'watched'}" aria-pressed="${!!S.w[x.id]}">${S.w[x.id]?'WATCHED':'NOT WATCHED'}</button>`}${seriesCardProgress(x)}</div><div class="card-info"><div class="card-heading"><h3>${x.t}</h3></div><div class="card-tags"><span class="tag" title="Release year">${x.y}</span><span class="tag" title="Runtime">${hm(x.m)}</span>${S.r[x.id]?`<span class="tag star" title="Your rating">★ ${S.r[x.id]}</span>`:''}${S.rw[x.id]?`<span class="tag" title="Rewatches">↻ ${S.rw[x.id]}</span>`:''}${x.sy?`<span class="tag story-year" title="Approximate in-universe year: ${x.sy}">Story ${x.sy}</span>`:''}</div></div></article>`;
+const card=x=>`<article class="c${S.w[x.id]?' on':''}"><div class="poster-area"><button type="button" class="poster-open" data-o="${x.id}" aria-label="View details for ${x.t}">${poster(x,false,true)}</button>${isUp(x)?`<span class="st up">COMING ${releaseLabel(x)}</span>`:`<button type="button" class="st${S.w[x.id]?' watched':''}" data-watched="${x.id}" aria-label="Mark ${x.t} as ${S.w[x.id]?'not watched':'watched'}" aria-pressed="${!!S.w[x.id]}">${S.w[x.id]?'WATCHED':'NOT WATCHED'}</button>`}${seriesCardProgress(x)}</div><div class="card-info"><div class="card-heading"><h3>${x.t}</h3></div>${releaseLabel(x)?`<div class="card-release-date">${releaseLabel(x)}</div>`:''}<div class="card-tags"><span class="tag" title="Release year">${x.y}</span><span class="tag" title="Runtime">${hm(x.m)}</span>${S.r[x.id]?`<span class="tag star" title="Your rating">★ ${S.r[x.id]}</span>`:''}${S.rw[x.id]?`<span class="tag" title="Rewatches">↻ ${S.rw[x.id]}</span>`:''}${x.sy?`<span class="tag story-year" title="Approximate in-universe year: ${x.sy}">Story ${x.sy}</span>`:''}${x.u===0&&x.sl?`<span class="tag">${x.sl==='MAIN'?'Main storyline':'Optional storyline'}</span>`:''}</div></div></article>`;
 function storyYear(x){const m=x.sy.match(/\d{4}/);return m?Number(m[0]):/\b1960s\b/.test(x.sy)?1960:Infinity}
+function releaseLabel(x){const m=String(x.rd||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00Z`)):''}
 function orderTitles(titles,universe,mode){
- return[...titles].sort((a,b)=>{
+  return[...titles].sort((a,b)=>{
   if(mode==='rating')return(S.r[b.id]||0)-(S.r[a.id]||0)||a.t.localeCompare(b.t);
   if(mode==='runtime')return(a.m||99999)-(b.m||99999)||a.t.localeCompare(b.t);
   if(mode==='runlong')return(b.m||0)-(a.m||0)||a.t.localeCompare(b.t);
   if(mode==='title')return a.t.localeCompare(b.t);
   if(mode==='story'){if(universe===0){const ya=storyYear(a),yb=storyYear(b);if(ya!==yb)return ya-yb}if(a.so!==b.so)return a.so-b.so}
+  if(mode==='release'&&a.u===0&&b.u===0){const ar=Number.isFinite(a.ro)?a.ro:Infinity,br=Number.isFinite(b.ro)?b.ro:Infinity;if(ar!==br)return ar-br}
   return a.y-b.y||(a.rd||'').localeCompare(b.rd||'')||a.id-b.id})
 }
 function phaseMoviesComplete(phase){const movies=D.filter(x=>x.u===0&&x.p===phase&&x.k==='M'&&!isUp(x));return movies.length>0&&movies.every(x=>S.w[x.id])}
@@ -573,33 +580,32 @@ function list(){const q=$('#q').value.toLowerCase(),so=$('#so').value;
  $('#sort-hint').textContent=({story:'Story order: approximate in-universe years; TVA and alternate-Earth stories are marked.',rating:'Your highest-rated titles first.',runtime:'Shortest runtimes first.',runlong:'Longest runtimes first.',title:'Alphabetical.'})[so]||'Chronological release years within each universe.';
  if(!D.length){$('#cnt').textContent='Showing 0 entries';$('#lib').innerHTML='<div class="grid"><div class="empty">No titles loaded. Check that data.js is beside the tracker page.</div></div>';return}
  const stOk=x=>!F.s||(F.s==='w'?!!S.w[x.id]:F.s==='up'?isUp(x):!S.w[x.id]&&!isUp(x));
- let L=D.filter(x=>F.u.has(x.u)&&(!F.t||x.k==F.t)&&stOk(x)&&(!F.d||!F.c||x.c==F.c)&&rOk(x)&&matchQ(x,q));
+ let L=D.filter(x=>F.u.has(x.u)&&(!F.t||x.k==F.t)&&(!F.l||storylineFor(x)===F.l)&&stOk(x)&&(!F.d||!F.c||x.c==F.c)&&rOk(x)&&matchQ(x,q));
  $('#cnt').textContent='Showing '+L.length+' entries';
  if(!L.length){$('#lib').innerHTML='<div class="grid"><div class="empty">No titles match. Clear a filter or pick another universe.</div></div>';return}
  let h='';
  [...F.u].sort((a,b)=>a-b).forEach(u=>{const A=orderTitles(L.filter(x=>x.u==u),u,so);if(!A.length)return;
   h+=`<div class="sec"><h2>${u?U[u]:'The Marvel Cinematic Universe'}</h2><p>${u?A.length+' titles':so==='story'?'Curated viewing sequence through the MCU timeline.':'One universe. Countless stories. Your journey through every phase.'}</p></div>`;
   if(u===0&&so==='story'){
-   [1,2,3,4,5,6].forEach(p=>{const B=A.filter(x=>x.p===p),o=F.open[p];if(!B.length)return;
-    h+=`<button class="ph story-phase" data-ph="${p}" aria-expanded="${!!o}"><span>Phase ${p}</span><small>Approx. ${STORY_PHASE_YEARS[p]} · ${B.length} titles ${o?'▲':'▼'}</small></button>${o?`<div class="grid">${B.map(card).join('')}</div>`:''}`});
+   [1,2,3,4,5,6,7].forEach(p=>{const B=A.filter(x=>x.p===p),o=F.open[p];if(!B.length)return;
+    h+=`<button class="ph story-phase" data-ph="${p}" aria-expanded="${!!o}"><span>${phaseLabel(p)}</span><small>Approx. ${STORY_PHASE_YEARS[p]} · ${B.length} titles ${o?'▲':'▼'}</small></button>${o?`<div class="grid">${B.map(card).join('')}</div>`:''}`});
    return
   }
   if(u||FLAT.has(so)){h+=`<div class="grid">${A.map(card).join('')}</div>`;return}
-  [['The Infinity Saga','Phases 1–3',[1,2,3]],['The Multiverse Saga','Phases 4–6',[4,5,6]]].forEach(s=>{
+  [['The Infinity Saga','Phases 1–3',[1,2,3]],['The Multiverse Saga','Phases 4–6',[4,5,6]],['Future releases','Phase 7',[7]]].forEach(s=>{
    h+=`<div class="saga"><h2>${s[0]}</h2><span>${s[1]}</span></div>`;
    s[2].forEach(p=>{const B=A.filter(x=>x.p==p);if(!B.length)return;const w=B.filter(x=>S.w[x.id]).length,o=F.open[p];
-    h+=`<button class="ph" data-ph="${p}" aria-expanded="${!!o}"><span>Phase ${p}</span><small>${w}/${B.filter(x=>!isUp(x)).length} watched ${o?'▲':'▼'}</small></button>${o?`<div class="grid">${B.map(card).join('')}</div>`:''}`})})});
+    h+=`<button class="ph" data-ph="${p}" aria-expanded="${!!o}"><span>${phaseLabel(p)}</span><small>${w}/${B.filter(x=>!isUp(x)).length} watched ${o?'▲':'▼'}</small></button>${o?`<div class="grid">${B.map(card).join('')}</div>`:''}`})})});
  $('#lib').innerHTML=h}
-function stats(){const rel=D.filter(x=>!isUp(x)),scope=rel.filter(x=>F.u.has(x.u)&&(!F.t||x.k==F.t)),total=scope.length,watched=scope.filter(x=>S.w[x.id]).length,pc=total?Math.round(watched/total*100):0;
- const universeName=F.u.size===U.length?'All Marvel':[...F.u].map(i=>U[i]).join(', '),typeName=F.t==='M'?' movies':F.t==='S'?' series':'',watermark=F.u.size===1?UMARK[[...F.u][0]]:'MARVEL';
+function stats(){const rel=D.filter(x=>!isUp(x)),progressScope=rel.filter(x=>F.u.has(x.u)&&(!F.t||x.k==F.t)),scope=progressScope.filter(x=>!F.l||storylineFor(x)===F.l),mainScope=progressScope.filter(x=>storylineFor(x)==='MAIN'),total=progressScope.length,watched=progressScope.filter(x=>S.w[x.id]).length,mainWatched=mainScope.filter(x=>S.w[x.id]).length,pc=mainScope.length?Math.round(mainWatched/mainScope.length*100):0;
+ const universeName=F.u.size===U.length?'All Marvel':[...F.u].map(i=>U[i]).join(', '),typeName=F.t==='M'?' movies':F.t==='S'?' series':'',hasMcuOptional=progressScope.some(x=>x.u===0&&x.sl==='OPTIONAL'),watermark=F.u.size===1?UMARK[[...F.u][0]]:'MARVEL';
  $('#progress-panel').dataset.watermark=watermark;
- $('#progress-title').textContent=universeName+typeName+' progress';$('#ring').style.setProperty('--v',pc);$('#rp').textContent=pc+'%';$('#s1').textContent=watched+' / '+total;
+ $('#progress-title').textContent=universeName+typeName+(hasMcuOptional?' main storyline':'')+' progress';$('#ring').style.setProperty('--v',pc);$('#ring').setAttribute('aria-label',`Main storyline progress: ${pc}%`);$('#rp').textContent=pc+'%';$('#s1').textContent=watched+' / '+total;$('#s1-label').textContent=hasMcuOptional?'Watched (incl. opt.)':'Watched';$('#main-count-box').hidden=!hasMcuOptional;$('#main-watched-count').textContent=`${mainWatched} / ${mainScope.length}`;
  const hw=rel.filter(x=>S.w[x.id]).length,hp=rel.length?Math.round(hw/rel.length*100):0;
  $('#hring').style.setProperty('--v',hp);$('#hrp').textContent=hp+'%';$('#hs1').textContent=hw+' / '+rel.length+' watched';
  $('#s2w').hidden=!F.d;$('#s2').textContent=scope.filter(x=>x.c=='E'&&!S.w[x.id]).length;$('#s3').textContent=Math.round(scope.filter(x=>!S.w[x.id]).reduce((a,x)=>a+x.m,0)/60)+'h';renderTrackToday();renderTrackEstimate()}
-function cd(){const t=new Date('2026-12-18T00:00:00')-new Date(),d=Math.floor(t/864e5),h=Math.floor(t/36e5)%24,m=Math.floor(t/6e4)%60,s=t<=0?'<b>Avengers: Doomsday is out</b>':'Avengers: Doomsday in <b>'+d+'</b>days <b>'+h+'</b>hrs <b>'+m+'</b>min',hs=t<=0?'<b>Avengers: Doomsday is out</b>':'Doomsday in <b>'+d+'d</b> <b>'+h+'h</b> <b>'+m+'m</b>';$('#cd').innerHTML=s;$('#hcd').innerHTML=hs}
 function home(){const x=nextUp(1)[0];
- $('#next').innerHTML=!D.length?'<div><p class="eyebrow">TITLE DATA UNAVAILABLE</p><h2>Could not load data.js</h2><p class="next-copy">Make sure data.js is published beside the tracker page.</p></div>':x?`<div>${poster(x,true)}</div><div><p class="eyebrow">WATCH NEXT</p><h2>${x.t}</h2><p class="next-meta">${x.k=='M'?'Movie':'Series'} · ${x.y}${x.p?' · Phase '+x.p:''} · ${hm(x.m)}</p><p class="next-copy">Continue your MCU journey with the next unwatched entry.</p><div class="next-actions"><button class="btn p" data-o="${x.id}">View details</button><button class="btn" data-mark="${x.id}">Mark watched</button></div></div>`:'<div><p class="eyebrow">WATCH NEXT</p><h2>You’ve watched every released MCU title</h2><p class="next-copy">Browse another universe or check upcoming releases.</p><button class="btn p" data-v="tr">Browse all titles</button></div>';
+ $('#next').innerHTML=!D.length?'<div><p class="eyebrow">TITLE DATA UNAVAILABLE</p><h2>Could not load data.js</h2><p class="next-copy">Make sure data.js is published beside the tracker page.</p></div>':x?`<div>${poster(x,true)}</div><div><p class="eyebrow">WATCH NEXT</p><h2>${x.t}</h2><p class="next-meta">${x.k=='M'?'Movie':'Series'} · ${x.y}${x.p?' · '+phaseLabel(x.p):''} · ${hm(x.m)}</p><p class="next-copy">Continue your MCU journey with the next unwatched entry.</p><div class="next-actions"><button class="btn p" data-o="${x.id}">View details</button><button class="btn" data-mark="${x.id}">Mark watched</button></div></div>`:'<div><p class="eyebrow">WATCH NEXT</p><h2>You’ve watched every released MCU title</h2><p class="next-copy">Browse another universe or check upcoming releases.</p><button class="btn p" data-v="tr">Browse all titles</button></div>';
  const recent=S.recent.filter(id=>S.w[id]&&T(id)).slice(0,5);
  $('#recent').innerHTML=recent.length?`<div class="grid">${recent.map(id=>card(T(id))).join('')}</div>`:'<p style="color:var(--mu)">Your watched titles will appear here.</p>';
  $('#hs2').textContent=Math.round(D.filter(x=>!S.w[x.id]&&!isUp(x)).reduce((a,x)=>a+x.m,0)/60)+' hours left';$('#hs3').textContent=streakText()}
@@ -676,6 +682,7 @@ function setEpisodeWatched(id,episode,watched){const x=T(id);if(!x||!x.eps||epis
 function build(){
  chips($('#fu'),[[-1,'All universes'],...U.map((u,i)=>[i,u])],k=>k==='-1'?F.u.size===U.length:F.u.has(+k)&&F.u.size<U.length,k=>{F.u=k==='-1'?new Set(U.map((_,i)=>i)):new Set([+k])});
  chips($('#ft'),[['','All'],['M','Movies'],['S','Series']],k=>F.t==k,k=>F.t=k);
+ chips($('#fls'),[['','All storylines'],['MAIN','Main storyline'],['OPTIONAL','MCU optional']],k=>F.l==k,k=>F.l=k);
  chips($('#fs'),[['','All'],['w','Watched'],['u','Not watched'],['up','Upcoming']],k=>F.s==k,k=>F.s=k);
  chips($('#fc'),[['','All'],['E','Essential'],['R','Recommended'],['O','Optional']],k=>F.c==k,k=>F.c=k);
  chips($('#fr'),[['','All'],['rated','Rated'],['unrated','Watched, unrated'],['4','4★ & up'],['note','Has notes'],['rw','Rewatched']],k=>F.r==k,k=>F.r=k);
@@ -684,7 +691,7 @@ function open(id){const x=T(id);if(!x)return;const d=dayOf(id),planDate=$('#dt')
  const coverSrc=()=>x.tile||posterSrc(x);
  $('#mb').dataset.id=id;
  cover.style.setProperty('--h',hue(x.t));cover.innerHTML=coverSrc()?`<img src="${coverSrc()}" alt="" referrerpolicy="no-referrer">`:'';
- $('#mb').innerHTML=`<div class="detail-head"><div class="detail-poster" id="detail-poster">${poster(x,true)}</div><div class="detail-name"><p class="eyebrow">${U[x.u]} · ${x.k=='M'?'MOVIE':'SERIES'}</p><h2 id="detail-title">${x.t}</h2><div class="detail-tags"><span class="tag">${x.y}</span><span class="tag">${x.p?'Phase '+x.p:'Standalone'}</span><span class="tag">${hm(x.m)}</span>${up?`<span class="tag">Upcoming ${x.rd}</span>`:''}</div><div class="detail-actions"><button class="btn p" type="button" data-detail-watch="${id}"${up?' disabled':''}>${up?'Not released yet':S.w[id]?'Mark not watched':'Mark watched'}</button><button class="btn" type="button" data-a="${id}"${up||S.w[id]||d===planDate||!planDate?' disabled':''}>${up?'Plan after release':S.w[id]?'Already watched':!planDate?'Choose a date':d===planDate?'Already planned':d?'Move to '+planDate:'Plan on '+planDate}</button></div></div></div><div class="detail-columns"><section class="detail-panel"><h3>Plot summary</h3><p id="detail-synopsis">Loading plot summary…</p><p id="detail-synopsis-note" class="detail-status" hidden></p></section><div><section class="detail-panel"><h3>Viewing details</h3><dl class="dl"><dt>Release</dt><dd>${x.rd||x.y}</dd><dt>Universe</dt><dd>${U[x.u]}</dd><dt>Type</dt><dd>${x.k=='M'?'Movie':'Series'}</dd><dt>Runtime</dt><dd>${hm(x.m)}</dd><dt>Phase</dt><dd>${x.p||'—'}</dd><dt>Planned</dt><dd>${d||'Not planned'}</dd>${F.d?`<dt>For Doomsday</dt><dd>${CN[x.c]}<br><small style="color:var(--mu);font-weight:400">${x.note||(x.c=='E'?'Essential in this tracker’s Doomsday guide.':x.c=='R'?'Recommended in this tracker’s Doomsday guide.':'Not required for this tracker’s Doomsday path.')}</small></dd>`:''}</dl><p id="detail-status" class="detail-status">${up?'Not released yet.':S.w[id]?'Completed — counted in your watched progress.':'Not watched yet.'}</p><a id="detail-source" class="watch-link" target="_blank" rel="noopener" hidden>Read more ↗</a></section>${x.k==='S'&&x.eps?episodePanelHtml(x):''}${reviewHtml(id)}<section class="detail-panel"><h3>About this title</h3><p id="detail-about">${x.t} is listed in the ${U[x.u]} collection. Runtime is an estimate for this tracker.</p></section></div></div>`;
+ $('#mb').innerHTML=`<div class="detail-head"><div class="detail-poster" id="detail-poster">${poster(x,true)}</div><div class="detail-name"><p class="eyebrow">${U[x.u]} · ${x.k=='M'?'MOVIE':'SERIES'}</p><h2 id="detail-title">${x.t}</h2><div class="detail-tags"><span class="tag">${x.y}</span><span class="tag">${phaseLabel(x.p)}</span>${x.u===0&&x.sl?`<span class="tag">${x.sl==='MAIN'?'Main storyline':'Optional storyline'}</span>`:''}<span class="tag">${hm(x.m)}</span>${up?`<span class="tag">Upcoming ${releaseLabel(x)}</span>`:''}</div><div class="detail-actions"><button class="btn p" type="button" data-detail-watch="${id}"${up?' disabled':''}>${up?'Not released yet':S.w[id]?'Mark not watched':'Mark watched'}</button><button class="btn" type="button" data-a="${id}"${up||S.w[id]||d===planDate||!planDate?' disabled':''}>${up?'Plan after release':S.w[id]?'Already watched':!planDate?'Choose a date':d===planDate?'Already planned':d?'Move to '+planDate:'Plan on '+planDate}</button></div></div></div><div class="detail-columns"><section class="detail-panel"><h3>Plot summary</h3><p id="detail-synopsis">Loading plot summary…</p><p id="detail-synopsis-note" class="detail-status" hidden></p></section><div><section class="detail-panel"><h3>Viewing details</h3><dl class="dl"><dt>Release date</dt><dd>${releaseLabel(x)||x.y}</dd><dt>Universe</dt><dd>${U[x.u]}</dd><dt>Type</dt><dd>${x.k=='M'?'Movie':'Series'}</dd><dt>Runtime</dt><dd>${hm(x.m)}</dd><dt>Phase</dt><dd>${x.p?phaseLabel(x.p):'—'}</dd><dt>Planned</dt><dd>${d||'Not planned'}</dd>${F.d?`<dt>For Doomsday</dt><dd>${CN[x.c]}<br><small style="color:var(--mu);font-weight:400">${x.note||(x.c=='E'?'Essential in this tracker’s Doomsday guide.':x.c=='R'?'Recommended in this tracker’s Doomsday guide.':'Not required for this tracker’s Doomsday path.')}</small></dd>`:''}</dl><p id="detail-status" class="detail-status">${up?'Not released yet.':S.w[id]?'Completed — counted in your watched progress.':'Not watched yet.'}</p><a id="detail-source" class="watch-link" target="_blank" rel="noopener" hidden>Read more ↗</a></section>${x.k==='S'&&x.eps?episodePanelHtml(x):''}${reviewHtml(id)}<section class="detail-panel"><h3>About this title</h3><p id="detail-about">${x.t} is listed in the ${U[x.u]} collection. Runtime is an estimate for this tracker.</p></section></div></div>`;
  const dg=$('#dg');dg.open||dg.showModal();dg.scrollTop=0;
  const stale=()=>generation!==stateGeneration||!dg.open||$('#mb').dataset.id!=id;
  wikiSummary(x).then(async data=>{if(stale())return;if(!data){$('#detail-synopsis').textContent='A plot summary is not available from the public reference source.';return}
@@ -724,7 +731,7 @@ document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTM
 },true);
 document.addEventListener('change',e=>{const c=e.target;if(c.dataset.episode){const[id,episode]=c.dataset.episode.split(':').map(Number);setEpisodeWatched(id,episode,c.checked)}else if(c.dataset.w){setWatched(+c.dataset.w,c.checked);build()}else if(c.matches('[name="marathon-mode"]')){updateMarathonMode();renderMarathon();plan()}else if(c.matches('[data-marathon-universe],#marathon-include-series,#marathon-weekday-pace,#marathon-weekend-pace,#marathon-hours,#marathon-start')){renderMarathon();plan()}});
 $('#dx').onclick=()=>$('#dg').close();$('#dg').onclick=e=>{if(e.target==$('#dg'))$('#dg').close()};
-$('#q').oninput=list;$('#so').onchange=()=>{if($('#so').value==='story')for(let p=1;p<=6;p++)F.open[p]=true;list();PREF.order=$('#so').value;savePrefs();renderExtras()};$('#pq').oninput=plan;$('#dt').onchange=plan;$('#pc').onchange=plan;$('#plan-universe').onchange=plan;$('#marathon-build').onclick=buildMarathonSchedule;$('#carry-today').onclick=carryTodayForward;
+$('#q').oninput=list;$('#so').onchange=()=>{if($('#so').value==='story')for(let p=1;p<=7;p++)F.open[p]=true;list();PREF.order=$('#so').value;savePrefs();renderExtras()};$('#pq').oninput=plan;$('#dt').onchange=plan;$('#pc').onchange=plan;$('#plan-universe').onchange=plan;$('#marathon-build').onclick=buildMarathonSchedule;$('#carry-today').onclick=carryTodayForward;
 
 $('#clear-schedule').onclick=()=>{const ids=[...new Set(Object.keys(S.plan).reduce((all,date)=>all.concat(S.plan[date]),[]).filter(T))];if(ids.length&&!confirm(`Clear all ${ids.length} scheduled titles?`))return;S.plan={};try{localStorage.removeItem(MARATHON_MODE_KEY);localStorage.removeItem(EST_KEY)}catch{}ids.forEach(id=>enqueue({id,d:''}));build();$('#schedule-status').textContent=`Cleared ${ids.length} scheduled titles. Estimate unlocked.`};
 $('#ex').onclick=()=>{$('#bk').value=JSON.stringify(S);$('#backup-status').textContent='Backup exported to the text box.'};
@@ -806,7 +813,7 @@ function rOk(x){
 }
 function matchQ(x,q){
  if(!q)return true;
- const hay=[x.t,x.y,U[x.u],x.k==='S'?'series':'movie',x.p?'phase '+x.p:'',x.sy,S.n[x.id]||''].join(' ').toLowerCase();
+ const hay=[x.t,x.y,U[x.u],x.k==='S'?'series':'movie',x.p?'phase '+x.p:'',storylineFor(x)==='MAIN'?'main storyline':'optional storyline',x.sy,S.n[x.id]||''].join(' ').toLowerCase();
  return q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w))
 }
 
@@ -829,7 +836,7 @@ function nextUp(n){return orderTitles(D.filter(x=>x.u===0&&!S.w[x.id]&&!isUp(x))
 function renderUpNext(){
  const el=$('#upnext');if(!el)return;
  const items=nextUp(5);
- el.innerHTML=items.length?items.map((x,i)=>`<div class="up-item"><span class="n">${i+1}</span><div><b>${esc(x.t)}</b><small>${x.y}${x.p?' · Phase '+x.p:''} · ${hm(x.m)}</small></div><button class="btn" type="button" data-o="${x.id}">Details</button><button class="btn p" type="button" data-mark="${x.id}">Watched</button></div>`).join(''):'<p style="color:var(--mu)">You’re caught up on released MCU titles.</p>';
+ el.innerHTML=items.length?items.map((x,i)=>`<div class="up-item"><span class="n">${i+1}</span><div><b>${esc(x.t)}</b><small>${x.y}${x.p?' · '+phaseLabel(x.p):''} · ${hm(x.m)}</small></div><button class="btn" type="button" data-o="${x.id}">Details</button><button class="btn p" type="button" data-mark="${x.id}">Watched</button></div>`).join(''):'<p style="color:var(--mu)">You’re caught up on released MCU titles.</p>';
  document.querySelectorAll('#ord-toggle button').forEach(b=>{const on=b.dataset.ord===ordMode();b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})
 }
 function quickPick(){
@@ -884,12 +891,12 @@ function renderInsights(){
  const rated=D.filter(x=>S.r[x.id]),avg=rated.length?rated.reduce((s,x)=>s+S.r[x.id],0)/rated.length:0;
  const rwTotal=Object.values(S.rw).reduce((a,b)=>a+b,0),rwMins=D.reduce((s,x)=>s+(S.rw[x.id]||0)*(x.m||0),0);
  const sk=streakInfo(),today=iso(new Date()),wd=wdates(),wk=wd.filter(d=>d>=addDay(today,-6)).length,mo=wd.filter(d=>d.slice(0,7)===today.slice(0,7)).length;
- const mcu=n=>rel.filter(x=>x.u===0&&n.includes(x.p)),cnt=a=>a.filter(x=>S.w[x.id]).length;
- const ess=rel.filter(x=>x.c==='E');
+ const mcu=n=>rel.filter(x=>x.u===0&&n.includes(x.p)&&(!F.l||storylineFor(x)===F.l)),cnt=a=>a.filter(x=>S.w[x.id]).length;
+ const ess=rel.filter(x=>x.c==='E'&&(!F.l||storylineFor(x)===F.l));
  const kpi=(b,s)=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`;
- const phases=[1,2,3,4,5,6].map(p=>{const a=mcu([p]);return a.length?ringHtml('Phase '+p,cnt(a),a.length):''}).join('');
- const sagas=ringHtml('Infinity Saga',cnt(mcu([1,2,3])),mcu([1,2,3]).length)+ringHtml('Multiverse Saga',cnt(mcu([4,5,6])),mcu([4,5,6]).length)+ringHtml('Doomsday essentials',cnt(ess),ess.length);
- const ubars=U.map((name,i)=>{const a=rel.filter(x=>x.u===i);if(!a.length)return '';const w=cnt(a),pc=Math.round(w/a.length*100);return `<div class="ubar"><span>${esc(name)}</span><i><span style="width:${pc}%"></span></i><small>${w}/${a.length}</small></div>`}).join('');
+ const phases=[1,2,3,4,5,6,7].map(p=>{const a=mcu([p]);return a.length?ringHtml(phaseLabel(p),cnt(a),a.length):''}).join('');
+ const sagas=ringHtml('Infinity Saga',cnt(mcu([1,2,3])),mcu([1,2,3]).length)+ringHtml('Multiverse Saga',cnt(mcu([4,5,6])),mcu([4,5,6]).length)+ringHtml('Phase 7',cnt(mcu([7])),mcu([7]).length)+ringHtml('Doomsday essentials',cnt(ess),ess.length);
+ const ubars=U.map((name,i)=>{const a=rel.filter(x=>x.u===i&&(!F.l||storylineFor(x)===F.l));if(!a.length)return '';const w=cnt(a),pc=Math.round(w/a.length*100);return `<div class="ubar"><span>${esc(name)}</span><i><span style="width:${pc}%"></span></i><small>${w}/${a.length}</small></div>`}).join('');
  const dist=[1,2,3,4,5].map(n=>rated.filter(x=>S.r[x.id]===n).length),dmax=Math.max(1,...dist);
  const top=rated.slice().sort((a,b)=>S.r[b.id]-S.r[a.id]||(S.rw[b.id]||0)-(S.rw[a.id]||0)||a.t.localeCompare(b.t)).slice(0,5);
  el.innerHTML=`<div class="panel"><div class="head-row"><h2>${esc(streakText())}</h2>${sk.best?`<span style="color:var(--mu);font-size:13px">Best: ${sk.best} day${sk.best>1?'s':''}</span>`:''}</div>
@@ -916,7 +923,7 @@ $('#imfile').onchange=async e=>{
 
 /* offline app shell */
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('service-worker.js').catch(e=>console.warn('Service worker not registered.',e));
-loadCfg();cd();setInterval(cd,3e4);setInterval(()=>{const today=iso(new Date());if(today!==lastScheduleDay){lastScheduleDay=today;if(rollMissedScheduleForward())build()}},60000);
+loadCfg();setInterval(()=>{const today=iso(new Date());if(today!==lastScheduleDay){lastScheduleDay=today;if(rollMissedScheduleForward())build()}},60000);
 loadCatalog().then(()=>{rollMissedScheduleForward();build();startPosterLookup();if(cfg)pull().then(()=>{if(queue.length)flush()})}).catch(error=>{console.error('Title data failed to load.',error);setSyncStatus(error.message,true);build()});
 </script>
 </body>
