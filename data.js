@@ -1486,7 +1486,8 @@ window.MARVEL_DATA = [
     story_order: 1,
     release_date: "2015-01-06",
     doomsday_note: "",
-    poster_url: "",
+    poster_url:
+      "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p10777402_b_v8_ab.jpg",
     tile_url: "",
   },
   {
@@ -1504,7 +1505,8 @@ window.MARVEL_DATA = [
     story_order: 2,
     release_date: "",
     doomsday_note: "",
-    poster_url: "",
+    poster_url:
+      "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p9975633_b_v8_ac.jpg",
     tile_url: "",
   },
   {
@@ -1522,7 +1524,8 @@ window.MARVEL_DATA = [
     story_order: 3,
     release_date: "",
     doomsday_note: "",
-    poster_url: "",
+    poster_url:
+      "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p11408531_b_v12_ad.jpg",
     tile_url: "",
   },
   {
@@ -1651,7 +1654,7 @@ window.MARVEL_DATA = [
     story_order: "",
     release_date: "2022-08-10",
     doomsday_note: "",
-    poster_url: "",
+    poster_url: "https://cdn.marvel.com/content/2x/iamgroot_lob_crd_04.jpg",
     tile_url: "",
     release_order: 37,
   },
@@ -1741,7 +1744,8 @@ window.MARVEL_DATA = [
     story_order: "",
     release_date: "2022-10-07",
     doomsday_note: "",
-    poster_url: "",
+    poster_url:
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSysuAZH8NdP5OO7K9S_PI625M9vjinlt8YFFTExQBkh7iagkt2ljyFNB4m&s=10",
     tile_url: "",
     release_order: 39,
   },
@@ -1759,7 +1763,8 @@ window.MARVEL_DATA = [
     story_order: "",
     release_date: "2022-11-25",
     doomsday_note: "",
-    poster_url: "",
+    poster_url:
+      "https://m.media-amazon.com/images/M/MV5BZDA3MzdlYTQtMTUxNi00ZjJmLTkyOTYtNDkzYmIzYTJkZjMzXkEyXkFqcGc@._V1_.jpg",
     tile_url: "",
     release_order: 41,
   },
@@ -1880,7 +1885,8 @@ window.MARVEL_DATA = [
     story_order: 54,
     release_date: "2028-07-28",
     doomsday_note: "",
-    poster_url: "",
+    poster_url:
+      "https://m.media-amazon.com/images/M/MV5BMzIyNDE5ODI1OV5BMl5BanBnXkFtZTcwNTIyNDE0MQ@@._V1_FMjpg_UX1000_.jpg",
     tile_url: "",
     release_order: 64,
   },
@@ -1936,7 +1942,8 @@ window.MARVEL_DATA = [
     release_date: "2023-10-05",
     doomsday_note:
       "Director Joe Russo named Loki one of two must-watch titles.",
-    poster_url: "https://m.media-amazon.com/images/I/91RuITZCLTS.jpg",
+    poster_url:
+      "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/e/e5/God_Loki_Tall_Poster.jpg/revision/latest?cb=20231113172425",
     tile_url: "https://cdn.marvel.com/content/2x/lokis2_lob_mas_mob_05.webp",
     release_order: 45,
   },
@@ -2069,7 +2076,8 @@ window.MARVEL_DATA = [
     story_order: "",
     release_date: "2025-06-24",
     doomsday_note: "",
-    poster_url: "",
+    poster_url:
+      "https://m.media-amazon.com/images/M/MV5BN2EzMGZhOTktYjVhZi00NmIwLWIxZDEtNWUxZTQyNjhkYWQ4XkEyXkFqcGc@._V1_.jpg",
     tile_url: "",
     release_order: 54,
   },
@@ -2087,7 +2095,8 @@ window.MARVEL_DATA = [
     story_order: "",
     release_date: "2025-10-03",
     doomsday_note: "",
-    poster_url: "",
+    poster_url:
+      "https://m.media-amazon.com/images/M/MV5BNGNkYjI3ZWUtN2MzMS00NDg5LWE5MmYtZGE4Zjc0OGVhODM4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
     tile_url: "",
     release_order: 56,
   },
@@ -2105,7 +2114,8 @@ window.MARVEL_DATA = [
     story_order: "",
     release_date: "2026-01-27",
     doomsday_note: "",
-    poster_url: "",
+    poster_url:
+      "https://m.media-amazon.com/images/M/MV5BMDk5YzQ3NjQtNzY3MC00NzM3LWE4NzYtZGRkNDQxYjdiZDkyXkEyXkFqcGc@._V1_.jpg",
     tile_url: "",
     release_order: 57,
   },
