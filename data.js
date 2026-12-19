@@ -1858,7 +1858,7 @@ window.MARVEL_DATA = [
   },
   {
     id: 99,
-    title: "Untitled Marvel X-Men Film",
+    title: "X-Men",
     release_year: 2028,
     type: "M",
     universe: "MCU",

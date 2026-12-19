@@ -8,7 +8,7 @@ The tracker loads movie and series details from `data.js`. Google Sheets stores 
 - **Themes:** Auto (follows the phone), Light or Dark. Use the theme button in the header.
 - **Up next:** the next unwatched MCU titles, with a **Release order / Story order** toggle (remembered on the device).
 - **Quick pick:** pick a random unwatched title that fits the time you have.
-- **Episode tracking:** series details include episode checkboxes and estimated episode times. Cards show completion and remaining watch time; episode progress syncs through the Progress sheet.
+- **Episode tracking:** series details include episode checkboxes and estimated episode times. Cards show a thin progress line below the poster and the watched episode count beside the status; episode progress syncs through the Progress sheet.
 - **Ratings, notes and rewatches:** open any title to give it 1–5 stars, add a note (500 characters) and count rewatches. Cards show your rating and rewatch count.
 - **More ways to browse:** sort by highest rated, shortest or longest runtime, or A–Z. Filter by rated, watched but unrated, 4★ and up, has notes, or rewatched. Search covers title, year, phase, universe and your notes.
 - **Stats tab:** watch streak and best streak, watch time logged and left, 7-day and monthly counts, average rating, progress rings per phase and saga, Doomsday-essentials progress, progress per universe, a ratings chart and your top rated titles.
