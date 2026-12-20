@@ -72,6 +72,7 @@
       }
       body {
         margin: 0;
+        isolation: isolate;
         background:
           radial-gradient(ellipse at 15% -10%, #35131b 0, transparent 38%),
           radial-gradient(ellipse at 100% 0%, #152b4d 0, transparent 32%),
@@ -82,6 +83,19 @@
           400 15px/1.5 Inter,
           system-ui,
           sans-serif;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        opacity: 0.2;
+        background-image: radial-gradient(
+          color-mix(in srgb, var(--tx) 28%, transparent) 1px,
+          transparent 1.5px
+        );
+        background-size: 18px 18px;
       }
       h1,
       h2,
@@ -435,9 +449,14 @@
           border-color 0.2s,
           box-shadow 0.2s;
       }
+      .c.series-card {
+        background: linear-gradient(155deg, #3b1c24, #21151d 82%);
+        border-color: #a53a46;
+        border-left: 5px solid var(--rd);
+      }
       .c:hover {
         border-color: #e6242977;
-        transform: translateY(-3px);
+        transform: translateY(-3px) rotate(-0.35deg);
         box-shadow: 0 17px 32px #0007;
       }
       .poster-area {
@@ -545,11 +564,11 @@
       .episode-progress-track span {
         display: block;
         height: 100%;
-        background: var(--ok);
+        background: var(--rd);
         transition: width 0.2s;
       }
       .c.on .episode-progress-track span {
-        background: #9298a5;
+        background: var(--rd);
       }
       .st {
         position: absolute;
@@ -850,6 +869,62 @@
         gap: 16px;
         margin-top: 24px;
       }
+      .detail-lower-right {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(180px, 0.72fr);
+        gap: 12px;
+        align-items: start;
+      }
+      .detail-heroes {
+        background: linear-gradient(160deg, #21151a, var(--sf));
+        border-color: #74303b;
+      }
+      .detail-hero-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+        gap: 9px;
+      }
+      .detail-columns.detail-full-lower {
+        grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+        align-items: start;
+      }
+      .detail-hero-card {
+        display: grid;
+        grid-template-columns: 54px minmax(0, 1fr);
+        gap: 10px;
+        align-items: center;
+        width: 100%;
+        padding: 7px;
+        border: 1px solid color-mix(in srgb, var(--hero-color) 55%, var(--ln));
+        border-radius: 10px;
+        color: var(--tx);
+        text-align: left;
+        background: color-mix(in srgb, var(--hero-color) 14%, var(--sf));
+        cursor: pointer;
+      }
+      .detail-hero-image {
+        width: 54px;
+        height: 68px;
+        object-fit: cover;
+        border-radius: 6px;
+        background: var(--hero-color);
+      }
+      .detail-hero-card strong {
+        font:
+          400 18px "Bebas Neue",
+          sans-serif;
+      }
+      .detail-hero-card small {
+        display: block;
+        color: var(--mu);
+        font-size: 10px;
+        margin-top: 3px;
+      }
+      .detail-hero-empty {
+        color: var(--mu);
+        line-height: 1.5;
+        font-size: 13px;
+      }
       .detail-panel {
         background: linear-gradient(150deg, var(--sf2), var(--sf));
         border: 1px solid var(--ln);
@@ -989,6 +1064,21 @@
           padding: 8px 10px;
           font-size: 12px;
         }
+        .detail-lower-right {
+          grid-template-columns: 1fr;
+        }
+        .detail-columns.detail-full-lower {
+          grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+          gap: 10px;
+        }
+        .detail-hero-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .detail-hero-card {
+          grid-template-columns: 42px minmax(0, 1fr);
+          gap: 6px;
+        }
+        .detail-hero-image { width: 42px; height: 58px; }
         .detail-columns {
           grid-template-columns: 1fr;
           gap: 0;
@@ -1522,6 +1612,562 @@
         grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
         gap: 14px;
         margin: 14px 0;
+      }
+      .hero-roster {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 16px;
+        padding: 4px 0 16px;
+      }
+      .hero-encounter-card {
+        position: relative;
+        display: block;
+        overflow: hidden;
+        min-width: 0;
+        aspect-ratio: 2 / 3;
+        padding: 0;
+        border: 2px solid var(--ln);
+        border-radius: 14px 5px 14px 5px;
+        background: linear-gradient(145deg, var(--sf2), var(--sf));
+        box-shadow: 4px 4px 0 #0005;
+        cursor: pointer;
+        text-align: left;
+        color: var(--tx);
+        animation: hero-pop 260ms ease-out both;
+        transition:
+          transform 0.18s,
+          border-color 0.18s,
+          box-shadow 0.18s;
+      }
+      .hero-encounter-card:hover,
+      .hero-encounter-card:focus-visible {
+        transform: translateY(-4px);
+        border-color: var(--hero-color);
+        box-shadow: 5px 8px 0 #0005;
+        outline: none;
+      }
+      .hero-portrait {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        background: var(--hero-color);
+      }
+      .hero-portrait-fallback {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        background: linear-gradient(145deg, var(--hero-color), #10131c);
+        font:
+          400 50px "Bebas Neue",
+          sans-serif;
+      }
+      .hero-card-shade {
+        position: absolute;
+        inset: 35% 0 0;
+        background: linear-gradient(transparent, #08090def 85%);
+      }
+      .hero-card-copy {
+        position: absolute;
+        inset: auto 14px 14px;
+        z-index: 1;
+      }
+      .hero-card-copy h3 {
+        margin: 0 0 5px;
+        font:
+          400 24px/1.05 "Bebas Neue",
+          sans-serif;
+        letter-spacing: 0.02em;
+        text-shadow: 0 2px 8px #000;
+      }
+      .hero-card-copy p {
+        margin: 0;
+        color: #e2e2e2;
+        font:
+          600 10px Inter,
+          sans-serif;
+      }
+      .hero-profile {
+        width: min(1120px, calc(100vw - 28px));
+        max-width: none;
+        max-height: 94dvh;
+        padding: 0;
+        overflow: auto;
+        color: var(--tx);
+        background: var(--sf);
+        border: 1px solid var(--ln);
+        border-radius: 16px;
+      }
+      .hero-profile::backdrop {
+        background: #07090dcc;
+        backdrop-filter: blur(5px);
+      }
+      .hero-profile-close {
+        position: fixed;
+        top: calc(3vh + 12px);
+        right: calc((100vw - min(1120px, calc(100vw - 28px))) / 2 + 14px);
+        z-index: 8;
+        margin: 0;
+        background: #111a;
+        color: #fff;
+      }
+      .hero-profile-top {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .hero-profile-banner {
+        position: relative;
+        display: grid;
+        place-items: end center;
+        box-sizing: border-box;
+        min-height: 95dvh;
+        padding: 34px 20px;
+        overflow: hidden;
+        background: #11151c;
+        color: #fff;
+        border-bottom: 1px solid var(--ln);
+      }
+      .hero-banner-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.72;
+      }
+      .hero-profile-banner::after {
+        content: "";
+        position: absolute;
+        inset: 35% 0 0;
+        background: linear-gradient(transparent, #130d21dd);
+      }
+      .hero-profile-banner > div {
+        z-index: 1;
+      }
+      .hero-profile-banner h2 {
+        margin: 0;
+        font:
+          400 clamp(50px, 8vw, 86px)/0.92 "Bebas Neue",
+          sans-serif;
+        text-align: center;
+      }
+      .hero-profile-banner p {
+        margin: 10px 0 0;
+        text-align: center;
+        color: #ded5d5;
+      }
+      .hero-profile-mid {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+        align-items: center;
+        gap: clamp(20px, 4vw, 52px);
+        box-sizing: border-box;
+        min-height: 95dvh;
+        height: 95dvh;
+        overflow: hidden;
+        padding: clamp(24px, 4vh, 44px) clamp(24px, 4vw, 52px);
+        background: radial-gradient(ellipse at 20% 30%, color-mix(in srgb, var(--rd) 10%, var(--sf)), var(--sf) 62%);
+        color: var(--tx);
+      }
+      .hero-person-frame {
+        width: 100%;
+        height: min(78dvh, 680px);
+        min-height: 0;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 16px;
+        background: var(--sf2);
+      }
+      .hero-person-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-appearance-count { margin:0 0 9px; color:var(--mu); font-weight:700; font-size:clamp(12px,1.1vw,15px); }
+      .hero-first-met { display:grid; gap:2px; margin:0 0 16px; padding:9px 12px; border-left:3px solid var(--rd); background:color-mix(in srgb,var(--rd) 9%,var(--sf)); border-radius:0 8px 8px 0; }
+      .hero-first-met strong { color:var(--rd); font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+      .hero-real-name {
+        color: #b51d25;
+        font:
+          400 clamp(28px, 4vw, 46px) "Bebas Neue",
+          sans-serif;
+        margin: 0 0 14px;
+      }
+      .hero-profile-info h3 {
+        font:
+          400 clamp(18px, 1.8vw, 22px) "Bebas Neue",
+          sans-serif;
+        color: #a51c25;
+      }
+      .hero-profile-info .hero-origin {
+        color: var(--tx);
+        font-size: clamp(13px, 1.25vw, 16px);
+        line-height: 1.4;
+      }
+      .hero-profile-art {
+        position: relative;
+        display: grid;
+        grid-template-rows: minmax(200px, 260px);
+        gap: 8px;
+        padding: 0;
+        background: transparent;
+      }
+      .hero-profile-art figure {
+        position: relative;
+        overflow: hidden;
+        margin: 0;
+        border-radius: 12px;
+        background: linear-gradient(145deg, var(--hero-color), #111);
+      }
+      .hero-profile-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero-profile-art .hero-tile-art img {
+        object-position: center 20%;
+      }
+      .hero-profile-art .hero-person-art img {
+        object-position: center 25%;
+      }
+      .hero-profile-info {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 0;
+        max-height: 100%;
+        overflow-y: auto;
+        padding: clamp(16px, 2.5vw, 32px);
+        background: color-mix(in srgb, var(--sf2) 88%, transparent);
+        border: 1px solid var(--ln);
+        border-radius: 14px;
+      }
+      .hero-profile-title {
+        margin: 0 0 18px;
+        color: var(--rd);
+      }
+      .hero-profile-title h2 {
+        display: none;
+      }
+      .hero-profile-title p {
+        margin: 0;
+        color: var(--mu);
+      }
+      .hero-profile-info h3 {
+        color: var(--rd);
+      }
+      .hero-profile-info .hero-origin {
+        color: var(--tx);
+      }
+      .hero-profile-info h3,
+      .hero-timeline-section h3 {
+        margin: 0 0 10px;
+        font:
+          400 26px "Bebas Neue",
+          sans-serif;
+      }
+      .hero-origin {
+        margin: 0;
+        line-height: 1.65;
+        color: var(--mu);
+      }
+      .hero-timeline-section {
+        box-sizing: border-box;
+        min-height: 95dvh;
+        padding: 26px clamp(16px, 5vw, 52px) 42px;
+        background: var(--sf);
+        color: var(--tx);
+        border-top: 1px solid var(--ln);
+      }
+      .hero-timeline-section h3 {
+        text-align: center;
+      }
+      .hero-timeline .timeline-state {
+        color: #a91520;
+      }
+      .hero-timeline {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 44px 1fr;
+        gap: 0;
+        list-style: none;
+        margin: 20px 0 0;
+        padding: 0;
+      }
+      .hero-timeline::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 3px;
+        transform: translateX(-50%);
+        background: var(--rd);
+        border-radius: 4px;
+      }
+      .hero-timeline li {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 66px;
+        padding: 8px 18px;
+      }
+      .hero-timeline li:nth-child(odd) {
+        grid-column: 1;
+        justify-content: flex-end;
+        text-align: right;
+      }
+      .hero-timeline li:nth-child(even) {
+        grid-column: 3;
+        justify-content: flex-start;
+        text-align: left;
+      }
+      .hero-timeline li::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 13px;
+        height: 13px;
+        transform: translateY(-50%);
+        z-index: 1;
+        border: 3px solid var(--rd);
+        border-radius: 50%;
+        background: var(--sf);
+      }
+      .hero-timeline li:nth-child(odd)::after {
+        right: -29px;
+      }
+      .hero-timeline li:nth-child(even)::after {
+        left: -29px;
+      }
+      .hero-timeline .timeline-title {
+        font-weight: 700;
+      }
+      .hero-timeline .timeline-state {
+        display: block;
+        margin-top: 4px;
+        color: var(--rd);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      /* One appearance per row, alternating right then left around a shared center spine. */
+      .hero-timeline-section { min-height:auto; padding:24px clamp(16px,5vw,52px) 32px; }
+      .hero-timeline { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); gap:0; max-width:900px; margin:22px auto 0; padding:0; list-style:none; }
+      .hero-timeline::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:3px; transform:translateX(-50%); background:var(--rd); border-radius:4px; }
+      .hero-timeline li { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); grid-column:1 / -1; align-items:center; min-height:76px; padding:8px 0; }
+      .hero-timeline li:nth-child(odd),
+      .hero-timeline li:nth-child(even) { grid-column:1 / -1; justify-content:initial; text-align:initial; }
+      .hero-timeline li:nth-child(odd) > span { grid-column:3; text-align:left; }
+      .hero-timeline li:nth-child(even) > span { grid-column:1; text-align:right; }
+      .hero-timeline li::after,
+      .hero-timeline li:nth-child(odd)::after,
+      .hero-timeline li:nth-child(even)::after { content:""; position:absolute; left:50%; right:auto; top:50%; width:13px; height:13px; transform:translate(-50%,-50%); z-index:1; border:3px solid var(--rd); border-radius:50%; background:var(--sf); }
+      .hero-timeline li > span { display:block; min-width:0; padding:12px 16px; border:1px solid var(--ln); border-radius:9px; background:var(--sf2); }
+      .hero-timeline .timeline-title { display:block; font-weight:700; line-height:1.35; }
+      .hero-timeline .timeline-state { display:block; margin-top:4px; color:var(--rd); font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+      .hero-empty {
+        grid-column: 1/-1;
+        padding: 26px;
+        border: 2px dashed var(--ln);
+        border-radius: 12px;
+        color: var(--mu);
+        text-align: center;
+      }
+      .heroes-overview {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: linear-gradient(120deg, #25151d, #171b29);
+        border-color: #74303b;
+      }
+      .heroes-overview h2 {
+        font-size: clamp(23px, 4vw, 32px);
+      }
+      .heroes-overview p {
+        margin: 4px 0 0;
+        color: var(--mu);
+      }
+      .heroes-emblem {
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        flex: none;
+        transform: rotate(-7deg);
+        background: var(--rd);
+        color: #fff;
+        border: 2px solid var(--tx);
+        border-radius: 16px 5px 16px 5px;
+        box-shadow: 4px 4px 0 #0007;
+        font:
+          400 22px "Bebas Neue",
+          sans-serif;
+      }
+      .hero-encounter-card {
+        display: grid;
+        grid-template-columns: 54px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 14px;
+        border: 2px solid var(--ln);
+        border-radius: 12px 5px 12px 5px;
+        background: linear-gradient(145deg, var(--sf2), var(--sf));
+        box-shadow: 4px 4px 0 #0005;
+        animation: hero-pop 260ms ease-out both;
+      }
+      .hero-encounter-mark {
+        display: grid;
+        place-items: center;
+        width: 54px;
+        height: 54px;
+        clip-path: polygon(
+          50% 0,
+          92% 20%,
+          100% 68%,
+          72% 100%,
+          22% 90%,
+          0 44%,
+          18% 8%
+        );
+        background: var(--hero-color);
+        color: #fff;
+        font:
+          400 16px "Bebas Neue",
+          sans-serif;
+      }
+      .hero-encounter-card h3 {
+        font:
+          700 15px/1.25 Inter,
+          sans-serif;
+        letter-spacing: 0;
+      }
+      .hero-encounter-card small {
+        display: block;
+        margin-top: 3px;
+        color: var(--mu);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .hero-encounter-card p {
+        overflow: hidden;
+        margin: 0;
+        color: var(--tx);
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .hero-empty {
+        grid-column: 1 / -1;
+        padding: 26px;
+        border: 2px dashed var(--ln);
+        border-radius: 12px;
+        color: var(--mu);
+        text-align: center;
+      }
+      .hero-met {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding-top: 3px;
+      }
+      .hero-met > span {
+        width: 100%;
+        color: var(--rd);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+      }
+      .hero-met b {
+        border: 1px solid color-mix(in srgb, var(--hero-color) 65%, transparent);
+        border-radius: 999px;
+        padding: 2px 7px;
+        background: color-mix(in srgb, var(--hero-color) 22%, var(--sf));
+        color: var(--tx);
+        font-size: 10px;
+        font-weight: 700;
+      }
+      @keyframes hero-pop {
+        from {
+          opacity: 0;
+          transform: scale(0.95) rotate(-1deg);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) rotate(0);
+        }
+      }
+      @media (max-width: 760px) {
+        .mhead .logo {
+          font-size: clamp(16px, 5vw, 20px);
+          letter-spacing: 0.02em;
+        }
+      }
+      @media (max-width: 620px) {
+        .hero-roster {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .hero-roster {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+        }
+        .hero-card-copy {
+          inset: auto 10px 10px;
+        }
+        .hero-card-copy h3 {
+          font-size: 20px;
+        }
+        .hero-profile {
+          width: calc(100vw - 12px);
+          max-height: 96dvh;
+        }
+        .hero-profile-top {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .hero-profile-banner {
+          min-height: 75dvh;
+        }
+        .hero-profile-mid {
+          grid-template-columns: 1fr;
+          height: auto;
+          min-height: 95dvh;
+          overflow: visible;
+          gap: 16px;
+          padding: 18px;
+        }
+        .hero-person-frame {
+          height: min(42dvh, 360px);
+          min-height: 220px;
+        }
+        .hero-profile-info {
+          min-height: 42dvh;
+          padding: 24px;
+        }
+        .hero-profile-info {
+          min-height: 0;
+          padding: 22px 8px 30px;
+        }
+        .heroes-overview {
+          padding: 16px;
+        }
+        .hero-met b {
+          font-size: 9px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero-encounter-card {
+          animation: none;
+        }
       }
       [hidden] {
         display: none !important;
@@ -2507,7 +3153,7 @@
         }
         nav .w {
           display: grid;
-          grid-template-columns: repeat(4, 1fr);
+          grid-template-columns: repeat(5, minmax(0, 1fr));
           gap: 2px;
           padding: 6px;
         }
@@ -2873,6 +3519,18 @@
       html[data-theme="light"] .episode-row {
         border-color: #e1e1dc;
       }
+      html[data-theme="light"] .heroes-overview {
+        background: linear-gradient(120deg, #ffe6e5, #fff5eb);
+        border-color: #d9878b;
+      }
+      html[data-theme="light"] .hero-encounter-card {
+        background: linear-gradient(145deg, #fffdf8, #f3eee4);
+      }
+      html[data-theme="light"] .c.series-card {
+        background: linear-gradient(155deg, #ffe6e5, #fff4f1 82%);
+        border-color: #d9878b;
+        border-left-color: var(--rd);
+      }
       html[data-theme="light"] footer {
         color: #686963;
       }
@@ -2942,7 +3600,17 @@
               <rect x="3" y="6" width="18" height="15" rx="2" />
               <path d="m8 3 4 3m3-3 4 3M9 10l6 3.5L9 17Z" /></svg></span
           >Track</button
-        ><button class="tab" data-v="pl">
+        ><button class="tab" data-v="hr">
+          <span class="ti"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="9" cy="8" r="3" />
+              <circle cx="17" cy="9" r="2.4" />
+              <path
+                d="M3.5 20c.2-3.6 2.2-5.5 5.5-5.5s5.3 1.9 5.5 5.5M14 15c3.8-.7 6.2 1.1 6.5 4.5"
+              /></svg></span
+          >Heroes
+        </button>
+        <button class="tab" data-v="pl">
           <span class="ti"
             ><svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -3470,8 +4138,43 @@
         </div>
         <div id="st-body"></div>
       </section>
+      <section id="hr" hidden>
+        <div class="hero heroes-hero">
+          <p class="eyebrow">THE PEOPLE BEHIND THE STORIES</p>
+          <h1>Your heroes</h1>
+          <p>
+            Watch a movie to reveal the heroes you’ve met. Everyone else stays
+            hidden until you encounter them.
+          </p>
+        </div>
+        <div class="heroes-overview panel">
+          <div class="heroes-emblem" aria-hidden="true">H!</div>
+          <div>
+            <h2 id="heroes-count">No heroes met yet</h2>
+            <p id="heroes-hint">
+              Mark a movie watched to start building your roster.
+            </p>
+          </div>
+        </div>
+        <div class="hero-roster" id="hero-roster" aria-live="polite"></div>
+      </section>
     </div>
     <div class="poster-notice" id="poster-notice" role="status" hidden></div>
+    <dialog
+      id="hero-profile"
+      class="hero-profile"
+      aria-labelledby="hero-profile-name"
+    >
+      <button
+        class="btn hero-profile-close"
+        id="hero-profile-close"
+        type="button"
+        aria-label="Close hero profile"
+      >
+        ✕
+      </button>
+      <div id="hero-profile-content"></div>
+    </dialog>
     <dialog id="dg" class="profile-dialog" aria-labelledby="detail-title">
       <button class="btn x" id="dx" aria-label="Back to tracker">
         ← Back to tracker
@@ -3486,6 +4189,7 @@
       posters come from your Sheet, with Wikipedia thumbnails as a fallback.
     </footer>
     <script src="./data.js"></script>
+    <script src="./hero.js"></script>
     <script>
       const U = [
         "MCU",
@@ -3517,6 +4221,67 @@
       };
       const phaseLabel = (p) => PHASE_LABELS[p] || "Standalone";
       const storylineFor = (x) => (x.u === 0 ? x.sl || "MAIN" : "MAIN");
+      const HERO_LIBRARY = window.MARVEL_HERO_DATA?.heroes || {};
+      const MOVIE_HEROES = window.MARVEL_HERO_DATA?.movies || {};
+      const movieHeroIds = (x) => (x?.k === "M" ? MOVIE_HEROES[x.t] || [] : []);
+      const heroMovies = (id) => {
+        const appearances = D.filter((x) => x.k === "M" && (MOVIE_HEROES[x.t] || []).includes(id));
+        const debut = HERO_LIBRARY[id]?.heroDebut;
+        const debutIndex = debut ? appearances.findIndex((x) => x.t === debut) : -1;
+        return debutIndex > 0 ? appearances.slice(debutIndex) : appearances;
+      };
+      async function heroImageUrl(hero, kind = "personImageUrl") {
+        return hero?.[kind] || "";
+      }
+      function showHeroProfile(id) {
+        const hero = HERO_LIBRARY[id];
+        if (!hero) return;
+        const movies = heroMovies(id).filter((x) => !!S.w[x.id]);
+        const firstMovie = movies[0];
+        const tile = firstMovie && (firstMovie.tile || posterSrc(firstMovie));
+        $("#hero-profile-content").innerHTML =
+          `<section class="hero-profile-banner" style="--hero-color:${hero.color}"><img class="hero-banner-image" alt="" referrerpolicy="no-referrer"><div><h2 id="hero-profile-name">${hero.name}</h2></div></section><section class="hero-profile-mid" style="--hero-color:${hero.color}"><figure class="hero-person-frame"><img alt="${hero.realName || hero.name}" referrerpolicy="no-referrer" onerror="this.style.display='none'"></figure><section class="hero-profile-info"><p class="hero-real-name">${hero.realName || hero.name}</p><p class="hero-appearance-count">${movies.length} watched movie ${movies.length === 1 ? "appearance" : "appearances"}</p><p class="hero-first-met"><strong>First met</strong>${firstMovie ? firstMovie.t : "Not encountered yet"}</p><h3>Origin</h3><p class="hero-origin">${hero.origin || "Origin details unavailable."}</p><h3>Powers</h3><p class="hero-origin">${hero.powers || "Power details unavailable."}</p>${hero.weapons ? `<h3>Weapons</h3><p class="hero-origin">${hero.weapons}</p>` : ""}${hero.affiliation ? `<h3>Affiliation</h3><p class="hero-origin">${hero.affiliation}</p>` : ""}${hero.base ? `<h3>Base</h3><p class="hero-origin">${hero.base}</p>` : ""}</section></section><section class="hero-timeline-section" style="--hero-color:${hero.color}"><h3>Watched movie timeline</h3><ol class="hero-timeline">${movies.map((x) => `<li><span><span class="timeline-title">${x.t}</span><span class="timeline-state">Watched</span></span></li>`).join("") || "<li>No watched appearances yet.</li>"}</ol></section>`;
+        const personImg = $("#hero-profile-content .hero-person-frame img");
+        const bannerImg = $("#hero-profile-content .hero-banner-image");
+        heroImageUrl(hero, "personImageUrl").then((src) => {
+          if (src && personImg.isConnected) personImg.src = src;
+          else if (personImg.isConnected) personImg.style.display = "none";
+        });
+        heroImageUrl(hero, "heroImageUrl").then((src) => {
+          if (src && bannerImg.isConnected) bannerImg.src = src;
+          else if (bannerImg.isConnected) bannerImg.style.display = "none";
+        });
+        $("#hero-profile").showModal();
+      }
+
+      function renderHeroes() {
+        const unlocked = Object.keys(HERO_LIBRARY).filter((id) =>
+          heroMovies(id).some((x) => !!S.w[x.id]),
+        );
+        $("#heroes-count").textContent = unlocked.length
+          ? `${unlocked.length} ${unlocked.length === 1 ? "hero" : "heroes"} encountered`
+          : "No heroes met yet";
+        $("#heroes-hint").textContent = unlocked.length
+          ? "Open a portrait to see their power, origin, and watched movie timeline."
+          : "Mark a movie watched to start building your roster.";
+        $("#hero-roster").innerHTML =
+          unlocked
+            .map((id) => {
+              const hero = HERO_LIBRARY[id],
+                first = heroMovies(id).find((x) => !!S.w[x.id]);
+              return `<button class="hero-encounter-card" type="button" data-hero="${id}" style="--hero-color:${hero.color}" aria-label="View ${hero.name} profile"><span class="hero-portrait-fallback" aria-hidden="true">${hero.mark}</span><img class="hero-portrait" data-hero-image="${id}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><span class="hero-card-shade"></span><span class="hero-card-copy"><h3>${hero.name}</h3><p>${hero.realName || hero.name}</p></span></button>`;
+            })
+            .join("") ||
+          '<div class="hero-empty">Your first hero is one movie away.</div>';
+        unlocked.forEach((id) => {
+          const img = document.querySelector(`[data-hero-image="${id}"]`);
+          heroImageUrl(HERO_LIBRARY[id], "cardImageUrl").then((src) => {
+            if (src && img?.isConnected) img.src = src;
+            else img?.remove();
+          });
+        });
+      }
+
       let D = [];
       const BY = new Map(),
         T = (id) => BY.get(id);
@@ -4309,6 +5074,7 @@
               : "card-release-date";
         return (
           '<article class="c' +
+          (x.k === "S" ? " series-card" : "") +
           (watched ? " on" : "") +
           '"><div class="poster-area"><button type="button" class="poster-open" data-o="' +
           x.id +
@@ -4328,7 +5094,8 @@
           (storyMode && x.sy ? "Approximate story year" : "Release year") +
           '">' +
           displayYear +
-          "</span></div></div></article>"
+          "</span></div>" +
+          "</div></article>"
         );
       };
       function storyYear(x) {
@@ -4874,36 +5641,6 @@
         }
         return { items: assignments, complete: index === items.length };
       }
-      function rebalanceScheduleFrom(start) {
-        const dates = Object.keys(S.plan)
-            .filter((day) => day >= start)
-            .sort(),
-          ids = [
-            ...new Set(
-              dates.flatMap((day) => (S.plan[day] || []).filter((id) => T(id))),
-            ),
-          ];
-        if (!ids.length) return true;
-        const assignments = marathonAssignments(
-          ids.map(T),
-          start,
-          paceValue("#marathon-weekday-pace"),
-          paceValue("#marathon-weekend-pace"),
-          hoursPerDay(),
-          marathonMode(),
-        );
-        if (!assignments.complete) return false;
-        const moving = new Set(ids);
-        dates.forEach((day) => {
-          S.plan[day] = S.plan[day].filter((id) => !moving.has(id));
-          if (!S.plan[day].length) delete S.plan[day];
-        });
-        assignments.items.forEach(({ item, date }) => {
-          (S.plan[date] = S.plan[date] || []).push(item.id);
-          enqueue({ id: item.id, d: date });
-        });
-        return true;
-      }
       function seriesWatchDays(id) {
         const x = T(id);
         return Math.max(
@@ -5247,14 +5984,40 @@
         plan();
         home();
         renderExtras();
+        renderHeroes();
         save();
+      }
+      function detailHeroesHtml(x) {
+        const ids =
+          S.w[x.id] && x.k === "M"
+            ? movieHeroIds(x).filter((id) => HERO_LIBRARY[id])
+            : [];
+        return `<section class="detail-panel detail-heroes"><h3>Heroes met</h3>${
+          ids.length
+            ? `<div class="detail-hero-list">${ids
+                .map((id) => {
+                  const hero = HERO_LIBRARY[id];
+                  return `<button type="button" class="detail-hero-card" data-hero="${id}" style="--hero-color:${hero.color}"><img class="detail-hero-image" data-detail-hero-image="${id}" alt="" loading="lazy"><span><strong>${hero.name}</strong><small>></small></span></button>`;
+                })
+                .join("")}</div>`
+            : '<p class="detail-hero-empty">Mark this movie watched to reveal the heroes you met.</p>'
+        }</section>`;
+      }
+      function loadDetailHeroImages() {
+        document.querySelectorAll("[data-detail-hero-image]").forEach((img) => {
+          const hero = HERO_LIBRARY[img.dataset.detailHeroImage];
+          if (hero)
+            heroImageUrl(hero).then((src) => {
+              if (src && img.isConnected) img.src = src;
+              else if (img?.isConnected) img.remove();
+            });
+        });
       }
       function open(id) {
         const x = T(id);
         if (!x) return;
         const d = dayOf(id),
           planDate = $("#dt").value,
-          generation = stateGeneration,
           cover = $("#detail-cover"),
           up = isUp(x),
           dg = $("#dg");
@@ -5268,71 +6031,11 @@
         $("#mb").dataset.id = id;
         renderCover();
         $("#mb").innerHTML =
-          `<div class="detail-head"><div class="detail-poster" id="detail-poster">${poster(x, true)}</div><div class="detail-name"><p class="eyebrow">${U[x.u]} · ${x.k == "M" ? "MOVIE" : "SERIES"}</p><h2 id="detail-title">${x.t}</h2><div class="detail-tags"><span class="tag">${yearLabel(x)}</span><span class="tag">${phaseLabel(x.p)}</span>${x.u === 0 && x.sl ? `<span class="tag">${x.sl === "MAIN" ? "Main storyline" : "Optional storyline"}</span>` : ""}<span class="tag">${hm(x.m)}</span><span class="tag">${U[x.u]}</span>${releaseLabel(x) ? `<span class="tag">${releaseLabel(x)}</span>` : ""}${up ? `<span class="tag">Upcoming ${releaseLabel(x) || yearLabel(x)}</span>` : ""}</div>${d ? `<p class="detail-plan-date"><strong>Planned date:</strong> ${plannedDateLabel(d)}</p>` : ""}<div class="detail-actions"><button class="btn p" type="button" data-detail-watch="${id}"${up ? " disabled" : ""}>${up ? "Not released yet" : S.w[id] ? "Mark not watched" : "Mark watched"}</button><button class="btn" type="button" data-a="${id}"${up || S.w[id] || d === planDate || !planDate ? " disabled" : ""}>${up ? "Plan after release" : S.w[id] ? "Already watched" : !planDate ? "Choose a date" : d === planDate ? "Already planned" : d ? "Move to " + planDate : "Plan on " + planDate}</button></div></div></div>${x.k === "S" && x.eps ? episodePanelHtml(x) : ""}<div class="detail-columns"><section class="detail-panel" id="detail-plot-panel"><h3>Plot summary</h3><p id="detail-synopsis">Loading plot summary…</p><p id="detail-synopsis-note" class="detail-status" hidden></p></section><div>${reviewHtml(id)}<section class="detail-panel"><h3>About this title</h3><p id="detail-about">${x.t} is listed in the ${U[x.u]} collection. Runtime is an estimate for this tracker.</p></section></div></div>`;
+          `<div class="detail-head"><div class="detail-poster" id="detail-poster">${poster(x, true)}</div><div class="detail-name"><p class="eyebrow">${U[x.u]} · ${x.k == "M" ? "MOVIE" : "SERIES"}</p><h2 id="detail-title">${x.t}</h2><div class="detail-tags"><span class="tag">${yearLabel(x)}</span><span class="tag">${phaseLabel(x.p)}</span>${x.u === 0 && x.sl ? `<span class="tag">${x.sl === "MAIN" ? "Main storyline" : "Optional storyline"}</span>` : ""}<span class="tag">${hm(x.m)}</span><span class="tag">${U[x.u]}</span>${releaseLabel(x) ? `<span class="tag">${releaseLabel(x)}</span>` : ""}${up ? `<span class="tag">Upcoming ${releaseLabel(x) || yearLabel(x)}</span>` : ""}</div>${d ? `<p class="detail-plan-date"><strong>Planned date:</strong> ${plannedDateLabel(d)}</p>` : ""}<div class="detail-actions"><button class="btn p" type="button" data-detail-watch="${id}"${up ? " disabled" : ""}>${up ? "Not released yet" : S.w[id] ? "Mark not watched" : "Mark watched"}</button><button class="btn" type="button" data-a="${id}"${up || S.w[id] || d === planDate || !planDate ? " disabled" : ""}>${up ? "Plan after release" : S.w[id] ? "Already watched" : !planDate ? "Choose a date" : d === planDate ? "Already planned" : d ? "Move to " + planDate : "Plan on " + planDate}</button></div></div></div>${x.k === "S" && x.eps ? episodePanelHtml(x) : ""}<div class="detail-columns detail-full-lower"><div>${reviewHtml(id)}</div>${detailHeroesHtml(x)}</div>`;
         dg.open || dg.showModal();
+        loadDetailHeroImages();
         dg.scrollTop = 0;
-        const stale = () =>
-          generation !== stateGeneration ||
-          !dg.open ||
-          $("#mb").dataset.id != id;
-        wikiSummary(x)
-          .then(async (data) => {
-            if (stale()) return;
-            if (!data) {
-              $("#detail-plot-panel").hidden = true;
-              return;
-            }
-            $("#detail-about").textContent =
-              data.description ||
-              `${x.t} is listed in the ${U[x.u]} collection.`;
-            let changed = false;
-            const source = data.content_urls?.desktop?.page || S.wiki[id];
-            if (source && S.wiki[id] !== source) {
-              S.wiki[id] = source;
-              changed = true;
-            }
-            const image = data.thumbnail?.source;
-            if (image && !x.poster && S.wikiImg[id] !== image) {
-              S.wikiImg[id] = image;
-              changed = true;
-            }
-            if (source) {
-              $("#detail-source").href = source;
-              $("#detail-source").hidden = false;
-            }
-            if (changed) {
-              save();
-              build();
-            }
-            if (coverSrc()) renderCover();
-            const synopsis = $("#detail-synopsis"),
-              note = $("#detail-synopsis-note"),
-              fallback = leadPlotSummary(data.extract);
-            let plot = "";
-            try {
-              plot = await wikiPlot(data.title);
-            } catch (error) {
-              console.warn(
-                `Wikipedia plot-section lookup failed for ${data.title}.`,
-                error,
-              );
-            }
-            if (stale()) return;
-            const summary = plot || fallback;
-            if (!summary) {
-              $("#detail-plot-panel").hidden = true;
-              return;
-            }
-            synopsis.textContent = summary;
-            if (!plot) {
-              note.textContent =
-                "Showing the available article introduction because a separate plot section was unavailable.";
-              note.hidden = false;
-            }
-          })
-          .catch(() => {
-            if (!stale()) $("#detail-plot-panel").hidden = true;
-          });
+
       }
       document.addEventListener("click", (e) => {
         const g = (a) => e.target.closest("[" + a + "]");
@@ -5382,27 +6085,23 @@
           if (!old) return;
           const date = new Date(old + "T00:00:00");
           date.setDate(date.getDate() + Number(b.dataset.offset));
-          const next = iso(date),
-            previous = Object.fromEntries(
-              Object.entries(S.plan).map(([day, ids]) => [day, [...ids]]),
-            );
+          const next = iso(date);
           S.plan[old] = S.plan[old].filter((item) => item !== id);
           if (!S.plan[old].length) delete S.plan[old];
           const target = (S.plan[next] = S.plan[next] || []);
-          if (Number(b.dataset.offset) > 0) target.unshift(id);
+          if (Number(b.dataset.offset) < 0) target.unshift(id);
           else target.push(id);
-          if (!rebalanceScheduleFrom(next)) {
-            S.plan = previous;
-            $("#schedule-status").textContent =
-              "Could not fit this move within the current daily limit.";
-          }
+          enqueue({ id, d: next });
           build();
         } else if ((b = g("data-a"))) {
           const id = +b.dataset.a,
             d = $("#dt").value,
             o = dayOf(id);
           if (!d || S.w[id] || (T(id) && isUp(T(id)))) return;
-          if (o) S.plan[o] = S.plan[o].filter((i) => i != id);
+          if (o) {
+            S.plan[o] = S.plan[o].filter((i) => i != id);
+            if (!S.plan[o].length) delete S.plan[o];
+          }
           if (o != d) {
             (S.plan[d] = S.plan[d] || []).push(id);
             enqueue({ id, d });
@@ -5415,6 +6114,10 @@
           if (o) S.plan[o] = S.plan[o].filter((i) => i != id);
           enqueue({ id, d: "" });
           build();
+        } else if ((b = g("data-hero"))) {
+          showHeroProfile(b.dataset.hero);
+        } else if (e.target.closest("#hero-profile-close")) {
+          $("#hero-profile").close();
         } else if ((b = g("data-v"))) {
           document.querySelectorAll(".tab").forEach((t) => {
             const active = t.dataset.v === b.dataset.v;
@@ -5426,6 +6129,8 @@
           $("#tr").hidden = b.dataset.v != "tr";
           $("#pl").hidden = b.dataset.v != "pl";
           $("#st").hidden = b.dataset.v != "st";
+          $("#hr").hidden = b.dataset.v != "hr";
+          if (b.dataset.v === "hr") renderHeroes();
           plan();
           renderInsights();
           window.scrollTo(0, 0);

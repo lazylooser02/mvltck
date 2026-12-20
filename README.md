@@ -1,6 +1,6 @@
 # Marvel Tracker (v2)
 
-The tracker loads movie and series details from `data.js`. Google Sheets stores watched status, episode progress, planned dates, ratings, notes and rewatch counts in the **Progress** tab. Once connected, progress changes are queued and synced automatically.
+The tracker loads movie and series details from `data.js` and the researched Heroes roster and movie appearance mappings from `hero.js`. Google Sheets stores watched status, episode progress, planned dates, ratings, notes and rewatch counts in the **Progress** tab. Once connected, progress changes are queued and synced automatically.
 
 ## What's new in v2
 
@@ -46,7 +46,7 @@ The endpoint must be reachable without Google sign-in for a static host to call 
 
 Changes are uploaded as progress operations; the catalogue is loaded from `data.js`. Watched status, timestamps, planned dates, ratings, notes and rewatch counts are synced to the **Progress** tab. Keep using **Progress backup** for an independent local backup.
 
-When you change `index.html` or `data.js`, increment `CACHE_NAME` in `service-worker.js` so installed copies pick up the update.
+When you change `index.html`, `data.js` or `hero.js`, increment `CACHE_NAME` in `service-worker.js` so installed copies pick up the update.
 
 ## Add the icon on iPhone
 
