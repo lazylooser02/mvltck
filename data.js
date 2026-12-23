@@ -252,8 +252,7 @@ window.MARVEL_DATA = [
     doomsday_note: "",
     poster_url:
       "https://m.media-amazon.com/images/M/MV5BMjQ0MTgyNjAxMV5BMl5BanBnXkFtZTgwNjUzMDkyODE@._V1_FMjpg_UX1000_.jpg",
-    tile_url:
-      "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/44b5e07e-e7ce-40e9-9a36-54127b6215ee/compose?aspectRatio=1.78&format=webp&width=1200",
+    tile_url: "https://wallpaperaccess.com/full/193402.jpg",
     release_order: 13,
   },
   {
@@ -333,7 +332,7 @@ window.MARVEL_DATA = [
     poster_url:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKNlJRo_76_xvTlc_hGnksy48BnKQ1Dx2-xDbipCgQyb7nLmD6noOu7xzf&s=10",
     tile_url:
-      "https://compote.slate.com/images/a3909367-29f9-4158-a3c5-409859f979c8.jpeg?crop=1560%2C1040%2Cx0%2Cy0",
+      "https://images.hdqwalls.com/download/thor-ragnarok-2017-movie-8k-h7-1366x768.jpg",
     release_order: 17,
   },
   {
@@ -373,7 +372,7 @@ window.MARVEL_DATA = [
     poster_url:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQM9TbxAf-nQ_7WcBLbZSXfAIYi9fwMZ9WJ9-vpFqcXAlEiVrbhlv9gRchN&s=10",
     tile_url:
-      "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/131a08f3-1730-44cf-a007-ec0325fd4461/trim?format=webp&width=2560",
+      "https://external-preview.redd.it/super-high-res-infinity-war-wallpaper-v0-npG2tr36CvJ4tdZpLCW-jtaO_30RIL2S9ocF9m9WXno.jpg?auto=webp&s=ee8a7e4d651394b2b58099b6266eebf5d4af02ee",
     release_order: 19,
   },
   {
@@ -432,8 +431,7 @@ window.MARVEL_DATA = [
     doomsday_note: "Director Joe Russo named it one of two must-watch titles.",
     poster_url:
       "https://m.media-amazon.com/images/M/MV5BMTc5MDE2ODcwNV5BMl5BanBnXkFtZTgwMzI2NzQ2NzM@._V1_FMjpg_UX1000_.jpg",
-    tile_url:
-      "https://m.media-amazon.com/images/M/MV5BZjEyYTQ4NzAtZDY3Mi00ZDIxLTk5YmUtYmNlM2UzM2JkNDgyXkEyXkFqcGdeQWFybm8@._V1_QL75_UX500_CR0,0,500,281_.jpg",
+    tile_url: "https://images2.alphacoders.com/100/1001031.jpg",
     release_order: 22,
   },
   {

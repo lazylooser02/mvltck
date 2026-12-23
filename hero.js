@@ -2,13 +2,21 @@
 window.MARVEL_HERO_DATA = {
   heroes: {
     IM: {
+      gallery: [
+        "https://wallpaperaccess.com/full/323472.jpg",
+        "https://wallpaperaccess.com/full/19685.jpg",
+        "https://wallpaperaccess.com/full/1780837.jpg",
+        "https://wallpaperaccess.com/full/1780839.jpg",
+        "https://wallpaperaccess.com/full/1106649.jpg",
+        "https://wallpaperaccess.com/full/1076883.jpg",
+      ],
       name: "Iron Man",
       mark: "IM",
       color: "#c8212a",
       cardImageUrl:
         "https://wallpapercat.com/w/full/1/6/a/320051-2160x3840-iphone-4k-iron-man-background.jpg",
       heroImageUrl:
-        "https://wallpapercat.com/w/full/9/d/4/320128-3840x2160-desktop-4k-iron-man-background-photo.jpg",
+        "https://images.hdqwalls.com/wallpapers/iron-man-the-power-of-a-rising-hero-zx.jpg",
       personImageUrl:
         "https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/tony_stark.png",
       origin:
@@ -22,15 +30,20 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Iron Man",
     },
     CA: {
+      gallery: [
+        "https://wallpaperaccess.com/full/470961.jpg",
+        "https://wallpaperaccess.com/full/509565.jpg",
+        "https://wallpaperaccess.com/full/3051779.jpg",
+        "https://wallpaperaccess.com/full/2453599.jpg",
+      ],
       name: "Captain America",
       mark: "CA",
       color: "#315c91",
       cardImageUrl:
         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6_VuUGqDsvDNZT8MuaZYDqviq1zdGXN-ZdzMZWG-NBpdAwSYBBulEKqhk&s=10",
       heroImageUrl:
-        "https://wallpapercat.com/w/full/0/7/b/304416-3840x2160-desktop-4k-captain-america-background-image.jpg",
-      personImageUrl:
-        "https://i.pinimg.com/1200x/92/b7/89/92b78991cffc04df7edec48eea6f37df.jpg",
+        "https://4kwallpapers.com/images/wallpapers/chris-evans-captain-3840x2160-24351.jpg",
+      personImageUrl: "https://wallpaperaccess.com/full/1704760.jpg",
       origin:
         "Steve Rogers became a super soldier through the Super-Soldier Serum and fights with an indestructible shield.",
       realName: "Steve Rogers",
@@ -41,15 +54,20 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Captain America: The First Avenger",
     },
     TH: {
+      gallery: [
+        "https://wallpaperaccess.com/full/222132.jpg",
+        "https://wallpaperaccess.com/full/408943.jpg",
+        "https://wallpaperaccess.com/full/222156.jpg",
+        "https://wallpaperaccess.com/full/222178.jpg",
+        "https://wallpaperaccess.com/full/871021.jpg",
+      ],
       name: "Thor",
       mark: "TH",
       color: "#b65825",
       cardImageUrl:
         "https://i.pinimg.com/736x/15/2f/96/152f96efdd5b29cb8419a70e85993396.jpg",
-      heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/thor-the-son-of-odin-xg.jpg",
-      personImageUrl:
-        "https://wallpapercat.com/w/full/8/e/7/324988-1242x2208-mobile-hd-thor-background-image.jpg",
+      heroImageUrl: "https://wallpapercave.com/wp/wp4179985.jpg",
+      personImageUrl: "https://wallpaperaccess.com/full/787300.jpg",
       origin:
         "Asgardian god of thunder who wields the enchanted hammer Mjolnir.",
       realName: "Thor Odinson",
@@ -61,11 +79,16 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Thor",
     },
     HK: {
+      gallery: [
+        "https://wallpaperaccess.com/full/155848.jpg",
+        "https://wallpaperaccess.com/full/155851.jpg",
+        "https://wallpaperaccess.com/full/307071.jpg",
+        "https://wallpaperaccess.com/full/289245.jpg",
+      ],
       name: "Hulk",
       mark: "HK",
       color: "#477c48",
-      cardImageUrl:
-        "https://fatcatcollectibles.in/cdn/shop/files/sideshow-collectibles-marvel-hulk-premium-format-figure-gallery-6a32da7809dd0.jpg?v=1782491243&width=1500",
+      cardImageUrl: "https://wallpaperaccess.com/full/287064.jpg",
       heroImageUrl:
         "https://wallpapercat.com/w/full/9/7/6/79564-3840x2160-desktop-4k-hulk-background-photo.jpg",
       personImageUrl:
@@ -81,12 +104,19 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "The Incredible Hulk",
     },
     BW: {
+      gallery: [
+        "https://wallpaperaccess.com/full/569449.jpg",
+        "https://wallpaperaccess.com/full/3054448.jpg",
+        "https://wallpaperaccess.com/full/3447325.jpg",
+        "https://wallpaperaccess.com/full/569462.jpg",
+      ],
       name: "Black Widow",
       mark: "BW",
       color: "#5b5365",
       cardImageUrl:
         "https://wallpapercat.com/w/full/f/f/6/487173-2160x3840-iphone-4k-scarlett-johansson-black-widow-background.jpg",
-      heroImageUrl: "https://images5.alphacoders.com/108/1080698.jpg",
+      heroImageUrl:
+        "https://images.wallpapersden.com/image/download/8k-black-widow-natasha-romanoff_bGVnaGmUmZqaraWkpJRsa21lrWlrZWU.jpg",
       personImageUrl:
         "https://wallpapers.com/images/hd/natasha-romanoff-1080-x-1920-wallpaper-jd893hi54zgplchz.jpg",
       origin:
@@ -99,15 +129,19 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Iron Man 2",
     },
     HE: {
+      gallery: [
+        "https://wallpaperaccess.com/full/1534115.jpg",
+        "https://wallpaperaccess.com/full/1534122.jpg",
+        "https://wallpaperaccess.com/full/8362696.jpg",
+        "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjm_XX5w9I31YK_kuI6yILg9YOLPReMug7FMZt23SraHGjQL1W8fsKvdH1TURfXleVRwuUPDixXg6iMEhD_vVHWeswfW5UPGGRgqduFYX4o3LiwmQPMFdLYbH__5zuue5brLngM5s4xaZRt/w7680-h4320-c/avengers-endgame-hawkeye-clint-barton-uhdpaper.com-4K-85.jpg",
+      ],
       name: "Hawkeye",
       mark: "HE",
       color: "#70548a",
       cardImageUrl:
         "https://wallpapers.com/images/hd/hawkeye-marvel-superhero-7foy840u1rh1jkib.jpg",
-      heroImageUrl:
-        "https://wallpapers.com/images/hd/clint-barton-hawkeye-4k-marvel-iphone-crxa1q6agm3z1wtx.jpg",
-      personImageUrl:
-        "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Jeremy_Renner_at_TIFF_2025_%28cropped%29.jpg/960px-Jeremy_Renner_at_TIFF_2025_%28cropped%29.jpg",
+      heroImageUrl: "https://wallpaperaccess.com/full/1126098.jpg",
+      personImageUrl: "https://wallpaperaccess.com/full/6988147.jpg",
       realName: "Clint Barton",
       origin:
         "A master marksman recruited by S.H.I.E.L.D. who became a founding Avenger.",
@@ -119,6 +153,13 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Thor",
     },
     WM: {
+      gallery: [
+        "https://wallpaperaccess.com/full/1135500.jpg",
+        "https://wallpaperaccess.com/full/3681355.jpg",
+        "https://wallpaperaccess.com/full/3681367.jpg",
+        "https://wallpaperaccess.com/full/1727862.jpg",
+        "https://wallpaperaccess.com/full/3681372.jpg",
+      ],
       name: "War Machine",
       mark: "WM",
       color: "#525e6b",
@@ -139,13 +180,19 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Iron Man 2",
     },
     FA: {
+      gallery: [
+        "https://wallpaperaccess.com/full/6313644.jpg",
+        "https://wallpaperaccess.com/full/6313659.jpg",
+        "https://wallpaperaccess.com/full/6313747.jpg",
+        "https://wallpaperaccess.com/full/6313836.jpg",
+      ],
       name: "Falcon",
       mark: "FA",
       color: "#8b3c31",
       cardImageUrl:
         "https://wallpapercat.com/w/full/9/c/f/488020-1242x2208-samsung-hd-falcon-avengers-wallpaper.jpg",
       heroImageUrl:
-        "https://images7.alphacoders.com/114/thumb-1920-1143760.jpg",
+        "https://4kwallpapers.com/images/wallpapers/sam-wilson-captain-5120x2160-17686.jpg",
       personImageUrl:
         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWxKIQItjUOr60wWdOsbxLPfQtlujrt4RnlfVlnM0Zs2o6hwC83wBuD1g&s=10",
       realName: "Sam Wilson",
@@ -159,6 +206,12 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Captain America: The Winter Soldier",
     },
     WS: {
+      gallery: [
+        "https://wallpaperaccess.com/full/219143.jpg",
+        "https://wallpaperaccess.com/full/219142.jpg",
+        "https://wallpaperaccess.com/full/219306.jpg",
+        "https://wallpaperaccess.com/full/219337.jpg",
+      ],
       name: "Winter Soldier",
       mark: "WS",
       color: "#4e6176",
@@ -177,6 +230,12 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Captain America: The First Avenger",
     },
     SW: {
+      gallery: [
+        "https://wallpaperaccess.com/full/6781588.jpg",
+        "https://wallpaperaccess.com/full/3808679.jpg",
+        "https://wallpaperaccess.com/full/3487425.jpg",
+        "https://wallpaperaccess.com/full/7089719.jpg",
+      ],
       name: "Scarlet Witch",
       mark: "SW",
       color: "#9b3446",
@@ -195,13 +254,18 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Avengers: Age of Ultron",
     },
     VI: {
+      gallery: [
+        "https://wallpaperaccess.com/full/904753.jpg",
+        "https://images.hdqwalls.com/wallpapers/vision-marvel-superhero-ag.jpg",
+        "https://wallpaperaccess.com/full/2883024.jpg",
+        "https://wallpaperaccess.com/full/2883029.jpg",
+      ],
       name: "Vision",
       mark: "VI",
       color: "#3f7e69",
       cardImageUrl:
         "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/6/6e/Vision_Infobox.jpg/revision/latest?cb=20261114045025",
-      heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/vision-marvel-superhero-ag.jpg",
+      heroImageUrl: "https://wallpaperaccess.com/full/1135868.jpg",
       personImageUrl:
         "https://c4.wallpaperflare.com/wallpaper/517/1022/343/avengers-age-of-ultron-the-avengers-paul-bettany-the-vision-wallpaper-preview.jpga",
       realName: "Vision",
@@ -215,13 +279,18 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Avengers: Age of Ultron",
     },
     AM: {
+      gallery: [
+        "https://wallpaperaccess.com/full/2836521.jpg",
+        "https://wallpaperaccess.com/full/2836556.jpg",
+        "https://wallpaperaccess.com/full/2475882.jpg",
+        "https://wallpaperaccess.com/full/2836577.jpg",
+      ],
       name: "Ant-Man",
       mark: "AM",
       color: "#a43831",
       cardImageUrl:
         "https://i.pinimg.com/736x/ed/de/31/edde3105166d7ed5dcf44205aaa0f28a.jpg",
-      heroImageUrl:
-        "https://wallpapers.com/images/featured/ant-man-15jeamc21qynar6g.jpg",
+      heroImageUrl: "https://wallpaperaccess.com/full/1101781.jpg",
       personImageUrl:
         "https://www.wdwinfo.com/wp-content/uploads/2023/02/Ant-Man-aka-Scott-Lang-Book-1024x682.jpeg",
       realName: "Scott Lang",
@@ -234,6 +303,12 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Ant-Man",
     },
     WP: {
+      gallery: [
+        "https://wallpaperaccess.com/full/2580713.jpg",
+        "https://wallpaperaccess.com/full/2555890.jpg",
+        "https://wallpaperaccess.com/full/2580954.jpg",
+        "https://wallpaperaccess.com/full/8880124.jpg",
+      ],
       name: "Wasp",
       mark: "WP",
       color: "#a17a24",
@@ -253,13 +328,18 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Ant-Man and the Wasp",
     },
     SP: {
+      gallery: [
+        "https://wallpaperaccess.com/full/99524.jpg",
+        "https://wallpaperaccess.com/full/122784.jpg",
+        "https://wallpaperaccess.com/full/1186995.jpg",
+        "https://wallpaperaccess.com/full/1448358.png",
+      ],
       name: "Spider-Man",
       mark: "SP",
       color: "#c8212a",
       cardImageUrl:
         "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcR7U-BFQhS8pTtMrOoPr6tuZ6CaubakvsPmx5t2KhU6_6NSYz9nc9OaDhKqXl7Bb-PM33HgEQEHM0kc-uY",
-      heroImageUrl:
-        "https://images7.alphacoders.com/141/thumb-1920-1411027.jpg",
+      heroImageUrl: "https://wallpaperaccess.com/full/51724.jpg",
       personImageUrl:
         "https://www.usatoday.com/gcdn/-mm-/c82f9317a54f8a205f711b7b36676f2b55404953/c=1569-99-2272-1036/local/-/media/2017/06/26/USATODAY/USATODAY/636340759929048028-XXX-SPIDER-MAN-HOMECOMING-87249008.JPG",
       origin:
@@ -272,6 +352,12 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Captain America: Civil War",
     },
     BP: {
+      gallery: [
+        "https://wallpaperaccess.com/full/15861.jpg",
+        "https://wallpaperaccess.com/full/15860.jpg",
+        "https://wallpaperaccess.com/full/54076.jpg",
+        "https://wallpaperaccess.com/full/88506.jpg",
+      ],
       name: "Black Panther",
       mark: "BP",
       color: "#343449",
@@ -291,13 +377,18 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Captain America: Civil War",
     },
     DS: {
+      gallery: [
+        "https://wallpaperaccess.com/full/304001.jpg",
+        "https://wallpaperaccess.com/full/757942.jpg",
+        "https://wallpaperaccess.com/full/757964.jpg",
+        "https://wallpaperaccess.com/full/304076.jpg",
+      ],
       name: "Doctor Strange",
       mark: "DS",
       color: "#765143",
       cardImageUrl:
         "https://wallpapercat.com/w/full/6/a/5/327943-1080x1920-samsung-full-hd-doctor-strange-wallpaper-photo.jpg",
-      heroImageUrl:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxo02-xZg0dqDAd6fPUZBI__zwEveRqT14wS4WI6CpLKMj_YeEY1Ave-c&s=10",
+      heroImageUrl: "https://wallpaperaccess.com/full/757945.jpg",
       personImageUrl:
         "https://i.pinimg.com/564x/b4/08/08/b40808993c178b9880bdaf17f20e5b5a.jpg",
       realName: "Stephen Strange",
@@ -310,6 +401,11 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Doctor Strange",
     },
     CM: {
+      gallery: [
+        "https://wallpaperaccess.com/full/1482511.jpg",
+        "https://wallpaperaccess.com/full/2711620.jpg",
+        "https://wallpaperaccess.com/full/2711623.jpg",
+      ],
       name: "Captain Marvel",
       mark: "CM",
       color: "#9c4538",
@@ -329,6 +425,12 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Captain Marvel",
     },
     SL: {
+      gallery: [
+        "https://wallpaperaccess.com/full/1966300.jpg",
+        "https://wallpaperaccess.com/full/1966302.jpg",
+        "https://wallpaperaccess.com/full/1966305.jpg",
+        "https://wallpaperaccess.com/full/1966345.png",
+      ],
       name: "Star-Lord",
       mark: "SL",
       color: "#a45630",
@@ -348,12 +450,17 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Guardians of the Galaxy",
     },
     GA: {
+      gallery: [
+        "https://wallpaperaccess.com/full/1554802.jpg",
+        "https://wallpaperaccess.com/full/1554800.jpg",
+        "https://wallpaperaccess.com/full/1554806.jpg",
+        "https://wallpaperaccess.com/full/1554814.jpg",
+      ],
       name: "Gamora",
       mark: "GA",
       color: "#36765f",
       cardImageUrl: "https://images4.alphacoders.com/132/1326320.jpeg",
-      heroImageUrl:
-        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFPxRTCc_s8psX89byLhtuepmKk7o0fFYT34eMUyjZfbpb95JGZDqdZqU&s=10",
+      heroImageUrl: "https://images.hdqwalls.com/wallpapers/gamora-3u.jpg",
       personImageUrl: "https://images4.alphacoders.com/132/1326320.jpeg",
       realName: "Gamora",
       origin:
@@ -365,12 +472,17 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Guardians of the Galaxy",
     },
     DR: {
+      gallery: [
+        "https://wallpaperaccess.com/full/1300735.jpg",
+        "https://wallpaperaccess.com/full/2765068.jpg",
+        "https://wallpaperaccess.com/full/2765071.jpg",
+      ],
       name: "Drax",
       mark: "DR",
       color: "#72705c",
       cardImageUrl:
         "https://wallpapers.com/images/hd/drax-900-x-1245-wallpaper-5s4dylaj2ghs2p12.jpg",
-      heroImageUrl: "https://images4.alphacoders.com/819/thumb-1920-819477.jpg",
+      heroImageUrl: "https://wallpaperaccess.com/full/1300734.jpg",
       personImageUrl:
         "https://4kwallpapers.com/images/wallpapers/the-guardians-of-the-galaxy-holiday-special-dave-bautista-1080x1920-9153.jpg",
       realName: "Drax",
@@ -384,6 +496,11 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Guardians of the Galaxy",
     },
     RO: {
+      gallery: [
+        "https://wallpaperaccess.com/full/1075427.jpg",
+        "https://wallpaperaccess.com/full/1075434.jpg",
+        "https://wallpaperaccess.com/full/2189984.jpg",
+      ],
       name: "Rocket",
       mark: "RO",
       color: "#a45c27",
@@ -402,6 +519,12 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Guardians of the Galaxy",
     },
     GR: {
+      gallery: [
+        "https://wallpaperaccess.com/full/1984018.jpg",
+        "https://wallpaperaccess.com/full/2054367.jpg",
+        "https://wallpaperaccess.com/full/9748268.jpg",
+        "https://wallpaperaccess.com/full/9204519.jpg",
+      ],
       name: "Groot",
       mark: "GR",
       color: "#526b39",
@@ -422,6 +545,11 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Guardians of the Galaxy",
     },
     SC: {
+      gallery: [
+        "https://wallpaperaccess.com/full/6577108.jpg",
+        "https://wallpaperaccess.com/full/6577110.jpg",
+        "https://wallpaperaccess.com/full/6577136.jpg",
+      ],
       name: "Shang-Chi",
       mark: "SC",
       color: "#a53b32",
@@ -429,8 +557,7 @@ window.MARVEL_HERO_DATA = {
         "https://4kwallpapers.com/images/wallpapers/shang-chi-and-the-legend-of-the-ten-rings-simu-liu-marvel-1080x2160-6974.jpg",
       heroImageUrl:
         "https://wallpapercat.com/w/full/2/9/5/36944-3840x2160-desktop-4k-shang-chi-and-the-legend-of-the-ten-rings-background-photo.jpg",
-      personImageUrl:
-        "https://static.independent.co.uk/2021/12/15/17/Simu_Liu_Portrait_Session_95879.jpg",
+      personImageUrl: "https://wallpaperaccess.com/full/6577114.jpg",
       realName: "Xu Shang-Chi",
       origin:
         "Son of the warlord Wenwu who left his father's shadow before claiming the Ten Rings.",
@@ -441,15 +568,17 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Shang-Chi and the Legend of the Ten Rings",
     },
     DP: {
+      gallery: [
+        "https://wallpaperaccess.com/full/6845026.jpg",
+        "https://wallpaperaccess.com/full/6845033.jpg",
+        "https://wallpaperaccess.com/full/6845055.jpg",
+      ],
       name: "Deadpool",
       mark: "DP",
       color: "#c8212a",
-      cardImageUrl:
-        "https://4kwallpapers.com/images/wallpapers/deadpool-wolverine-2160x3840-18004.jpg",
-      heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/bthumb/deadpool-the-hero-who-refuses-sq.jpg",
-      personImageUrl:
-        "https://img.uhdpaper.com/wallpaper/deadpool-wolverine-wade-wilson-11@1@o-phone-4k.jpg",
+      cardImageUrl: "https://wallpaperaccess.com/full/12953715.jpg",
+      heroImageUrl: "https://wallpaperaccess.com/full/6613622.jpg",
+      personImageUrl: "https://wallpaperaccess.com/full/12953399.jpg",
       origin:
         "Wade Wilson gained an extreme healing factor after an experimental treatment.",
       realName: "Wade Wilson",
@@ -460,13 +589,18 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Deadpool & Wolverine",
     },
     WV: {
+      gallery: [
+        "https://wallpaperaccess.com/full/130729.jpg",
+        "https://wallpaperaccess.com/full/148081.jpg",
+        "https://wallpaperaccess.com/full/130746.jpg",
+        "https://wallpaperaccess.com/full/148091.jpg",
+      ],
       name: "Wolverine",
       mark: "WV",
       color: "#b18428",
       cardImageUrl:
         "https://4kwallpapers.com/images/wallpapers/wolverine-deadpool-1080x2160-18003.jpg",
-      heroImageUrl:
-        "https://image-2.uhdpaper.com/wallpaper/wolverine-marvel-comics-hd-wallpaper-uhdpaper.com-225@2@a.jpg",
+      heroImageUrl: "https://wallpaperaccess.com/full/148073.jpg",
       personImageUrl:
         "https://upload.wikimedia.org/wikipedia/commons/d/d5/Hugh_Jackman_as_Wolverine.png",
       origin:
@@ -479,11 +613,16 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Deadpool & Wolverine",
     },
     FF: {
+      gallery: [
+        "https://4kwallpapers.com/images/wallpapers/the-fantastic-four-3840x2160-23280.jpg",
+        "https://4kwallpapers.com/images/wallpapers/the-fantastic-four-3840x2160-23263.jpg",
+        "https://images3.alphacoders.com/139/1393398.jpg",
+      ],
       name: "Fantastic Four",
       mark: "FF",
       color: "#37628e",
       cardImageUrl:
-        "https://4kwallpapers.com/images/wallpapers/the-fantastic-four-2160x3840-23264.jpg",
+        "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0bb0dd0f-3a24-48e3-83a5-b476ca307a1f/dk05ges-5c326714-fd43-4804-b9f0-8546ba2e8e9d.jpg/v1/fill/w_1280,h_1811,q_75,strp/the_fantastic_four_first_steps_2025_wallpaper_by_chamikanlakshan_dk05ges-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTgxMSIsInBhdGgiOiIvZi8wYmIwZGQwZi0zYTI0LTQ4ZTMtODNhNS1iNDc2Y2EzMDdhMWYvZGswNWdlcy01YzMyNjcxNC1mZDQzLTQ4MDQtYjlmMC04NTQ2YmEyZThlOWQuanBnIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.n59E8LbhxMhoNqwZ_ytw11f-dBdtjYMmtsvMUcRHskQ",
       heroImageUrl:
         "https://images3.alphacoders.com/135/thumb-1920-1351420.jpeg",
       personImageUrl: "https://i.redd.it/pa4m0y22s2cf1.jpeg",
@@ -498,6 +637,11 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "The Fantastic Four: First Steps",
     },
     YL: {
+      gallery: [
+        "https://wallpaperaccess.com/full/6217188.jpg",
+        "https://wallpaperaccess.com/full/6217189.jpg",
+        "https://wallpaperaccess.com/full/6217199.jpg",
+      ],
       name: "Yelena Belova",
       mark: "YL",
       color: "#65714b",
@@ -517,6 +661,14 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Black Widow",
     },
     KB: {
+      gallery: [
+        "https://wallpaperaccess.com/full/7747425.jpg",
+        "https://wallpaperaccess.com/full/7747426.jpg",
+        "https://wallpaperaccess.com/full/7174945.jpg",
+        "https://wallpaperaccess.com/full/7747428.jpg",
+        "https://wallpaperaccess.com/full/6333611.jpg",
+        "https://wallpaperaccess.com/full/6333451.jpg",
+      ],
       name: "Kate Bishop",
       mark: "KB",
       color: "#76518d",
@@ -535,6 +687,7 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Young Avengers",
     },
     MK: {
+      gallery: [],
       name: "Moon Knight",
       mark: "MK",
       color: "#9c9a91",
@@ -542,8 +695,7 @@ window.MARVEL_HERO_DATA = {
         "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23352422/003_MoonKnight_KA_R2_JLY_C15_IH_W3.0_ALT_IG_Mech2.jpg?quality=90&strip=all&crop=18.48,0,63.04,100",
       heroImageUrl:
         "https://wallpapercat.com/w/full/6/3/e/965847-3840x2160-desktop-4k-oscar-isaac-moon-knight-wallpaper-image.jpg",
-      personImageUrl:
-        "https://img.uhdpaper.com/wallpaper/moon-knight-disney-series-poster-oscar-isaac-616@1@f-phone-4k.jpg",
+      personImageUrl: "https://wallpaperaccess.com/full/9330047.jpg",
       realName: "Marc Spector / Steven Grant / Jake Lockley",
       origin:
         "A mercenary left for dead in Egypt who was resurrected to serve as the avatar of Khonshu.",
@@ -555,6 +707,7 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Moon Knight",
     },
     MM: {
+      gallery: [],
       name: "Ms. Marvel",
       mark: "MM",
       color: "#be7c2a",
@@ -574,6 +727,7 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "The Marvels",
     },
     SH: {
+      gallery: [],
       name: "Shuri",
       mark: "SH",
       color: "#624278",
@@ -593,6 +747,7 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Black Panther",
     },
     OK: {
+      gallery: [],
       name: "Okoye",
       mark: "OK",
       color: "#a04b36",
@@ -612,6 +767,7 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Black Panther",
     },
     ET: {
+      gallery: [],
       name: "The Eternals",
       mark: "ET",
       color: "#b28a4b",
@@ -632,13 +788,16 @@ window.MARVEL_HERO_DATA = {
     },
 
     MI: {
+      gallery: [
+        "https://wallpaperaccess.com/full/4825190.jpg",
+        "https://wallpaperaccess.com/full/4825191.jpg",
+        "https://wallpaperaccess.com/full/4825196.jpg",
+      ],
       name: "Miles Morales",
       mark: "MI",
       color: "#71445b",
-      cardImageUrl:
-        "https://images.hdqwalls.com/download/miles-morales-spider-man-into-the-spider-verse-4k-72-1080x1920.jpg",
-      heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/miles-morales-spider-man-into-the-spider-verse-4k-72.jpg",
+      cardImageUrl: "https://wallpaperaccess.com/full/4825185.jpg",
+      heroImageUrl: "https://wallpaperaccess.com/full/3349693.jpg",
       personImageUrl:
         "https://4kwallpapers.com/images/wallpapers/miles-morales-spider-man-into-the-spider-verse-1080x2160-264.jpg",
       realName: "Miles Morales",
@@ -651,13 +810,12 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Spider-Man: Into the Spider-Verse",
     },
     GW: {
+      gallery: [],
       name: "Spider-Gwen",
       mark: "GW",
       color: "#b05c79",
-      cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/spider-gwen-across-the-spider-verse-844@0@h-phone-4k.jpg",
-      heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/spider-gwen-into-the-spider-verse-4k-2b.jpg",
+      cardImageUrl: "https://wallpaperaccess.com/full/3165790.png",
+      heroImageUrl: "https://wallpaperaccess.com/full/1902527.png",
       personImageUrl:
         "https://4kwallpapers.com/images/wallpapers/gwen-stacy-spider-gwen-spider-man-across-the-1080x2160-11231.jpg",
       realName: "Gwen Stacy",
@@ -670,11 +828,14 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Spider-Man: Into the Spider-Verse",
     },
     XM: {
+      gallery: [
+        "https://wallpaperaccess.com/full/57918877.jpg",
+        "https://wallpaperaccess.com/full/1186918.jpg",
+      ],
       name: "X-Men",
       mark: "X",
       color: "#526689",
-      cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/x-men-97-animated-series-poster-755@1@h-phone-4k.jpg",
+      cardImageUrl: "https://wallpaperaccess.com/full/10266168.jpg",
       heroImageUrl: "https://images.hdqwalls.com/wallpapers/x-men-97-4k-b0.jpg",
       personImageUrl:
         "https://4kwallpapers.com/images/wallpapers/x-men-97-marvel-animation-cyclops-wolverine-storm-1080x2160-15102.jpg",
@@ -689,15 +850,23 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "X-Men",
     },
     BL: {
+      gallery: [
+        "https://wallpaperaccess.com/full/727742.jpg",
+        "https://wallpaperaccess.com/full/727762.jpg",
+        "https://wallpaperaccess.com/full/727767.jpg",
+        "https://wallpaperaccess.com/full/727777.jpg",
+        "https://wallpaperaccess.com/full/727778.jpg",
+        "https://wallpaperaccess.com/full/727782.jpg",
+      ],
       name: "Blade",
       mark: "BL",
       color: "#4b4c55",
       cardImageUrl:
-        "https://img.uhdpaper.com/image-0/b/phone-thumbnail/blade-marvel-comics-art-4k-phone-uhdpaper.com-519.0_b-thumbnail.jpg?dl",
+        "https://static.wikia.nocookie.net/blade/images/4/48/Blade_-_Infobox.jpg/revision/latest?cb=20230104064305",
       heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/blade-marvel-hero-4k-9m.jpg",
+        "https://cdn.marvel.com/content/2x/marvelsblade_lob_mas_mob_01.webp",
       personImageUrl:
-        "https://wallpapers.com/images/hd/blade-wesley-snipes-phone-m07h3p7t9w1a3zvl.jpg",
+        "https://static.wikia.nocookie.net/marvelcentral/images/c/c6/Blade_%28Eric_Brooks%29.jpg/revision/latest?cb=20161222110834",
       realName: "Eric Brooks",
       origin:
         "Born half-human and half-vampire after his mother was bitten during childbirth.",
@@ -708,15 +877,16 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Blade",
     },
     VN: {
+      gallery: [],
       name: "Venom",
       mark: "VN",
       color: "#34343c",
       cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/venom-the-last-dance-movie-poster-4k-349@1@m-phone-4k.jpg",
+        "https://static.wikia.nocookie.net/sonys-marvel-universe/images/2/22/Venom_%28V3%29.png/revision/latest?cb=20241019153714",
       heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/venom-the-last-dance-4k-p0.jpg",
+        "https://www.rollingstone.com/wp-content/uploads/2018/10/venom-history-of.jpg",
       personImageUrl:
-        "https://4kwallpapers.com/images/wallpapers/tom-hardy-eddie-brock-venom-let-there-be-carnage-1080x2160-6088.jpg",
+        "https://static.wikia.nocookie.net/spidermantrilogy/images/0/0b/Eddie_brock_venom_banner.jpg/revision/latest?cb=20200905111721",
       realName: "Eddie Brock",
       origin:
         "Disgraced journalist bonded with the alien Klyntar symbiote, becoming a lethal protector.",
@@ -728,15 +898,23 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Venom",
     },
     MB: {
+      gallery: [
+        "https://wallpaperaccess.com/full/2047759.jpg",
+        "https://wallpaperaccess.com/full/2047760.jpg",
+        "https://wallpaperaccess.com/full/2047761.jpg",
+        "https://wallpaperaccess.com/full/2047762.jpg",
+        "https://wallpaperaccess.com/full/2047763.jpg",
+        "https://wallpaperaccess.com/full/2047764.jpg",
+      ],
       name: "Morbius",
       mark: "MB",
       color: "#596064",
       cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/morbius-movie-jared-leto-660@1@h-phone-4k.jpg",
+        "https://static.wikia.nocookie.net/marveldatabase/images/3/3c/Ultimate_Spider-Man_Vol_1_95_Textless.jpg/revision/latest?cb=20180909154004",
       heroImageUrl:
         "https://images.hdqwalls.com/wallpapers/morbius-2022-4k-7o.jpg",
       personImageUrl:
-        "https://4kwallpapers.com/images/wallpapers/morbius-jared-leto-marvel-comics-1080x2160-5712.jpg",
+        "https://static.wikia.nocookie.net/p__/images/d/d9/Morbius_Full_Body.jpg/revision/latest?cb=20220819052109&path-prefix=protagonist",
       realName: "Michael Morbius",
       origin:
         "A Nobel Prize-winning biochemist who accidentally turned himself into a living vampire trying to cure a rare blood disease.",
@@ -748,15 +926,15 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Morbius",
     },
     PU: {
+      gallery: [],
       name: "The Punisher",
       mark: "PU",
       color: "#333844",
-      cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/the-punisher-marvel-comics-skull-dark-646@1@i-phone-4k.jpg",
+      cardImageUrl: "https://wallpaperaccess.com/full/784878.jpg",
       heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/jon-bernthal-in-the-punisher-season-2-5k-8g.jpg",
+        "https://m.media-amazon.com/images/M/MV5BNzg4ZTgyMmUtZGY2NS00NDBhLWE5OGUtMGE2NzliNjc2ZjA5XkEyXkFqcGdeQWFsZWxvZw@@._V1_.jpg",
       personImageUrl:
-        "https://4kwallpapers.com/images/wallpapers/the-punisher-jon-bernthal-frank-castle-season-2-netflix-1080x2160-1563.jpg",
+        "https://static.wikia.nocookie.net/disney/images/4/42/Punisher_-_Profile.jpg/revision/latest?cb=20260722112041",
       realName: "Frank Castle",
       origin:
         "A former Marine who wages a relentless one-man war on crime after his family is murdered.",
@@ -767,15 +945,22 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Spider-Man: Brand New Day",
     },
     JG: {
+      gallery: [
+        "https://wallpaperaccess.com/full/1509676.jpg",
+        "https://wallpaperaccess.com/full/1468065.jpg",
+        "https://wallpaperaccess.com/full/1509680.jpg",
+        "https://wallpaperaccess.com/full/1509688.jpg",
+        "https://wallpaperaccess.com/full/1509691.jpg",
+        "https://wallpaperaccess.com/full/869040.jpg",
+      ],
       name: "Jean Grey",
       mark: "JG",
       color: "#9a493a",
       cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/dark-phoenix-jean-grey-marvel-comics-art-4k-983@0@e-phone-4k.jpg",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs5JF4APxJ298mov8JIdhlQn3KYV9RUP9_dugOkb5hXGj5H5qC4HIaXzs&s=10",
       heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/jean-grey-dark-phoenix-marvel-comics-4k-6c.jpg",
-      personImageUrl:
-        "https://4kwallpapers.com/images/wallpapers/dark-phoenix-jean-grey-sophie-turner-marvel-comics-1080x2160-1784.jpg",
+        "https://images.hdqwalls.com/wallpapers/jean-grey-in-spiderman-brand-new-day-xm.jpg",
+      personImageUrl: "https://i.redd.it/2k7iwgfvnfkh1.jpeg",
       realName: "Jean Grey",
       origin:
         "One of Professor X's first students and an Omega-level mutant linked to the cosmic Phoenix Force.",
@@ -786,13 +971,14 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Spider-Man: Brand New Day",
     },
     GH: {
+      gallery: [],
       name: "Ghost Rider",
       mark: "GH",
       color: "#c65d24",
       cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/ghost-rider-marvel-rivals-skin-4k-688@1@m-phone-4k.jpg",
+        "https://static.wikia.nocookie.net/marvelcinematicuniverse/images/8/80/Ghost_Rider_RR.jpg/revision/latest?cb=20160927161605",
       heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/ghost-rider-spirit-of-vengeance-4k-8q.jpg",
+        "https://static0.cbrimages.com/wordpress/wp-content/uploads/2024/04/unexpected-marvel-heroes-and-villains-who-ve-tasted-the-ghost-rider-s-power-and-what-they-did-with-it.jpg",
       personImageUrl:
         "https://wallpapers.com/images/hd/ghost-rider-phone-m7g2s0z3v4n1f8wl.jpg",
       realName: "Johnny Blaze",
@@ -805,15 +991,22 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Ghost Rider",
     },
     MW: {
+      gallery: [
+        "https://wallpaperaccess.com/full/12728914.jpg",
+        "https://wallpaperaccess.com/full/12728924.jpg",
+        "https://wallpaperaccess.com/full/12728932.jpg",
+        "https://wallpaperaccess.com/full/12728942.jpg",
+        "https://wallpaperaccess.com/full/12728949.jpg",
+        "https://wallpaperaccess.com/full/12728969.jpg",
+      ],
       name: "Madame Web",
       mark: "MW",
       color: "#875d75",
       cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/madame-web-movie-poster-4k-264@1@k-phone-4k.jpg",
-      heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/madame-web-dakota-johnson-4k-o2.jpg",
+        "https://static.wikia.nocookie.net/sonys-marvel-universe/images/5/56/Madame_Web_infobox.jpg/revision/latest?cb=20240124201026",
+      heroImageUrl: "https://images.alphacoders.com/134/1349607.jpeg",
       personImageUrl:
-        "https://4kwallpapers.com/images/wallpapers/madame-web-dakota-johnson-2024-movies-1080x2160-14197.jpg",
+        "https://m.media-amazon.com/images/M/MV5BMTIyMWE3NzYtNjQ5Zi00NjNlLWI3YmUtN2RjNWFhMDY4OWEzXkEyXkFqcGdeQXZ3ZXNsZXk@._V1_.jpg",
       realName: "Cassandra Webb",
       origin:
         "A paramedic who develops psychic clairvoyance after a near-death experience.",
@@ -824,15 +1017,23 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Madame Web",
     },
     WR: {
+      gallery: [
+        "https://wallpaperaccess.com/full/9017022.png",
+        "https://wallpaperaccess.com/full/9017024.jpg",
+        "https://wallpaperaccess.com/full/9017026.jpg",
+        "https://wallpaperaccess.com/full/9017027.jpg",
+        "https://wallpaperaccess.com/full/9017033.jpg",
+        "https://wallpaperaccess.com/full/9017045.jpg",
+      ],
       name: "Werewolf by Night",
       mark: "WR",
       color: "#66704d",
       cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/werewolf-by-night-marvel-movie-poster-370@1@g-phone-4k.jpg",
+        "https://i.pinimg.com/736x/56/b3/cb/56b3cb8673799c2534b4f6fb7c31ba76.jpg",
       heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/werewolf-by-night-4k-4g.jpg",
+        "https://images.wallpapersden.com/image/download/werewolf-by-night-2022_bWxlammUmZqaraWkpJRobWllrWdma2U.jpg",
       personImageUrl:
-        "https://wallpapers.com/images/hd/werewolf-by-night-phone-portrait-2q7s0m5p6j9k1zvl.jpg",
+        "https://i.pinimg.com/736x/3c/70/d0/3c70d0e5ea5fb884cce9fed7ebf6f361.jpg",
       realName: "Jack Russell",
       origin:
         "Cursed by his family bloodline to transform into a ferocious werewolf under a full moon.",
@@ -843,13 +1044,14 @@ window.MARVEL_HERO_DATA = {
       heroDebut: "Werewolf by Night",
     },
     NO: {
+      gallery: [],
       name: "Nova",
       mark: "NO",
       color: "#426d94",
       cardImageUrl:
-        "https://img.uhdpaper.com/wallpaper/nova-marvel-comics-art-700@1@f-phone-4k.jpg",
+        "https://preview.redd.it/nova-richard-rider-im-behind-with-stuff-anyone-know-if-v0-g2vvp0lh4xo81.jpg?auto=webp&s=27b1fb86bd61bd4bddc8d77604f6c365a9671552",
       heroImageUrl:
-        "https://images.hdqwalls.com/wallpapers/nova-marvel-comics-4k-p3.jpg",
+        "https://images.wallpapersden.com/image/download/marvel-comics-nova-aka-richard-rider_a2VtamqUmZqaraWkpJRmbmdlrWZlbWU.jpg",
       personImageUrl:
         "https://4kwallpapers.com/images/wallpapers/nova-richard-rider-marvel-comics-cosmic-1080x2160-593.jpg",
       realName: "Richard Rider",
@@ -861,6 +1063,116 @@ window.MARVEL_HERO_DATA = {
       affiliation: "Nova Corps",
       base: "Xandar / Space",
       heroDebut: "Nova",
+    },
+    CB: {
+      gallery: [],
+      name: "Crossbones",
+      mark: "CB",
+      color: "#8f3541",
+      cardImageUrl: "https://wallpapercave.com/wp/wp8843573.jpg",
+      heroImageUrl: "https://images7.alphacoders.com/686/686526.jpg",
+      personImageUrl:
+        "https://static.wikia.nocookie.net/villains/images/5/55/Rumlow.jpg/revision/latest?cb=20160804064918",
+      realName: "Brock Rumlow",
+      origin:
+        "A S.H.I.E.L.D. operative secretly working for HYDRA who later becomes the masked mercenary Crossbones.",
+      powers:
+        "Elite combat training, tactical leadership, and explosives expertise.",
+      affiliation: "HYDRA",
+      heroDebut: "Captain America: The Winter Soldier",
+    },
+    MG: {
+      gallery: [],
+      name: "Magneto",
+      mark: "MG",
+      color: "#8f3541",
+      cardImageUrl:
+        "https://i.pinimg.com/736x/04/6a/85/046a85cb2fca980ee419708d2dff88ab.jpg",
+      heroImageUrl:
+        "https://images.hdqwalls.com/wallpapers/magneto-artwork-5k-wf.jpg",
+      personImageUrl:
+        "https://i.pinimg.com/736x/99/f5/d1/99f5d136ac981779119304baae1dcd1c.jpg",
+      realName: "Erik Lehnsherr",
+      origin:
+        "A Holocaust survivor whose experiences shaped his militant defense of mutantkind.",
+      powers: "Mutant control of magnetic fields and metal.",
+      affiliation: "Brotherhood of Mutants, X-Men",
+      heroDebut: "X-Men",
+    },
+    DD: {
+      gallery: [],
+      name: "Doctor Doom",
+      mark: "DD",
+      color: "#8f3541",
+      cardImageUrl:
+        "https://i.pinimg.com/736x/49/af/f2/49aff2e9ab5588b0fda4f74dcc138b01.jpg",
+      heroImageUrl:
+        "https://4kwallpapers.com/images/wallpapers/doctor-doom-3840x2160-26922.jpg",
+      personImageUrl:
+        "https://media.wallpics.app/thumbnails/2026/12/17/QzUf5FUp3neYkeR0U8cmWGWouF0T7NQLrL6aMbsu_thumbnail_1vci.jpg",
+      realName: "Victor von Doom",
+      origin:
+        "A brilliant Latverian ruler and scientist whose armor combines advanced technology and mysticism.",
+      powers:
+        "Genius intellect, armored strength, energy projection, and sorcery.",
+      affiliation: "Latveria",
+      heroDebut: "Fantastic Four",
+    },
+    LO: {
+      gallery: [
+        "https://wallpaperaccess.com/full/480651.jpg",
+        "https://wallpaperaccess.com/full/480616.jpg",
+        "https://wallpaperaccess.com/full/480619.jpg",
+      ],
+      name: "Loki",
+      mark: "LO",
+      color: "#8f3541",
+      cardImageUrl: "https://wallpaperaccess.com/full/480665.jpg",
+      heroImageUrl: "https://wallpaperaccess.com/full/480606.jpg",
+      personImageUrl: "https://wallpaperaccess.com/full/480608.jpg",
+      realName: "Loki Laufeyson",
+      origin:
+        "Frost Giant prince of Jotunheim, adopted by Odin and raised in Asgard.",
+      powers:
+        "Sorcery, illusions, shapeshifting, enhanced strength, and expert manipulation.",
+      affiliation: "Villain",
+      heroDebut: "Thor",
+    },
+    TN: {
+      gallery: [],
+      name: "Thanos",
+      mark: "TN",
+      color: "#8f3541",
+      cardImageUrl: "https://www.mordeo.org/download/20451/",
+      heroImageUrl:
+        "https://4kwallpapers.com/images/wallpapers/thanos-avengers-infinity-war-8k-7126x4817-84.jpg",
+      personImageUrl:
+        "https://wallpapercat.com/w/full/d/1/1/464934-2160x3840-mobile-4k-thanos-wallpaper-photo.jpg",
+      realName: "Thanos",
+      origin:
+        "A Titan obsessed with balancing the universe through mass extermination.",
+      powers:
+        "Superhuman strength and durability; master tactician; uses the Infinity Stones.",
+      affiliation: "Villain",
+      heroDebut: "The Avengers",
+    },
+    RS: {
+      gallery: [],
+      name: "Red Skull",
+      mark: "RS",
+      color: "#8f3541",
+      cardImageUrl:
+        "https://4kwallpapers.com/images/wallpapers/skull-call-of-duty-1080x2160-23983.png",
+      heroImageUrl: "https://cdn.wallpapersafari.com/41/0/XmukUD.jpg",
+      personImageUrl:
+        "https://preview.redd.it/what-do-you-think-happened-to-johann-red-skull-schmidt-he-v0-g029fxsbr8vd1.jpeg?auto=webp&s=322e368714bf206246f7285c17eb3f22ec60c5dc",
+      realName: "Johann Schmidt",
+      origin:
+        "A HYDRA leader transformed by an early version of the Super-Soldier Serum.",
+      powers:
+        "Enhanced strength and endurance; strategist and HYDRA commander.",
+      affiliation: "Villain",
+      heroDebut: "Captain America: The First Avenger",
     },
   },
   movies: {
@@ -1031,6 +1343,29 @@ window.MARVEL_HERO_DATA = {
     Nova: ["NO"],
     "Young Avengers": ["MM", "KB"],
     "Armor Wars": ["WM"],
+  },
+  villainMovies: {
+    "Captain America: The First Avenger": ["RS"],
+    "Captain America: The Winter Soldier": ["CB"],
+    "Captain America: Civil War": ["CB"],
+    "The Avengers": ["LO", "TN"],
+    Thor: ["LO"],
+    "Thor: The Dark World": ["LO"],
+    "Thor: Ragnarok": ["LO"],
+    "Guardians of the Galaxy": ["TN"],
+    "Avengers: Age of Ultron": ["TN"],
+    "Avengers: Infinity War": ["LO", "TN", "RS"],
+    "Avengers: Endgame": ["LO", "TN", "RS", "CB"],
+    "X-Men": ["MG"],
+    "X2: X-Men United": ["MG"],
+    "X-Men: The Last Stand": ["MG"],
+    "X-Men: First Class": ["MG"],
+    "X-Men: Days of Future Past": ["MG"],
+    "X-Men: Apocalypse": ["MG"],
+    "Dark Phoenix": ["MG"],
+    "Fantastic Four": ["DD"],
+    "Fantastic Four: Rise of the Silver Surfer": ["DD"],
+    "Avengers: Doomsday": ["DD"],
   },
   sources: [
     {
