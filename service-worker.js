@@ -1,6 +1,6 @@
 /* Marvel Tracker service worker: offline app shell.
    Bump CACHE_NAME whenever index.html, data.js, hero.js or other shell files change. */
-const CACHE_NAME = 'marvel-tracker-v19';
+const CACHE_NAME = 'marvel-tracker-v61';
 const SHELL = ['./', './index.html', './data.js', './hero.js', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', event => {

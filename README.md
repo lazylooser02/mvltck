@@ -6,14 +6,14 @@ The tracker loads movie and series details from `data.js` and the researched Her
 
 - **iPhone app feel:** a bottom tab bar, safe-area padding for the notch and home bar, 16px inputs (Safari doesn't zoom), a web manifest and an offline service worker. Add it to the Home Screen and it opens full-screen.
 - **Themes:** Auto (follows the phone), Light or Dark. Use the theme button in the header.
-- **Up next:** the next unwatched MCU titles, with a **Release order / Story order** toggle (remembered on the device).
+- **Up next:** the next unwatched MCU titles, with a **Release order / Story order** toggle (remembered on the device). Story order displays the full MCU sequence as a curving, alternating poster-led timeline without phase sections.
 - **Quick pick:** pick a random unwatched title that fits the time you have.
-- **Episode tracking:** series details include episode checkboxes and estimated episode times. Cards show a thin progress line below the poster and the watched episode count beside the status; episode progress syncs through the Progress sheet.
+- **Episode tracking:** series details include episode checkboxes and estimated episode times. Cards show a thin progress line below the poster and the watched episode count beside the status; episode progress and the latest episode watch date sync through the Progress sheet.
 - **Ratings, notes and rewatches:** open any title to give it 1–5 stars, add a note (500 characters) and count rewatches. Cards show your rating and rewatch count.
 - **More ways to browse:** sort by highest rated, shortest or longest runtime, or A–Z. Filter by rated, watched but unrated, 4★ and up, has notes, or rewatched. Search covers title, year, phase, universe and your notes.
 - **Stats tab:** watch streak and best streak, watch time logged and left, 7-day and monthly counts, average rating, progress rings per phase and saga, Doomsday-essentials progress, progress per universe, a ratings chart and your top rated titles.
 - **Backups as files:** Download file and Import file buttons next to the existing text-box backup. Backups include ratings, notes, rewatches and watched dates.
-- **Code.gs v3:** adds an `episodes` column for synced episode progress, alongside ratings, notes and rewatches. It validates every operation, uses constant-time token comparison, and writes notes and episode data as plain text.
+- **Code.gs v4:** adds synced episode history with a watch date for each logged episode. Episodes watched on the same day share a timeline card; episodes from different days get separate cards. It validates every operation, uses constant-time token comparison, and writes notes and episode data as plain text.
 
 ## Set up the Google Sheet
 
@@ -24,7 +24,7 @@ The tracker loads movie and series details from `data.js` and the researched Her
 
 **Upgrading from v1:** paste the new `Code.gs`, run `setup()` once (it only adds the three new columns), then **Deploy → Manage deployments → Edit → New version**. Until you do this, the app still works: watched status and plans sync as before, and ratings and notes stay on that device only.
 
-**Enabling episode sync:** paste the current `Code.gs`, run `setup()` once to add the `episodes` column, then deploy a new version of the Web App. Until deployment, episode checkboxes are saved in the browser but will not sync between devices.
+**Enabling episode sync:** paste the current `Code.gs`, run `setup()` once to add the episode columns, then deploy a new version of the Web App. Episode dates are stored separately, so Episode 1 and Episode 2 can appear on different days in the timeline.
 
 The **Progress** tab is managed by the script; it stores watched status/timestamps, episode progress, planned dates, ratings, notes and rewatch counts. Edit the `window.MARVEL_DATA` array in `data.js` and keep each title's `id` stable so it continues matching saved progress. Series can specify an `episodes` count; episode runtimes are estimated from the total `minutes`. Supply image URLs in `poster_url` or `tile_url` as needed; when `poster_url` is empty, the tracker looks up a Wikipedia thumbnail. `poster-links.html` is unchanged and still helps you fill in missing artwork links.
 
